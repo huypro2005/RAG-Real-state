@@ -5,6 +5,18 @@
 
 ---
 
+## 0. Tóm tắt nhanh: Chatbot mới xịn hơn Chatbot cũ ở điểm nào?
+
+1. **Không bị mất hội thoại khi F5 / restart server & không tràn RAM:** Bản cũ chỉ giữ state trong RAM (`dict` không giới hạn); bản mới lưu lịch sử chat xuống PostgreSQL (`chat_sessions`), tự tải lại đầy đủ khi reload trang và giới hạn RAM bằng LRU (`MAX_CONVERSATIONS = 1000`).
+2. **Hiểu cả địa chỉ cũ lẫn địa chỉ mới sau sáp nhập:**
+   - Ở mode **Dự đoán giá**, nhập chỉ tên phường mới (`Phường An Khánh`) hoặc phường cũ (`Phường Tân Phong`, `Phường Thảo Điền`) không cần ghi quận → bot tự suy ra đúng quận cũ (`Quận 2`, `Quận 7`…) thay vì bị kẹt hỏi lại như bản cũ.
+   - Ở mode **Gợi ý**, nhập tên phường cũ (`Phường Thạnh Xuân`, `Phường Thảo Điền`…) → bot vẫn tìm trúng tin và tự chú thích địa chỉ mới tương ứng (`Phường Thới An`, `Phường An Khánh`…).
+3. **Lọc chuẩn pháp lý & số tầng bằng SQL thật, hết hiểu nhầm `"tầng 12"`:** Bản cũ chỉ để vector lo hoặc dễ nhầm `"căn hộ tầng 12"` thành nhà `>= 12 tầng`; bản mới lọc cứng `legal_groups` và `floors_min` ở SQL `WHERE`, đồng thời chặn nhầm đối với căn hộ và câu hỏi thủ tục (`out_of_scope`).
+4. **Thông minh hơn với văn nói tự nhiên & từ viết tắt:** `boost_lexical` biết tách từ khóa trong chuỗi dài không dấu phẩy (`hẻm xe hơi nhà mới gần chợ`); `grounding` mở rộng từ đồng nghĩa viết tắt (`thương lượng` ↔ `còn bớt`, `hẻm xe hơi` ↔ `hxh`, `sổ hồng` ↔ `sh`) và gắn cảnh báo tin có bất thường đơn giá/m² (`quality_flags`).
+5. **Giao diện chủ động, thao tác 1 click:** Hiện dãy chip `Đang lọc:` cho phép bấm `×` gỡ nhanh từng điều kiện; mỗi thẻ tin có thêm nút **`Chi tiết`**, **`Định giá`** và badge **`+N tin đăng lại tương tự`** để xem các tin trùng đã gộp.
+
+---
+
 ## 1. Tổng hợp 4 gói cải tiến đã triển khai
 
 | Gói | Mục tiêu | Thành phần chính |
@@ -29,7 +41,7 @@
 | **Lọc pháp lý & số tầng (`legal_groups`, `floors_min`)** | Chỉ để AI mô tả mềm trong vector, không lọc SQL; dễ hiểu nhầm `"tầng 12"` của căn hộ thành `>= 12 tầng` | `MessageRules._correct_legal_and_floors` + SQL `WHERE` lọc trực tiếp (`so_do_so_hong`: 5.827 tin, `floors >= 2`: 3.901 tin); chặn nhầm cho `can_ho` và intent `out_of_scope` | Test đơn vị + live UI `"Nhà riêng ở Quận 7 có sổ hồng từ 2 tầng dưới 7 tỷ"`: ra đúng 5 tin đều là nhà riêng từ 2 tầng có sổ hồng ở Quận 7; đồng thời `"Căn hộ tầng 12 Quận 2"` giữ `floors_min = None`; `"Thủ tục sang tên sổ đỏ cần giấy tờ gì?"` (`out_of_scope`) không tự bật filter pháp lý |
 | **Chấm điểm từ khóa không dấu phẩy (`boost_lexical`)** | Chỉ tách theo dấu phẩy nên chuỗi tự nhiên dài như `"hẻm xe hơi nhà mới gần chợ"` không được cộng điểm thành phần | Tách nội dung bỏ từ đệm (`SOFT_FILLER_TOKENS`), cộng `LEXICAL_BOOST * 0.6` (khớp đủ) hoặc `* 0.3` (khớp `>= 60%`) | Với 2 tin ứng viên (`id=1` sim `0.68` không khớp từ khóa vs `id=2` sim `0.65` có đủ `"hẻm xe hơi"`, `"nhà mới"`, `"gần chợ"`): `boost_lexical` đẩy `id=2` lên Top 1 (`0.71 > 0.68`) |
 | **Trả lời chi tiết từ khóa viết tắt / đồng nghĩa (`grounding`)** | `_excerpt()` chỉ tìm đúng chuỗi từ trong câu hỏi | `_EXCERPT_SYNONYMS` mở rộng `"thương lượng"` ↔ `"còn bớt"`, `"hẻm xe hơi"` ↔ `"hxh"`, `"sổ hồng"` ↔ `"sh"`, ... | Khi hỏi `"Căn 1 có thương lượng hay hẻm xe hơi không?"` trên mô tả viết tắt `"giá còn bớt lộc..., hxh quay đầu"`, `detail_answer()` trích dẫn chính xác đoạn chứa `"còn bớt lộc ... hxh quay đầu"` |
-| **Giao diện bộ lọc chủ động & thao tác nhanh** | Người dùng phải gõ câu lệnh để bỏ điều kiện hoặc hỏi từng căn | Thanh `Đang lọc:` hiển thị từng chip kèm nút `×` xóa; mỗi `ListingCard` có nút `Chi tiết`, `Định giá` và nhóm tin tương tự | Đã kiểm chứng trực tiếp trên trình duyệt tại `http://localhost:5173/`: hiện đủ 5 chip `Nhà riêng ×`, `1 khu vực ×`, `≤ 7 tỷ ×`, `≥ 2 tầng ×`, `Sổ hồng/sổ đỏ ×`, cùng nút `Chi tiết` / `Định giá` trên từng thẻ |
+| **Giao diện bộ lọc chủ động & thao tác nhanh** | Người dùng phải gõ câu lệnh để bỏ điều kiện hoặc hỏi từng căn | Thanh `Đang lọc:` hiển thị từng chip kèm nút `×` xóa; mỗi `ListingCard` có nút `Chi tiết`, `Định giá` và nhóm tin tương tự | Đã kiểm chứng trực tiếp trên trình duyệt tại `http://localhost:5173/`: hiện đủ chip (`Nhà riêng ×`, `1 khu vực ×`, `≤ 7 tỷ ×`, `≥ 2 tầng ×`, `Sổ hồng/sổ đỏ ×`), nút `Chi tiết` / `Định giá` trên từng thẻ; test tay với `"Phường Thạnh Xuân"` truy vấn trúng `[Tin 44313458]` hiển thị song song địa chỉ cũ (`Phường Thạnh Xuân, Quận 12`) và địa chỉ mới (`Phường Thới An, Hồ Chí Minh mới`), trích đúng `"nhà phố hẻm xe hơi, đường Thạnh Xuân 25..."` và không tự bịa thông tin thương lượng khi tin gốc không có |
 
 ---
 
