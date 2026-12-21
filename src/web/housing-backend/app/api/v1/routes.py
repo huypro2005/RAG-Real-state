@@ -15,8 +15,15 @@ from app.api.deps import (
 )
 from app.schemas.listing import ListingOut
 from app.schemas.poi import NearbyPoiOut, PoiType
+from app.services.chat_sessions import ChatSessionStore
 from app.services.map import ChatSupport
-from app.services.recommendation.schemas import POI_NAMES, ChatRequest, ChatTurnResult
+from app.services.prediction.schemas import PredictionState
+from app.services.recommendation.schemas import (
+    POI_NAMES,
+    ChatRequest,
+    ChatTurnResult,
+    ConversationState,
+)
 from app.services.recommendation.service import RecommendationService
 
 logger = logging.getLogger(__name__)
@@ -70,11 +77,30 @@ async def _recommendation_turn(
     service: RecommendationService, conversation_id: str | None, message: str,
     as_of: date | None,
 ) -> ChatTurnResult:
-    """Một lượt chat gợi ý; lỗi OpenAI thành 503 (dùng chung cho /chat và /recommend/chat)."""
+    """Một lượt chat gợi ý; khôi phục/lưu state DB nếu bật engine, lỗi OpenAI thành 503."""
+    store = ChatSessionStore(getattr(service, "engine", None))
+    if (
+        store.engine is not None
+        and conversation_id
+        and hasattr(service.store, "has")
+        and not service.store.has(conversation_id)
+        and (saved := await store.load_state("recommendation", conversation_id))
+    ):
+        service.store.save(ConversationState.model_validate(saved))
     try:
-        return await service.chat(conversation_id, message, as_of)
+        result = await service.chat(conversation_id, message, as_of)
     except OpenAIError as error:
         raise _assistant_unavailable("TurnInterpreter gọi OpenAI lỗi") from error
+    if store.engine is not None:
+        state_json = service.store.get(result.conversation_id).model_dump(mode="json")
+        ui_entry = {
+            "role": "assistant",
+            "text": result.summary or result.answer,
+            "result": result.model_dump(mode="json"),
+        }
+        await store.save_turn("recommendation", result.conversation_id, state_json, message,
+                              ui_entry)
+    return result
 
 
 @router.post("/chat", tags=["chat"])
@@ -90,10 +116,42 @@ async def chat(
         return {**result.model_dump(mode="json"), "mode": "recommendation"}
     if prediction is None:
         raise HTTPException(503, "Mô hình định giá chưa được huấn luyện")
+    pred_engine = getattr(getattr(prediction, "geocoder", None), "engine", None)
+    store = ChatSessionStore(pred_engine)
+    if (
+        store.engine is not None
+        and request.conversation_id
+        and hasattr(prediction, "has_state")
+        and not prediction.has_state(request.conversation_id)
+        and (saved := await store.load_state("prediction", request.conversation_id))
+    ):
+        prediction.restore_state(PredictionState.model_validate(saved))
     try:
-        return await prediction.turn(request.conversation_id, request.message)
+        turn_result = await prediction.turn(request.conversation_id, request.message)
     except OpenAIError as error:
         raise _assistant_unavailable("FieldExtractor gọi OpenAI lỗi") from error
+    if store.engine is not None and hasattr(prediction, "export_state"):
+        state_json = prediction.export_state(turn_result.conversation_id)
+        ui_entry = {
+            "role": "assistant",
+            "text": turn_result.answer,
+            "prediction": turn_result.model_dump(mode="json"),
+        }
+        await store.save_turn("prediction", turn_result.conversation_id, state_json,
+                              request.message, ui_entry)
+    return turn_result
+
+
+@router.get("/chat/{conversation_id}", tags=["chat"])
+async def get_chat_history(
+    conversation_id: str,
+    recommendation: RecommendationServiceDep,
+    mode: Literal["recommendation", "prediction"] = Query("recommendation"),
+):
+    """Lấy lại lịch sử tin nhắn đã lưu trong DB để khôi phục khung chat sau khi tải lại trang."""
+    store = ChatSessionStore(getattr(recommendation, "engine", None))
+    messages = await store.load_messages(mode, conversation_id)
+    return {"conversation_id": conversation_id, "mode": mode, "messages": messages}
 
 
 @router.post("/reset", tags=["chat"])
@@ -103,6 +161,11 @@ async def reset(
     """Xoá hội thoại ở cả hai mode ("Làm lại từ đầu")."""
     if prediction is not None:
         prediction.reset(request.conversation_id)
+        pred_engine = getattr(getattr(prediction, "geocoder", None), "engine", None)
+        await ChatSessionStore(pred_engine).clear(request.conversation_id, "prediction")
+    await ChatSessionStore(getattr(recommendation, "engine", None)).clear(
+        request.conversation_id, "recommendation"
+    )
     return ChatSupport(store=recommendation.store).reset(request.conversation_id)
 
 
@@ -117,6 +180,9 @@ async def recommend_chat(request: ChatRequest, service: RecommendationServiceDep
 @router.post("/recommend/reset", tags=["recommend"])
 async def recommend_reset(request: ResetRequest, service: RecommendationServiceDep):
     """Xoá state hội thoại ("Tìm lại từ đầu" trên giao diện)."""
+    await ChatSessionStore(getattr(service, "engine", None)).clear(
+        request.conversation_id, "recommendation"
+    )
     return ChatSupport(store=service.store).reset(request.conversation_id)
 
 
@@ -137,5 +203,9 @@ async def recommend_map(
         raise HTTPException(422, f"ids cần từ 1 đến {MAX_MAP_LISTINGS} mã tin")
     if invalid := [t for t in types if t not in POI_NAMES]:
         raise HTTPException(422, f"poi_types không hợp lệ: {', '.join(invalid)}")
+    if conversation_id and not service.store.has(conversation_id):
+        store = ChatSessionStore(getattr(service, "engine", None))
+        if saved := await store.load_state("recommendation", conversation_id):
+            service.store.save(ConversationState.model_validate(saved))
     places = service.store.get(conversation_id).constraints.near_places if conversation_id else []
     return await ChatSupport(session=session).geojson(listing_ids, radius_m, types, places)

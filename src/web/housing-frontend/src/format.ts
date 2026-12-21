@@ -66,6 +66,9 @@ export function listingWarnings(hit: ListingHit): string[] {
   if (!hit.coords_reliable) {
     warnings.push("Tọa độ chưa đáng tin");
   }
+  if (hit.quality_flags?.includes("price_per_m2_mismatch")) {
+    warnings.push("Giá/m² tin gốc có sai lệch");
+  }
   return warnings;
 }
 

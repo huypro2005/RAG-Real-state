@@ -39,6 +39,15 @@ _FILLERS = set(re.findall(
     "dưới trên với ở trong của về nữa đây đi hỏi nói thêm một hai khi lấy mua chốt chọn thích muốn",
 ))
 STOP_WORDS = _FILLERS | {fold(w) for w in _FILLERS}
+_EXCERPT_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "thuong luong": ("tl", "con bot", "bot loc"),
+    "so hong": ("sh", "shrieng", "so rieng", "so do"),
+    "so do": ("sh", "shrieng", "so rieng", "so hong"),
+    "hem xe hoi": ("hxh", "o to vao", "xe hoi dau"),
+    "o to": ("xe hoi", "oto", "hxh"),
+    "xe hoi": ("o to", "oto", "hxh"),
+    "mat tien": ("mt",),
+}
 
 
 class Attribute(NamedTuple):
@@ -238,8 +247,7 @@ def _listing_blocks(rows: Sequence[dict], columns: set[str], topics: list[Topic]
 
 
 def _excerpt(row: dict, keywords: set[str], normalize: Callable[[str], str]) -> str | None:
-    """Tiêu đề/câu mô tả khớp nhiều từ khóa nhất (nguyên văn; vế nhiều từ phải khớp ít nhất một
-    nửa, tối thiểu 2), cắt ở ranh giới từ."""
+    """Tiêu đề/câu mô tả khớp nhiều từ khóa nhất (nguyên văn hoặc đồng nghĩa phổ biến)."""
     need = 1 if len(keywords) == 1 else max(2, -(-len(keywords) // 2))
     texts = [row.get("title") or "", *re.split(r"(?<=[.!?])\s+|\n+", row.get("description") or "")]
     best, hits = None, need - 1
@@ -247,6 +255,18 @@ def _excerpt(row: dict, keywords: set[str], normalize: Callable[[str], str]) -> 
         count = len(keywords & {normalize(w) for w in re.findall(r"\w+", text.lower())})
         if count > hits:
             best, hits = text.strip(), count
+    if best is None:
+        folded_phrase = " ".join(sorted(fold(w) for w in keywords))
+        aliases: list[str] = []
+        for phrase_key, syn_list in _EXCERPT_SYNONYMS.items():
+            if all(tok in keywords or tok in folded_phrase for tok in phrase_key.split()):
+                aliases.extend(syn_list)
+        if aliases:
+            for text in texts:
+                hay = f" {fold(text)} "
+                if any(f" {syn} " in hay for syn in aliases):
+                    best = text.strip()
+                    break
     if best and len(best) > DESCRIPTION_CHARS:
         best = best[:DESCRIPTION_CHARS].rsplit(" ", 1)[0] + "…"
     return best

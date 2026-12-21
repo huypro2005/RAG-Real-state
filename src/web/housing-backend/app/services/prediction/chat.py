@@ -10,6 +10,7 @@ from collections import OrderedDict
 from uuid import uuid4
 
 from app.services import assistant_text as texts  # câu cố định dùng chung
+from app.services.areas import AreaResolver, WardResolution
 from app.services.prediction.constants import (
     APARTMENT,
     BOUNDS,
@@ -85,10 +86,20 @@ FOOTER = ("Đây là ước tính tham khảo từ mô hình học máy trên ti
 class PredictionChat:
     """State hội thoại giữ trong bộ nhớ, có giới hạn số hội thoại (LRU)."""
 
-    def __init__(self, extractor: FieldExtractor, predictor: PricePredictor, geocoder: Geocoder):
+    def __init__(
+        self,
+        extractor: FieldExtractor,
+        predictor: PricePredictor,
+        geocoder: Geocoder,
+        area_resolver: AreaResolver | None = None,
+    ):
         self.extractor = extractor
         self.predictor = predictor
         self.geocoder = geocoder
+        geocoder_engine = getattr(geocoder, "engine", None)
+        self.area_resolver = area_resolver or (
+            AreaResolver(geocoder_engine) if geocoder_engine is not None else None
+        )
         self.facts = PredictionFacts(predictor)
         self._states: OrderedDict[str, PredictionState] = OrderedDict()
 
@@ -121,10 +132,12 @@ class PredictionChat:
                     MessageRules.asks_reset(message)):
                 state, lead = self._fresh(state), RESET_ANSWER
                 old = state.model_copy(deep=True)
-            if self._out_of_scope(state, extraction, message):
+            ward_match = await self._resolve_ward(message)
+            if self._out_of_scope(state, extraction, message, ward_match):
                 return self._refuse(state)
             trial = state.model_copy(deep=True)  # thử ghi trường; intent ngoài luồng thì bỏ bản này
-            problems = self._apply(trial, extraction, message)
+            problems = self._apply(trial, extraction, message, ward_match)
+            lead += self._ward_note(trial, old, message, ward_match)
             lead += self._derive_area(trial, message)
             if reply := await self._side_turn(state, trial, extraction, message, problems):
                 return reply
@@ -226,12 +239,40 @@ class PredictionChat:
             state.pending_check = (f"Số liệu này hơi bất thường ({'; '.join(reasons)}). Bạn xác "
                                    "nhận đúng không? Gõ \"đúng\" để ghi nhận, hoặc nhập lại.")
 
-    def _out_of_scope(self, state: PredictionState, extraction: Extraction, message: str) -> bool:
+    async def _resolve_ward(self, message: str) -> WardResolution | None:
+        if self.area_resolver is None:
+            return None
+        return await self.area_resolver.resolve_ward_for_prediction(message)
+
+    @staticmethod
+    def _ward_note(
+        state: PredictionState, old: PredictionState, message: str,
+        ward_match: WardResolution | None,
+    ) -> str:
+        if ward_match is None or MessageRules.districts(message):
+            return ""
+        if state.district_code == ward_match.district_code and (
+                old.district_code != state.district_code or old.address_text != state.address_text):
+            if ward_match.kind == "new_ward":
+                return (f"Đã quy đổi địa chỉ mới {ward_match.ward_name} "
+                        f"→ {ward_match.district_name}. ")
+            extra = (f" (địa chỉ mới: {ward_match.mapped_new_ward})"
+                     if ward_match.mapped_new_ward else "")
+            return (f"Đã xác định {ward_match.ward_name} thuộc "
+                    f"{ward_match.district_name}{extra}. ")
+        return ""
+
+    def _out_of_scope(
+        self, state: PredictionState, extraction: Extraction, message: str,
+        ward_match: WardResolution | None = None,
+    ) -> bool:
         """LLM hay từ chối nhầm câu ngắn ("bình thạnh", "đất"), nên code có quyền bác bỏ.
 
         Tỉnh khác do code quyết (other_province); tỉnh lạ chưa có trong danh sách chỉ làm
-        thiếu quận nên vẫn bị hỏi lại, không dự đoán."""
-        if MessageRules.other_province(message) or MessageRules.out_of_domain(message):
+        thiếu quận nên vẫn bị hỏi lại, không dự đoán.
+        """
+        if (ward_match is None and MessageRules.other_province(message)) or (
+                MessageRules.out_of_domain(message)):
             return True
         refused = extraction.refusal != "none" or extraction.intent == "off_topic"
         if not refused or extraction.intent in ("chitchat", "other_mode"):
@@ -242,7 +283,7 @@ class PredictionChat:
             v is not None and MessageRules.number_status(v, message, False) == "ok"
             for v in numbers
         )
-        has_district = bool(MessageRules.districts(message))
+        has_district = bool(MessageRules.districts(message)) or ward_match is not None
         return not (has_district or MessageRules.mentions_property(message) or answers_question)
 
     def _refuse(self, state: PredictionState) -> PredictionTurn:
@@ -251,14 +292,17 @@ class PredictionChat:
         follow_up = QUESTIONS[missing[0]] if missing else OUT_OF_SCOPE_FOLLOW_UP
         return self._reply(state, "out_of_scope", OUT_OF_SCOPE_ANSWER + follow_up)
 
-    def _apply(self, state: PredictionState, extraction: Extraction, message: str) -> list[str]:
+    def _apply(
+        self, state: PredictionState, extraction: Extraction, message: str,
+        ward_match: WardResolution | None = None,
+    ) -> list[str]:
         """Ghi vào state trường LLM trích mà tin nhắn thật sự chứa; trả câu báo số ngoài biên."""
         found, kind = MessageRules.property_types(message), extraction.property_type
         if kind and (kind in found or state.asking == "property_type"):
             state.property_code = PROPERTY_TYPES[kind]
         elif len(found) == 1 and state.property_code is None:  # LLM bỏ sót, tin chỉ nhắc một loại
             state.property_code = PROPERTY_TYPES[found[0]]
-        self._apply_location(state, extraction, message)
+        self._apply_location(state, extraction, message, ward_match)
         return self._apply_numbers(state, extraction, message)
 
     @staticmethod
@@ -297,11 +341,16 @@ class PredictionChat:
         state.area = area
         return f"Mình hiểu diện tích đất là {area:g} m² (ngang x dài). " if from_size else ""
 
-    def _apply_location(self, state: PredictionState, extraction: Extraction, message: str):
-        """Quận phải có trong tin nhắn; đổi quận thì bỏ địa chỉ cũ; địa chỉ phải chép từ tin."""
+    def _apply_location(
+        self, state: PredictionState, extraction: Extraction, message: str,
+        ward_match: WardResolution | None = None,
+    ):
+        """Quận phải có trong tin (hoặc suy từ phường mới/cũ); đổi quận thì bỏ địa chỉ cũ."""
         codes = MessageRules.districts(message)
         named = PricePredictor.find_district(extraction.district_name or "")
         code = named if named in codes else (codes[0] if codes else None)
+        if code is None and ward_match is not None:
+            code = ward_match.district_code
         address, old_address = extraction.address_text, state.address_text
         if address and plain(address) not in plain(message):
             address = None
@@ -311,7 +360,11 @@ class PredictionChat:
             if address and plain(address) == plain(old_address or ""):
                 address = None
         if address:
+            if ward_match and plain(ward_match.ward_name) not in plain(address):
+                address = f"{address}, {ward_match.ward_name}"
             state.address_text = address
+        elif ward_match is not None and state.district_code == ward_match.district_code:
+            state.address_text = f"{ward_match.ward_name}, {ward_match.district_name}"
         if state.address_text is None and state.district_code is not None:
             state.address_text = DISTRICT_NAMES[state.district_code]
 
@@ -422,6 +475,15 @@ class PredictionChat:
         if len(message) <= MAX_MESSAGE_CHARS:
             return message
         return f"{message[:KEEP_HEAD]} … {message[-KEEP_TAIL:]}"
+
+    def has_state(self, conversation_id: str) -> bool:
+        return conversation_id in self._states
+
+    def restore_state(self, state: PredictionState) -> None:
+        self._remember(state.model_copy(deep=True))
+
+    def export_state(self, conversation_id: str) -> dict:
+        return self._load(conversation_id).model_dump(mode="json")
 
     def _load(self, conversation_id: str | None) -> PredictionState:
         state = self._states.get(conversation_id) if conversation_id else None

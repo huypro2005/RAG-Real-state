@@ -204,8 +204,9 @@ class MessageRules:
     def correct(
         self, plan: TurnPlan, current: SearchConstraints, current_areas: list[str],
         ward_names: list[str], district_names: Sequence[str] = (),
+        old_ward_names: Sequence[str] = (),
     ) -> Correction:
-        """TurnPlan đã sửa kèm ghi chú; hai danh mục tên dùng để tìm khu vực trong câu."""
+        """TurnPlan đã sửa kèm ghi chú; các danh mục tên dùng để tìm khu vực trong câu."""
         plan = plan.model_copy(deep=True)
         if RESET_PATTERN_FOLDED.search(self.text):  # C45: LLM hay coi đó là search + chép lại
             plan.intent = "reset"
@@ -220,7 +221,10 @@ class MessageRules:
         self._correct_places(delta, current, ignored)
         self._correct_pois(delta, current, ignored)
         self._correct_property_kinds(plan, delta, reset)
-        self._correct_areas(delta, [] if reset else current_areas, ward_names, district_names)
+        self._correct_legal_and_floors(plan, delta)
+        self._correct_areas(
+            delta, [] if reset else current_areas, ward_names, district_names, old_ward_names,
+        )
         self._correct_clear_fields(plan, delta)
         own_home = plan.intent == "other_mode" and OWN_HOME_PATTERN_FOLDED.search(self.text)
         if plan.intent in ("chitchat", "other_mode") and not own_home and (
@@ -438,12 +442,59 @@ class MessageRules:
         if kinds or reset:  # sau reset chỉ tính câu nói (loại nêu trong câu thắng "bỏ hết", B6)
             delta.property_kinds = kinds
 
+    def _correct_legal_and_floors(self, plan: TurnPlan, delta: ConstraintDelta) -> None:
+        """Pháp lý & số tầng tối thiểu: chỉ nhận ở lượt tìm và khi câu nhắc thật."""
+        if plan.intent in ("out_of_scope", "chitchat", "other_mode", "ask_detail", "compare",
+                           "appraise"):
+            delta.legal_groups, delta.floors_min = [], None
+            return
+        legal: list[str] = []
+        legal_rules = (
+            (re.compile(r"\b(?:so\s+(?:hong|do|rieng)|co\s+so)\b"), "so_do_so_hong"),
+            (re.compile(r"\b(?:hop\s+dong\s+mua\s+ban|hdmb)\b"), "hop_dong_mua_ban"),
+            (re.compile(r"\b(?:dang\s+cho\s+so|cho\s+so)\b"), "dang_cho_so"),
+        )
+        for pattern, group in legal_rules:
+            match = pattern.search(self.text)
+            if match and not NEGATED_PATTERN_FOLDED.search(self.text[:match.start()]):
+                legal.append(group)
+        if re.search(r"\b(?:khong\s+can\s+so|bo\s+(?:dieu\s+kien\s+)?(?:phap\s+ly|so))\b",
+                     self.text):
+            plan.clear_fields = list(dict.fromkeys([*plan.clear_fields, "legal_groups"]))
+            delta.legal_groups = []
+        elif legal or plan.intent == "reset":
+            delta.legal_groups = legal
+        elif delta.legal_groups:  # LLM tự suy nhưng câu không nói pháp lý -> bác
+            delta.legal_groups = []
+
+        floor_match = re.search(
+            r"\b(?:tu|it\s+nhat|toi\s+thieu)\s+(\d+)\s*(?:tang|lau)\b"
+            r"|\b(\d+)\s*(?:tang|lau)\s+tro\s+len\b"
+            r"|\b1\s*tret\s*(\d+)\s*lau\b",
+            self.text,
+        )
+        if re.search(r"\b(?:may\s+tang\s+cung\s+duoc|bo\s+(?:dieu\s+kien\s+)?(?:so\s+)?tang)\b",
+                     self.text):
+            plan.clear_fields = list(dict.fromkeys([*plan.clear_fields, "floors_min"]))
+            delta.floors_min = None
+        elif floor_match:
+            if floor_match.group(3):
+                delta.floors_min = int(floor_match.group(3)) + 1
+            else:
+                delta.floors_min = int(floor_match.group(1) or floor_match.group(2))
+        elif delta.floors_min is not None and (
+            # Không tự áp "tầng 12" của căn hộ thành số tầng tối thiểu
+            "can_ho" in delta.property_kinds
+            or not re.search(rf"\b{delta.floors_min}\s*(?:tang|lau)\b", self.text)
+        ):
+            delta.floors_min = None
+
     def _correct_areas(
         self, delta: ConstraintDelta, current_areas: list[str], ward_names: list[str],
-        district_names: Sequence[str],
+        district_names: Sequence[str], old_ward_names: Sequence[str] = (),
     ) -> None:
-        """"Phường/xã <tên>" là phường mới, tên còn lại là quận cũ; tên LLM chỉ giữ khi có nhắc."""
-        wards, rest = self._wards_in_message(ward_names)
+        """Ưu tiên phường mới rồi tới phường cũ; tên LLM chỉ giữ khi người dùng nhắc."""
+        wards, rest = self._wards_in_message(ward_names, old_ward_names)
         is_ward = {name: fold(name).startswith(("phuong ", "xa ")) for name in current_areas}
         echo_wards = {area_key(n) for n, ward in is_ward.items() if ward}
         echo_districts = {area_key(n) for n, ward in is_ward.items() if not ward}
@@ -465,26 +516,43 @@ class MessageRules:
         delta.district_names = list({area_key(name): name for name in districts}.values())
         delta.new_ward_names = list(wards.values())
 
-    def _wards_in_message(self, ward_names: list[str]) -> tuple[dict[str, str], str]:
-        """Phường/xã mới có chữ "phường/xã" đứng trước; trả thêm phần câu sau khi bỏ các cụm đó."""
-        known = {area_key(name): name for name in ward_names}
+    def _wards_in_message(
+        self, ward_names: list[str], old_ward_names: Sequence[str] = (),
+    ) -> tuple[dict[str, str], str]:
+        """Phường/xã có chữ "phường/xã" đứng trước; ưu tiên phường mới rồi tới phường cũ."""
+        known_new = {area_key(name): name for name in ward_names}
+        known_old = {area_key(name): name for name in old_ward_names
+                     if not area_key(name).isdigit()}
         found: dict[str, str] = {}
         rest = self.text
         for match in WARD_PATTERN_FOLDED.finditer(self.text):
             tail = match.group(2).strip()
-            key = max((k for k in known if tail == k or tail.startswith(k + " ")),
+            key = max((k for k in known_new if tail == k or tail.startswith(k + " ")),
                       key=len, default=None)
             if key:
-                found[key] = known[key]
+                found[key] = known_new[key]
                 rest = rest.replace(f"{match.group(1)} {key}", " ")
+                continue
+            old_key = max((k for k in known_old if tail == k or tail.startswith(k + " ")),
+                          key=len, default=None)
+            if old_key:
+                found[old_key] = known_old[old_key]
+                rest = rest.replace(f"{match.group(1)} {old_key}", " ")
         return found, rest
 
     def _correct_clear_fields(self, plan: TurnPlan, delta: ConstraintDelta) -> None:
-        """Bỏ khu vực khi câu nói "toàn thành phố"; không bỏ loại BĐS nếu câu không nhắc loại."""
+        """Bỏ khu vực khi nói "toàn thành phố"; xử lý bỏ giá/sở thích và chặn bỏ nhầm loại."""
         if ANY_AREA_PATTERN_FOLDED.search(self.text):  # C42#2
             delta.district_names, delta.new_ward_names = [], []
             plan.clear_fields = list(
                 dict.fromkeys([*plan.clear_fields, "district_ids", "new_ward_ids"])
             )
+        if re.search(r"\bbo\s+(?:gioi\s+han\s+)?gia\b", self.text):
+            plan.clear_fields = list(
+                dict.fromkeys([*plan.clear_fields, "price_min", "price_max"])
+            )
+        if re.search(r"\bbo\s+so\s+thich(?:\s+mem)?\b", self.text):
+            plan.clear_fields = list(dict.fromkeys([*plan.clear_fields, "soft_query"]))
+            delta.soft_query = None
         if not PROPERTY_WORDS_PATTERN_FOLDED.search(self.text):
             plan.clear_fields = [f for f in plan.clear_fields if f != "property_types"]

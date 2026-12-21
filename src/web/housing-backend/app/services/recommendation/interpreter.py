@@ -86,13 +86,18 @@ Trường câu không nhắc PHẢI là null (số), [] (danh sách), false; TUY
   ra 8 km" khi ngữ cảnh đã có near_places -> chép tên địa điểm đó, max_distance_m = 8000.
 - near_pois: CHỈ "trường"/"bệnh viện"/"chợ" KHÔNG tên; "dưới 2km" -> 2000, không nêu -> null.
   Công viên, siêu thị, metro, TTTM không tên KHÔNG phải near_pois mà là soft_query ("gần siêu thị").
+- floors_min: số tầng TỐI THIỂU của nhà ("từ 3 tầng", "3 tầng trở lên", "1 trệt 2 lầu" -> 3).
+  KHÔNG điền cho tầng của căn hộ chung cư ("căn hộ tầng 12").
+- legal_groups: chỉ điền khi khách yêu cầu pháp lý rõ ràng: "so_do_so_hong" (sổ hồng/sổ đỏ/
+  sổ riêng), "hop_dong_mua_ban" (hợp đồng mua bán/HĐMB), "dang_cho_so" (đang chờ sổ).
 - soft_query: sở thích mềm KHÔNG phải điều kiện cứng, mỗi sở thích một cụm NGẮN 2-4 từ, ngăn cách
   bằng dấu phẩy ("yên tĩnh, hẻm xe hơi, nội thất đầy đủ, view sông"). Không đưa giá/khu vực/loại
   vào đây. Chỉ ghi sở thích của câu MỚI NHẤT, không chép lại sở thích cũ.
 
 ## clear_fields: điều kiện người dùng muốn BỎ
 "bỏ điều kiện bệnh viện" -> ["near_pois.benh_vien"]; "không cần gần gì nữa" -> ["near_pois"];
-"loại nào cũng được" -> ["property_types"]; "bỏ giới hạn diện tích" -> ["area_min", "area_max"].
+"loại nào cũng được" -> ["property_types"]; "bỏ giới hạn diện tích" -> ["area_min", "area_max"];
+"không cần sổ hồng" -> ["legal_groups"]; "mấy tầng cũng được" -> ["floors_min"].
 "bỏ điều kiện gần <địa điểm>" -> ["near_places"]; "đổi sang gần Y" -> ["near_places"] + Y.
 """
 

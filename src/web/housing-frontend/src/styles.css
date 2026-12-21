@@ -220,9 +220,22 @@ a { color: var(--accent-text); text-underline-offset: 2px; }
 .card__warnings { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-1); }
 .warning { margin: 0; color: var(--warn-text); font-size: var(--fs-xs); font-weight: 500; }
 .warning::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; vertical-align: 1px; background: currentColor; transform: rotate(45deg); }
-.card__foot { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--fs-xs); color: var(--ink-2); }
+.card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--fs-xs); color: var(--ink-2); }
 .card__foot a { font-weight: 600; text-decoration: none; }
 .card__foot a:hover { text-decoration: underline; }
+.card__actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.card__similar { margin-top: 2px; }
+.card__similar-ids { margin-top: 2px; font-size: var(--fs-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.btn-link { border: 0; padding: 0; background: transparent; color: var(--accent-text); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+.btn-link:hover { text-decoration: underline; }
+.btn-mini { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 2px 8px; background: var(--surface); color: var(--ink); font-size: var(--fs-xs); font-weight: 500; cursor: pointer; }
+.btn-mini:hover { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+.filters-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface); }
+.filters-bar__label { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); margin-right: 2px; }
+.filter-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border: 1px solid var(--accent-border); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-text); font-size: var(--fs-xs); font-weight: 500; }
+.filter-chip button { border: 0; padding: 0 2px; background: transparent; color: inherit; font-weight: 700; cursor: pointer; line-height: 1; }
+.filter-chip button:hover { color: var(--danger-text); }
+.filter-chip button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* Thẻ định giá: con số giá là tiêu điểm */
 .price-card { display: grid; gap: var(--space-3); max-width: 100%; padding: var(--space-4); background: var(--surface); border: 1px solid var(--border-strong); border-top: 3px solid var(--accent-fill); border-radius: var(--radius-sm); }

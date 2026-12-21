@@ -20,12 +20,14 @@ from app.db.models.admin_units import (
     WardNew,
     WardOld,
 )
+from app.db.models.chat_session import ChatSession
 from app.db.models.district import DistrictLabel
 from app.db.models.listing import Listing, ListingEmbedding, ListingSpatialFeatures
 from app.db.models.poi import Poi
 from app.db.models.price_model_run import PriceModelRun
 
 __all__ = [
+    "ChatSession",
     "DistrictLabel",
     "DistrictOld",
     "Listing",

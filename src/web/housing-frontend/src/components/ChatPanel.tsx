@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
-import type { ListingHit, Mode } from "../api";
+import type { ListingHit, Mode, SearchConstraints } from "../api";
+import { POI_LABELS, formatArea, formatDistance, formatPrice } from "../format";
 import type { ChatMessage } from "../useChat";
 import { MessageBubble } from "./MessageBubble";
 
@@ -8,12 +9,82 @@ interface Props {
   mode: Mode;
   onMode: (mode: Mode) => void;
   messages: ChatMessage[];
+  constraints?: SearchConstraints | null;
   loading: boolean;
   selected: string | null;
   shown: ListingHit[];
   onSend: (text: string) => void;
   onReset: () => void;
   onSelect: (hit: ListingHit, group: ListingHit[]) => void;
+}
+
+const LEGAL_TEXT: Record<string, string> = {
+  so_do_so_hong: "Sổ hồng/sổ đỏ",
+  hop_dong_mua_ban: "HĐMB",
+  dang_cho_so: "Đang chờ sổ",
+};
+
+interface FilterPill {
+  key: string;
+  label: string;
+  removeCommand?: string;
+}
+
+function buildFilterPills(c: SearchConstraints | null | undefined): FilterPill[] {
+  if (!c) return [];
+  const pills: FilterPill[] = [];
+  if (c.property_types.length > 0) {
+    pills.push({ key: "type", label: c.property_types.join(", "), removeCommand: "loại nào cũng được" });
+  }
+  const areaCount = c.district_ids.length + c.new_ward_ids.length + (c.old_ward_ids?.length ?? 0);
+  if (areaCount > 0) {
+    pills.push({ key: "area", label: `${areaCount} khu vực`, removeCommand: "quận nào cũng được" });
+  }
+  if (c.price_min !== null && c.price_max !== null) {
+    pills.push({ key: "price", label: `Giá ${formatPrice(c.price_min)} – ${formatPrice(c.price_max)}`, removeCommand: "bỏ giới hạn giá" });
+  } else if (c.price_max !== null) {
+    pills.push({ key: "price", label: `≤ ${formatPrice(c.price_max)}`, removeCommand: "bỏ giới hạn giá" });
+  } else if (c.price_min !== null) {
+    pills.push({ key: "price", label: `≥ ${formatPrice(c.price_min)}`, removeCommand: "bỏ giới hạn giá" });
+  }
+  if (c.area_min !== null || c.area_max !== null) {
+    const label = c.area_min !== null && c.area_max !== null
+      ? `${formatArea(c.area_min)} – ${formatArea(c.area_max)}`
+      : c.area_min !== null ? `≥ ${formatArea(c.area_min)}` : `≤ ${formatArea(c.area_max as number)}`;
+    pills.push({ key: "size", label, removeCommand: "bỏ giới hạn diện tích" });
+  }
+  if (c.bedrooms_min !== null) {
+    pills.push({ key: "beds", label: `≥ ${c.bedrooms_min} PN`, removeCommand: "bỏ điều kiện phòng ngủ" });
+  }
+  if (c.floors_min !== null && c.floors_min !== undefined) {
+    pills.push({ key: "floors", label: `≥ ${c.floors_min} tầng`, removeCommand: "mấy tầng cũng được" });
+  }
+  if (c.legal_groups && c.legal_groups.length > 0) {
+    pills.push({
+      key: "legal",
+      label: c.legal_groups.map((g) => LEGAL_TEXT[g] ?? g).join(", "),
+      removeCommand: "không cần sổ hồng",
+    });
+  }
+  for (const poi of c.near_pois) {
+    const name = POI_LABELS[poi.poi_type];
+    pills.push({
+      key: `poi-${poi.poi_type}`,
+      label: `Gần ${name.toLowerCase()} ≤ ${formatDistance(poi.max_distance_m)}`,
+      removeCommand: `bỏ điều kiện gần ${name.toLowerCase()}`,
+    });
+  }
+  for (const place of c.near_places) {
+    pills.push({
+      key: `place-${place.name}`,
+      label: `Quanh ${place.name} ≤ ${formatDistance(place.max_distance_m)}`,
+      removeCommand: `bỏ điều kiện gần ${place.name}`,
+    });
+  }
+  if (c.soft_query) {
+    pills.push({ key: "soft", label: `Ưu tiên: ${c.soft_query}`, removeCommand: "bỏ sở thích mềm" });
+  }
+  return pills;
 }
 
 const MODES: [Mode, string][] = [
@@ -42,12 +113,13 @@ const COPY: Record<Mode, { title: string; intro: string; loading: string; reset:
   },
 };
 
-export function ChatPanel({ mode, onMode, messages, loading, selected, shown, onSend, onReset, onSelect }: Props) {
+export function ChatPanel({ mode, onMode, messages, constraints, loading, selected, shown, onSend, onReset, onSelect }: Props) {
   const [draft, setDraft] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const last = messages[messages.length - 1];
   const copy = COPY[mode];
+  const filterPills = mode === "recommendation" ? buildFilterPills(constraints) : [];
   // Chip câu mẫu, nút nới điều kiện, "Dự đoán giá ngay": không gửi chồng khi đang chờ phản hồi.
   const sendNow = (text: string) => {
     if (!loading) onSend(text);
@@ -100,6 +172,27 @@ export function ChatPanel({ mode, onMode, messages, loading, selected, shown, on
           </button>
         </div>
       </header>
+      {filterPills.length > 0 && (
+        <div className="filters-bar" aria-label="Bộ lọc đang áp dụng">
+          <span className="filters-bar__label">Đang lọc:</span>
+          {filterPills.map((pill) => (
+            <span key={pill.key} className="filter-chip">
+              <span>{pill.label}</span>
+              {pill.removeCommand && (
+                <button
+                  type="button"
+                  disabled={loading}
+                  aria-label={`Bỏ ${pill.label}`}
+                  title={`Bỏ điều kiện "${pill.label}"`}
+                  onClick={() => sendNow(pill.removeCommand as string)}
+                >
+                  ×
+                </button>
+              )}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="chat__list" aria-live="polite">
         {messages.length === 0 && (
           <div className="chat__empty">

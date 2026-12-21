@@ -18,11 +18,31 @@ export interface ListingHit {
   posted_at: string | null;
   expired_at: string | null;
   poi_distances: Partial<Record<PoiType, number>>;
+  place_distances?: Record<string, number>;
+  similar_ids?: string[];
+  quality_flags?: string[];
   latitude: number | null;
   longitude: number | null;
   coords_reliable: boolean;
   position: number;
   days_left: number | null;
+}
+
+export interface SearchConstraints {
+  price_min: number | null;
+  price_max: number | null;
+  property_types: string[];
+  district_ids: number[];
+  new_ward_ids: number[];
+  old_ward_ids?: number[];
+  area_min: number | null;
+  area_max: number | null;
+  bedrooms_min: number | null;
+  floors_min?: number | null;
+  legal_groups?: string[];
+  near_pois: { poi_type: PoiType; max_distance_m: number }[];
+  near_places: { name: string; max_distance_m: number }[];
+  soft_query: string | null;
 }
 
 export interface RelaxOption {
@@ -62,6 +82,7 @@ export interface PredictionTurn {
 export interface ChatTurnResult {
   conversation_id: string;
   status: TurnStatus;
+  constraints?: SearchConstraints;
   listings: ListingHit[];
   referenced_ids: string[];
   relax_options: RelaxOption[];
@@ -69,6 +90,19 @@ export interface ChatTurnResult {
   answer: string;
   summary: string;
   suggestions?: string[]; // vd. ứng viên địa điểm trùng tên, hiện thành chip
+}
+
+export interface StoredChatMessage {
+  role: "user" | "assistant";
+  text: string;
+  result?: ChatTurnResult;
+  prediction?: PredictionTurn;
+}
+
+export interface ChatHistoryResponse {
+  conversation_id: string;
+  mode: Mode;
+  messages: StoredChatMessage[];
 }
 
 export interface MapProperties {
@@ -174,6 +208,12 @@ export function sendPrediction(message: string, conversationId: string | null): 
 
 export function resetPrediction(conversationId: string): Promise<{ conversation_id: string }> {
   return postJson(`${API_URL}/api/v1/reset`, { conversation_id: conversationId });
+}
+
+export function fetchChatHistory(conversationId: string, mode: Mode): Promise<ChatHistoryResponse> {
+  return request<ChatHistoryResponse>(
+    `${API_URL}/api/v1/chat/${encodeURIComponent(conversationId)}?mode=${mode}`,
+  );
 }
 
 // ---- Dashboard mô hình (docs/tasks/model-dashboard.md mục 1-2) ----

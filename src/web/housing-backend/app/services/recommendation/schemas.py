@@ -27,10 +27,12 @@ PROPERTY_TYPES: dict[str, list[str]] = {
 
 # Trường được phép bỏ. near_pois.<loại> chỉ bỏ điều kiện POI của loại đó.
 ClearableField = Literal[
-    "price_min", "price_max", "property_types", "district_ids", "new_ward_ids",
-    "area_min", "area_max", "bedrooms_min", "near_pois",
+    "price_min", "price_max", "property_types", "district_ids", "new_ward_ids", "old_ward_ids",
+    "area_min", "area_max", "bedrooms_min", "floors_min", "legal_groups", "near_pois",
     "near_pois.truong_hoc", "near_pois.benh_vien", "near_pois.cho", "soft_query", "near_places",
 ]
+
+LegalGroup = Literal["so_do_so_hong", "hop_dong_mua_ban", "dang_cho_so"]
 
 Intent = Literal[
     "search", "refine", "relax", "answer_clarification", "ask_detail", "compare", "reset",
@@ -80,9 +82,12 @@ class SearchConstraints(BaseModel):
     property_types: list[str] = []  # giá trị nguyên văn của listings.property_type
     district_ids: list[int] = []    # districts_old.id
     new_ward_ids: list[int] = []    # wards_new.id
+    old_ward_ids: list[int] = []    # wards_old.id (khi người dùng hỏi phường cũ)
     area_min: float | None = None
     area_max: float | None = None
     bedrooms_min: int | None = None
+    floors_min: int | None = None
+    legal_groups: list[LegalGroup] = []
     near_pois: list[PoiConstraint] = []
     near_places: list[PlaceConstraint] = []
     soft_query: str | None = None   # chỉ dùng để sắp xếp bằng vector, không lọc
@@ -102,6 +107,8 @@ class ConstraintDelta(BaseModel):
     area_min: float | None = None
     area_max: float | None = None
     bedrooms_min: int | None = None
+    floors_min: int | None = None
+    legal_groups: list[LegalGroup] = []
     near_pois: list[PoiRequest] = []
     near_places: list[PlaceRequest] = []
     soft_query: str | None = None
@@ -136,12 +143,16 @@ class ListingHit(BaseModel):
     latitude: float | None = None
     longitude: float | None = None
     coords_reliable: bool = True     # False: thiếu tọa độ hoặc cờ coords_outside_hcm
+    quality_flags: list[str] = []
     position: int = 0                # 1..5, khớp "căn thứ N" và số trên bản đồ
     days_left: int | None = None     # expired_at - as_of (âm: tin đã hết hạn)
 
 
 class RelaxOption(BaseModel):
-    field: Literal["near_pois", "near_places", "price_max", "property_types", "location"]
+    field: Literal[
+        "near_pois", "near_places", "price_max", "property_types", "location",
+        "legal_groups", "floors_min",
+    ]
     description: str     # "bỏ điều kiện gần bệnh viện", "tăng ngân sách lên 3,6 tỷ"
     result_count: int    # số tin người dùng sẽ thấy (đã gộp tin đăng lại) nếu chỉ nới điều này
     message: str         # câu gửi lại nguyên văn làm tin nhắn tiếp theo để áp phương án này

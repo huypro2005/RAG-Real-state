@@ -1,6 +1,6 @@
-import { useCallback, useRef, useState } from "react";
-import { fetchMap, resetConversation, resetPrediction, sendChat, sendPrediction } from "./api";
-import type { ChatTurnResult, ListingHit, MapFeature, Mode, PredictionTurn } from "./api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { fetchChatHistory, fetchMap, resetConversation, resetPrediction, sendChat, sendPrediction } from "./api";
+import type { ChatTurnResult, ListingHit, MapFeature, Mode, PredictionTurn, SearchConstraints } from "./api";
 
 export interface ChatMessage {
   id: number;
@@ -49,6 +49,7 @@ export function useChat(mode: Mode) {
   const nextId = useRef(0);
   // Tăng mỗi lần reset; phản hồi của lượt gửi trước reset sẽ bị bỏ qua.
   const generation = useRef(0);
+  const hydrated = useRef(false);
 
   const append = useCallback((message: Omit<ChatMessage, "id">) => {
     const id = nextId.current++;
@@ -69,6 +70,32 @@ export function useChat(mode: Mode) {
         // Bản đồ vẫn có marker tin; chỉ thiếu POI.
       });
   }, []);
+
+  // Khôi phục lịch sử hội thoại + thẻ tin + bản đồ khi người dùng tải lại trang (F5).
+  useEffect(() => {
+    if (hydrated.current || !conversationId) return;
+    hydrated.current = true;
+    const current = generation.current;
+    fetchChatHistory(conversationId, mode)
+      .then((history) => {
+        if (generation.current !== current || history.messages.length === 0) return;
+        const restored: ChatMessage[] = history.messages.map((item) => ({
+          id: nextId.current++,
+          role: item.role,
+          text: item.text,
+          result: item.result,
+          prediction: item.prediction,
+        }));
+        setMessages(restored);
+        const lastWithHits = [...restored].reverse().find((m) => (m.result?.listings?.length ?? 0) > 0);
+        if (lastWithHits?.result) {
+          showOnMap(lastWithHits.result.listings, conversationId);
+        }
+      })
+      .catch(() => {
+        // Không tải được lịch sử (vd. mock server): giữ khung chat trống.
+      });
+  }, [conversationId, mode, showOnMap]);
 
   /** Chọn một tin; nếu nó thuộc lượt khác với bộ đang hiện thì đổi bản đồ sang bộ đó. */
   const select = useCallback(
@@ -141,5 +168,8 @@ export function useChat(mode: Mode) {
     }
   }, [conversationId, mode]);
 
-  return { messages, loading, listings, pois, selected, setSelected, select, send, reset };
+  const constraints: SearchConstraints | null =
+    [...messages].reverse().find((m) => m.result?.constraints)?.result?.constraints ?? null;
+
+  return { messages, constraints, loading, listings, pois, selected, setSelected, select, send, reset };
 }

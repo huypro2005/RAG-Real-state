@@ -81,17 +81,31 @@ def _to_hit(row: dict, position: int, as_of: date, constraints: SearchConstraint
     )
 
 
+SOFT_FILLER_TOKENS = frozenset({"khu", "nha", "gan", "co", "rat", "nhieu", "dep", "tot"})
+
+
 def boost_lexical(candidates: list[dict], soft_query: str | None) -> list[dict]:
-    """Điểm vector + LEXICAL_BOOST cho mỗi cụm sở thích có trong tiêu đề/mô tả (C38#2: vector
-    của cụm ngắn xếp tin có đúng chữ đó thấp hơn tin dài không liên quan)."""
+    """Điểm vector + LEXICAL_BOOST cho cụm khớp nguyên văn; cụm dài không dấu phẩy vẫn hưởng
+    điểm thành phần khi đủ từ khóa nội dung cùng xuất hiện trong tin."""
     wanted = [p for p in map(fold, phrases(soft_query)) if p]
     if not wanted:
         return candidates
 
     def adjusted_score(row: dict) -> float:
         haystack = f" {fold(row['title'] + ' ' + row['body'])} "
-        matches = sum(f" {phrase} " in haystack for phrase in wanted)
-        return (row.get("score") or 0.0) + LEXICAL_BOOST * matches
+        bonus = 0.0
+        for phrase in wanted:
+            if f" {phrase} " in haystack:
+                bonus += LEXICAL_BOOST
+                continue
+            tokens = [t for t in phrase.split() if t not in SOFT_FILLER_TOKENS and len(t) > 1]
+            if len(tokens) >= 4:
+                hits = sum(f" {t} " in haystack for t in tokens)
+                if hits == len(tokens):
+                    bonus += LEXICAL_BOOST * 0.6
+                elif hits * 5 >= len(tokens) * 3:
+                    bonus += LEXICAL_BOOST * 0.3
+        return (row.get("score") or 0.0) + bonus
 
     return sorted(candidates, key=adjusted_score, reverse=True)
 
@@ -103,7 +117,7 @@ def _filters(constraints: SearchConstraints, as_of: date) -> tuple[str, dict]:
     for column, operator, key in (
         ("price", ">=", "price_min"), ("price", "<=", "price_max"),
         ("area", ">=", "area_min"), ("area", "<=", "area_max"),
-        ("bedrooms", ">=", "bedrooms_min"),
+        ("bedrooms", ">=", "bedrooms_min"), ("floors", ">=", "floors_min"),
     ):
         value = getattr(constraints, key)
         if value is not None:
@@ -112,13 +126,19 @@ def _filters(constraints: SearchConstraints, as_of: date) -> tuple[str, dict]:
     if constraints.property_types:
         clauses.append("l.property_type = ANY(:property_types)")
         params["property_types"] = constraints.property_types
-    # Có cả quận cũ và phường mới thì tin phải thỏa cả hai (AND, spec 9.6)
+    if constraints.legal_groups:
+        clauses.append("l.legal_group = ANY(:legal_groups)")
+        params["legal_groups"] = constraints.legal_groups
+    # Có cả quận cũ và phường thì tin phải thỏa cả hai (AND, spec 9.6)
     if constraints.district_ids:
         clauses.append("l.old_district_id = ANY(:district_ids)")
         params["district_ids"] = constraints.district_ids
     if constraints.new_ward_ids:
         clauses.append("l.new_ward_id = ANY(:new_ward_ids)")
         params["new_ward_ids"] = constraints.new_ward_ids
+    if constraints.old_ward_ids:
+        clauses.append("l.old_ward_id = ANY(:old_ward_ids)")
+        params["old_ward_ids"] = constraints.old_ward_ids
     # Tin không có geom tự bị loại vì ST_DWithin(NULL) không đúng
     for i, poi in enumerate(constraints.near_pois):
         clauses.append(
@@ -173,6 +193,51 @@ class HybridSearch:
                     ids.extend(row.id for row in rows)
         return sorted(set(district_ids)), sorted(set(ward_ids)), unknown
 
+    async def resolve_areas_with_old(
+        self, district_names: list[str], ward_names: list[str],
+    ) -> tuple[list[int], list[int], list[int], list[str], list[str]]:
+        """Mở rộng resolve_areas: tên phường không có ở wards_new thì tra wards_old + mapping."""
+        district_ids, new_ward_ids, raw_unknown = await self.resolve_areas(
+            district_names, ward_names,
+        )
+        ward_inputs = {w.strip().lower(): w for w in ward_names}
+        old_ward_ids: list[int] = []
+        unknown: list[str] = []
+        notes: list[str] = []
+        for item in raw_unknown:
+            if item.strip().lower() not in ward_inputs:
+                unknown.append(item)
+                continue
+            cleaned = re.sub(r"^(?:phường|xã|p\.?)\s+", "", item.strip(), flags=re.IGNORECASE)
+            full_expr = FULL_NAME_SQL.replace("prefix", "wo.prefix").replace("name", "wo.name")
+            rows = (await self.session.execute(text(
+                f"SELECT wo.id, concat_ws(' ', nullif(wo.prefix, ''), wo.name) AS full_name,"
+                " d.id AS district_id, d.name AS district_name,"
+                " concat_ws(' ', nullif(wn.prefix, ''), wn.name) AS new_ward_name"
+                " FROM wards_old wo JOIN districts_old d ON d.id = wo.district_id"
+                " JOIN provinces_old po ON po.id = d.province_id"
+                " LEFT JOIN ward_mappings wm ON wm.old_ward_id = wo.id"
+                " LEFT JOIN wards_new wn ON wn.id = wm.new_ward_id"
+                " WHERE po.code = 'SG' AND (lower(unaccent(wo.name)) = lower(unaccent(:name))"
+                f" OR lower(unaccent({full_expr})) = lower(unaccent(:name)))"
+            ), {"name": cleaned})).mappings().all()
+            if district_ids:
+                scoped = [r for r in rows if r["district_id"] in district_ids]
+                rows = scoped or rows
+            if not rows:
+                unknown.append(item)
+                continue
+            old_ward_ids.extend(r["id"] for r in rows)
+            first = rows[0]
+            dist_name = next(
+                (r["district_name"] for r in rows if r["district_name"] in ("Quận 2", "Quận 9")),
+                first["district_name"],
+            )
+            new_ward_name = next((r["new_ward_name"] for r in rows if r["new_ward_name"]), None)
+            mapped = f" – thuộc {new_ward_name} mới" if new_ward_name else ""
+            notes.append(f"Đã nhận diện {first['full_name']} ({dist_name}{mapped}).")
+        return district_ids, new_ward_ids, sorted(set(old_ward_ids)), unknown, notes
+
     async def known_areas(self) -> tuple[list[str], list[str]]:
         """(tên phường/xã mới, tên đầy đủ quận/huyện cũ) của TP.HCM, để code tìm tên trong câu."""
         wards = await self.session.execute(
@@ -183,16 +248,31 @@ class HybridSearch:
             " WHERE province_id = (SELECT id FROM provinces_old WHERE code = 'SG')"))
         return list(wards.scalars()), list(districts.scalars())
 
+    async def known_old_wards(self) -> list[str]:
+        """Tên phường/xã cũ có tên riêng (không phải phường đánh số), dùng hỗ trợ quy đổi."""
+        rows = await self.session.execute(text(
+            "SELECT DISTINCT wo.name FROM wards_old wo"
+            " JOIN districts_old d ON d.id = wo.district_id"
+            " JOIN provinces_old po ON po.id = d.province_id"
+            " WHERE po.code = 'SG' AND wo.name !~ '^[0-9]+$'"
+        ))
+        return list(rows.scalars())
+
     async def area_names(self, constraints: SearchConstraints) -> list[str]:
         """Tên đầy đủ các khu vực đang chọn (để LLM và câu trả lời hiển thị, không phải ID)."""
         rows = await self.session.execute(
             text(
                 f"SELECT {FULL_NAME_SQL} FROM districts_old WHERE id = ANY(:district_ids)"
                 f" UNION ALL SELECT {FULL_NAME_SQL} FROM wards_new WHERE id = ANY(:ward_ids)"
+                f" UNION ALL SELECT {FULL_NAME_SQL} FROM wards_old WHERE id = ANY(:old_ward_ids)"
             ),
-            {"district_ids": constraints.district_ids, "ward_ids": constraints.new_ward_ids},
+            {
+                "district_ids": constraints.district_ids,
+                "ward_ids": constraints.new_ward_ids,
+                "old_ward_ids": constraints.old_ward_ids,
+            },
         )
-        return list(rows.scalars())
+        return list(dict.fromkeys(rows.scalars()))
 
     async def search(
         self, constraints: SearchConstraints, as_of: date
@@ -319,9 +399,15 @@ def relaxed_variants(
     if constraints.property_types:
         variants.append(("property_types", "bỏ điều kiện loại nhà đất",
                          constraints.model_copy(update={"property_types": []})))
-    if constraints.district_ids or constraints.new_ward_ids:
+    if constraints.legal_groups:
+        variants.append(("legal_groups", "bỏ điều kiện pháp lý",
+                         constraints.model_copy(update={"legal_groups": []})))
+    if constraints.floors_min is not None:
+        variants.append(("floors_min", "bỏ điều kiện số tầng tối thiểu",
+                         constraints.model_copy(update={"floors_min": None})))
+    if constraints.district_ids or constraints.new_ward_ids or constraints.old_ward_ids:
         variants.append(("location", "mở rộng ra toàn TP.HCM", constraints.model_copy(
-            update={"district_ids": [], "new_ward_ids": []})))
+            update={"district_ids": [], "new_ward_ids": [], "old_ward_ids": []})))
     return variants
 
 

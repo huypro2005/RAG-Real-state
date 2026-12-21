@@ -21,6 +21,7 @@ export function MessageBubble({ message, selected, shown, onSelect, onSend, isLa
   }
   const suggestions = isLast ? (message.prediction?.suggestions ?? message.result?.suggestions) : undefined;
   const relax = result?.status === "no_results" ? result.relax_options : [];
+  const sendCardAction = result && result.listings === shown ? onSend : undefined;
 
   return (
     <div className={`message message--${message.role}`}>
@@ -44,6 +45,7 @@ export function MessageBubble({ message, selected, shown, onSelect, onSend, isLa
               hit={hit}
               selected={selected === hit.listing_id && result.listings === shown}
               onSelect={() => onSelect(hit, result.listings)}
+              onSend={sendCardAction}
             />
           ))}
         </div>

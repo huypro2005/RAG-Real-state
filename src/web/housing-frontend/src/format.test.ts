@@ -59,10 +59,13 @@ describe("listingWarnings", () => {
     expect(listingWarnings(hit({ days_left: 0 }))).toEqual(["Sắp hết hạn (còn 0 ngày)"]);
     expect(listingWarnings(hit({ days_left: 4 }))).toEqual([]);
   });
-  it("đã hết hạn và tọa độ không đáng tin", () => {
-    expect(listingWarnings(hit({ days_left: -1, coords_reliable: false }))).toEqual([
+  it("đã hết hạn, tọa độ không đáng tin và sai lệch giá/m²", () => {
+    expect(listingWarnings(hit({
+      days_left: -1, coords_reliable: false, quality_flags: ["price_per_m2_mismatch"],
+    }))).toEqual([
       "Tin đã hết hạn",
       "Tọa độ chưa đáng tin",
+      "Giá/m² tin gốc có sai lệch",
     ]);
   });
 });

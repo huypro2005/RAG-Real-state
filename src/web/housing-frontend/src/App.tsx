@@ -85,6 +85,7 @@ export function App() {
           mode={mode}
           onMode={setMode}
           messages={chat.messages}
+          constraints={recommend.constraints}
           loading={chat.loading}
           selected={recommend.selected}
           shown={recommend.listings}

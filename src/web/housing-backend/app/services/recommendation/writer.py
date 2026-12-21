@@ -50,6 +50,13 @@ def _bounds(
     return [f"{label} từ {render(low)}"] if low is not None else []
 
 
+LEGAL_LABELS = {
+    "so_do_so_hong": "có sổ hồng/sổ đỏ",
+    "hop_dong_mua_ban": "hợp đồng mua bán",
+    "dang_cho_so": "đang chờ sổ",
+}
+
+
 def describe_constraints(constraints: SearchConstraints, areas: list[str]) -> str:
     """'Căn hộ chung cư; khu vực Quận 7; giá khoảng 2,4 tỷ – 3,15 tỷ; từ 2 phòng ngủ'."""
     c = constraints
@@ -62,6 +69,10 @@ def describe_constraints(constraints: SearchConstraints, areas: list[str]) -> st
     parts += _bounds("diện tích", c.area_min, c.area_max, lambda v: f"{format_number(v)} m²")
     if c.bedrooms_min is not None:
         parts.append(f"từ {c.bedrooms_min} phòng ngủ")
+    if c.floors_min is not None:
+        parts.append(f"từ {c.floors_min} tầng")
+    if c.legal_groups:
+        parts.append("pháp lý " + ", ".join(LEGAL_LABELS.get(g, g) for g in c.legal_groups))
     parts += [  # nêu rõ phạm vi đang tìm (named-places.md 2.5)
         f"gần {POI_NAMES[p.poi_type]} trong bán kính {format_distance(p.max_distance_m)}"
         for p in c.near_pois
@@ -94,6 +105,10 @@ def _listing_block(position: int, hit: ListingHit) -> str:
     if hit.similar_ids:
         lines.append("   Tin đăng lại tương tự: "
                      + ", ".join(f"[Tin {sid}]" for sid in hit.similar_ids))
+    if not hit.coords_reliable:
+        lines.append("   Lưu ý: Tọa độ tin đăng chưa đáng tin.")
+    if "price_per_m2_mismatch" in hit.quality_flags:
+        lines.append("   Lưu ý: Giá/m² ghi trên tin gốc có sai lệch với giá tổng.")
     return "\n".join(lines)
 
 
@@ -199,6 +214,16 @@ def describe_changes(
     if old.property_types and new.property_types != old.property_types:
         changes.append("Đã đổi loại nhà đất: " + ", ".join(new.property_types) + "."
                        if new.property_types else "Đã bỏ điều kiện loại nhà đất.")
+    if new.legal_groups != old.legal_groups:
+        changes.append(
+            "Đã lọc pháp lý: " + ", ".join(LEGAL_LABELS.get(g, g) for g in new.legal_groups) + "."
+            if new.legal_groups else "Đã bỏ điều kiện pháp lý."
+        )
+    if new.floors_min != old.floors_min:
+        changes.append(
+            f"Đã lọc từ {new.floors_min} tầng trở lên."
+            if new.floors_min is not None else "Đã bỏ điều kiện số tầng tối thiểu."
+        )
     dropped_pois = {p.poi_type for p in old.near_pois} - {p.poi_type for p in new.near_pois}
     changes += [f"Đã bỏ điều kiện gần {POI_NAMES[poi_type]}." for poi_type in sorted(dropped_pois)]
     return changes

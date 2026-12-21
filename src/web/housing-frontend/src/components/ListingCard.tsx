@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import type { KeyboardEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import type { ListingHit } from "../api";
 import {
   POI_LABELS, formatArea, formatDate, formatDistance, formatPrice, formatPricePerM2, listingWarnings, propertyKind,
@@ -11,14 +11,17 @@ interface Props {
   hit: ListingHit;
   selected: boolean;
   onSelect: () => void;
+  onSend?: (text: string) => void;
 }
 
 const POI_ORDER: PoiType[] = ["truong_hoc", "benh_vien", "cho"];
 
 /** Thẻ tin rao: giá là tiêu điểm, rồi giá/m² + diện tích, loại nhà + quận, địa chỉ, hàng khoảng cách tiện ích. */
-export function ListingCard({ hit, selected, onSelect }: Props) {
+export function ListingCard({ hit, selected, onSelect, onSend }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const [showSimilar, setShowSimilar] = useState(false);
   const warnings = listingWarnings(hit);
+  const similarIds = hit.similar_ids ?? [];
   const facts = [
     hit.area > 0 ? formatPricePerM2(hit.price / hit.area) : null,
     formatArea(hit.area),
@@ -77,16 +80,61 @@ export function ListingCard({ hit, selected, onSelect }: Props) {
             ))}
           </p>
         )}
+        {similarIds.length > 0 && (
+          <div className="card__similar">
+            <button
+              type="button"
+              className="btn-link"
+              onClick={(event: MouseEvent) => {
+                event.stopPropagation();
+                setShowSimilar((v) => !v);
+              }}
+            >
+              +{similarIds.length} tin đăng lại tương tự {showSimilar ? "▴" : "▾"}
+            </button>
+            {showSimilar && (
+              <p className="card__similar-ids">
+                Mã tin cùng căn/cùng giá: {similarIds.map((id) => `#${id}`).join(", ")}
+              </p>
+            )}
+          </div>
+        )}
         <p className="card__foot">
           <span>{hit.posted_at ? `Đăng ${formatDate(hit.posted_at)}` : ""}</span>
-          <a
-            href={hit.listing_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(event) => event.stopPropagation()}
-          >
-            Xem tin gốc <span aria-hidden="true">→</span>
-          </a>
+          <span className="card__actions">
+            {onSend && (
+              <>
+                <button
+                  type="button"
+                  className="btn-mini"
+                  onClick={(event: MouseEvent) => {
+                    event.stopPropagation();
+                    onSend(`Chi tiết căn ${hit.position}`);
+                  }}
+                >
+                  Chi tiết
+                </button>
+                <button
+                  type="button"
+                  className="btn-mini"
+                  onClick={(event: MouseEvent) => {
+                    event.stopPropagation();
+                    onSend(`Căn ${hit.position} giá có hợp lý không?`);
+                  }}
+                >
+                  Định giá
+                </button>
+              </>
+            )}
+            <a
+              href={hit.listing_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => event.stopPropagation()}
+            >
+              Xem tin gốc <span aria-hidden="true">→</span>
+            </a>
+          </span>
         </p>
       </div>
     </article>
