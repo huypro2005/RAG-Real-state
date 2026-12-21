@@ -179,6 +179,15 @@ class ChatRequest(BaseModel):
     as_of: date | None = None
 
 
+class WardChoice(BaseModel):
+    """Một ứng viên phường/xã khi tên trùng giữa địa chỉ mới và địa chỉ cũ."""
+
+    label: str
+    kind: Literal["old_ward", "new_ward"]
+    ward_ids: list[int]
+    note: str = ""
+
+
 class ConversationState(BaseModel):
     conversation_id: str
     constraints: SearchConstraints = SearchConstraints()
@@ -186,5 +195,6 @@ class ConversationState(BaseModel):
     pending_question: str | None = None   # câu hỏi bổ sung đang chờ người dùng trả lời
     pending_value: float | None = None    # giá tối đa đang chờ xác nhận ("ừ" thì áp, spec 9 #29d)
     pending_places: list[PlaceConstraint] = []  # ứng viên địa điểm đang chờ người dùng chọn
+    pending_wards: list[WardChoice] = []  # ứng viên phường trùng tên cũ/mới đang chờ chọn
     last_status: TurnStatus | None = None  # ok/no_results của lượt tìm gần nhất
     history: list[dict[str, str]] = []    # 6 lượt gần nhất: {"role", "content"}

@@ -4,9 +4,11 @@ Lọc cứng luôn chạy trong SQL trước khi sắp xếp, nên điều kiệ
 (Kaggle) lỗi; khi đó tin được sắp theo ngày đăng mới nhất và kết quả gắn cờ degraded.
 """
 
+import dataclasses
 import logging
 import math
 import re
+from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
@@ -21,6 +23,7 @@ from app.services.recommendation.schemas import (
     ListingHit,
     RelaxOption,
     SearchConstraints,
+    WardChoice,
 )
 from app.services.recommendation.text_rules import fold, phrases
 
@@ -152,6 +155,45 @@ def _filters(constraints: SearchConstraints, as_of: date) -> tuple[str, dict]:
     return " AND ".join(clauses + where), params | place_params
 
 
+@dataclass
+class AreaOutcome:
+    """Kết quả tra cứu khu vực cho 1 lượt: ID cũ/mới, tên không rõ, ghi chú hoặc hỏi trùng tên."""
+
+    district_ids: list[int]
+    new_ward_ids: list[int]
+    old_ward_ids: list[int]
+    unknown: list[str]
+    notes: list[str]
+    ward_question: str | None = None
+    ward_choices: list[WardChoice] = dataclasses.field(default_factory=list)
+
+
+def _strip_ward_prefix(raw: str) -> str:
+    return re.sub(r"^(?:phường|xã|p\.?)\s+", "", raw.strip(), flags=re.IGNORECASE)
+
+
+def _merge_thuduc_old_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Loại bản ghi Thủ Đức trùng phường Q2/Q9, nhưng giữ lại new_ward_id nếu Q2/Q9 chưa map."""
+    by_name: dict[str, tuple[int | None, str | None]] = {}
+    q29_names: set[str] = set()
+    for r in rows:
+        key = r["name"].lower()
+        if r["new_ward_id"]:
+            by_name.setdefault(key, (r["new_ward_id"], r["new_ward_name"]))
+        if r["district_name"] in ("Quận 2", "Quận 9"):
+            q29_names.add(key)
+    merged: list[dict[str, Any]] = []
+    for r in rows:
+        key = r["name"].lower()
+        if r["district_name"] == "Thủ Đức" and key in q29_names:
+            continue
+        item = dict(r)
+        if not item["new_ward_id"] and key in by_name:
+            item["new_ward_id"], item["new_ward_name"] = by_name[key]
+        merged.append(item)
+    return merged
+
+
 class HybridSearch:
     """Mọi truy vấn DB của mode recommendation. Giá trị người dùng luôn qua placeholder."""
 
@@ -193,34 +235,106 @@ class HybridSearch:
                     ids.extend(row.id for row in rows)
         return sorted(set(district_ids)), sorted(set(ward_ids)), unknown
 
-    async def resolve_areas_with_old(
+    async def _query_new_wards(self, cleaned: str) -> list[dict[str, Any]]:
+        rows = (await self.session.execute(text(
+            "SELECT wn.id, wn.name,"
+            " concat_ws(' ', nullif(wn.prefix, ''), wn.name) AS full_name"
+            " FROM wards_new wn JOIN provinces_new pn ON pn.id = wn.province_id"
+            " WHERE pn.code = 'SG' AND lower(wn.name) = lower(:name)"
+        ), {"name": cleaned})).mappings().all()
+        return [dict(r) for r in rows]
+
+    async def _query_old_wards(
+        self, cleaned: str, exact_accent: bool = False,
+    ) -> list[dict[str, Any]]:
+        cmp = "lower(wo.name) = lower(:name)" if exact_accent else (
+            "lower(unaccent(wo.name)) = lower(unaccent(:name))"
+        )
+        full_expr = FULL_NAME_SQL.replace("prefix", "wo.prefix").replace("name", "wo.name")
+        extra = "" if exact_accent else f" OR lower(unaccent({full_expr})) = lower(unaccent(:name))"
+        rows = (await self.session.execute(text(
+            f"SELECT wo.id, wo.name, concat_ws(' ', nullif(wo.prefix, ''), wo.name) AS full_name,"
+            " d.id AS district_id, d.name AS district_name,"
+            " wm.new_ward_id AS new_ward_id,"
+            " concat_ws(' ', nullif(wn.prefix, ''), wn.name) AS new_ward_name"
+            " FROM wards_old wo JOIN districts_old d ON d.id = wo.district_id"
+            " JOIN provinces_old po ON po.id = d.province_id"
+            " LEFT JOIN ward_mappings wm ON wm.old_ward_id = wo.id"
+            " LEFT JOIN wards_new wn ON wn.id = wm.new_ward_id"
+            f" WHERE po.code = 'SG' AND ({cmp}{extra})"
+        ), {"name": cleaned})).mappings().all()
+        return [dict(r) for r in rows]
+
+    async def resolve_areas_for_turn(
         self, district_names: list[str], ward_names: list[str],
-    ) -> tuple[list[int], list[int], list[int], list[str], list[str]]:
-        """Mở rộng resolve_areas: tên phường không có ở wards_new thì tra wards_old + mapping."""
+    ) -> AreaOutcome:
+        """Tra cứu khu vực kèm phát hiện phường trùng tên giữa địa chỉ mới và cũ."""
         district_ids, new_ward_ids, raw_unknown = await self.resolve_areas(
             district_names, ward_names,
         )
         ward_inputs = {w.strip().lower(): w for w in ward_names}
+        unknown_set = {u.strip().lower() for u in raw_unknown}
         old_ward_ids: list[int] = []
         unknown: list[str] = []
         notes: list[str] = []
+
+        for item in ward_names:
+            if item.strip().lower() in unknown_set:
+                continue
+            cleaned = _strip_ward_prefix(item)
+            wn_rows = await self._query_new_wards(cleaned)
+            raw_old = await self._query_old_wards(cleaned, exact_accent=True)
+            old_rows = _merge_thuduc_old_rows(raw_old)
+            if not wn_rows or not old_rows:
+                continue
+            wn = wn_rows[0]
+            if district_ids:
+                scoped = [r for r in old_rows if r["district_id"] in district_ids]
+                if scoped and all(r["new_ward_id"] != wn["id"] for r in scoped):
+                    new_ward_ids = [wid for wid in new_ward_ids if wid != wn["id"]]
+                    old_ward_ids.extend(r["id"] for r in scoped)
+                    first = scoped[0]
+                    new_name = first["new_ward_name"]
+                    mapped = f" – thuộc {new_name} mới" if new_name else ""
+                    notes.append(
+                        f"Đã nhận diện {first['full_name']} ({first['district_name']}{mapped})."
+                    )
+                continue
+            diff_old = [r for r in old_rows if r["new_ward_id"] and r["new_ward_id"] != wn["id"]]
+            if not diff_old:
+                continue
+            grouped_choices: dict[tuple[str, str], list[int]] = {}
+            labels: dict[tuple[str, str], str] = {}
+            for r in diff_old:
+                key = (r["district_name"], r["new_ward_name"])
+                grouped_choices.setdefault(key, []).append(r["id"])
+                labels[key] = r["full_name"]
+            choices = [
+                WardChoice(
+                    label=f"{labels[key]} ({dist_name} cũ – nay là {new_name})",
+                    kind="old_ward",
+                    ward_ids=ids,
+                    note=f"Đã nhận diện {labels[key]} ({dist_name} – thuộc {new_name} mới).",
+                )
+                for key, ids in grouped_choices.items()
+                for dist_name, new_name in [key]
+            ]
+            choices.append(
+                WardChoice(label=f"{wn['full_name']} (mới)", kind="new_ward", ward_ids=[wn["id"]])
+            )
+            question = (
+                f"Tên {wn['full_name']} trùng giữa địa chỉ cũ và mới. "
+                "Bạn muốn tìm ở khu vực nào?"
+            )
+            return AreaOutcome(
+                district_ids, [], [], [], [], ward_question=question, ward_choices=choices,
+            )
+
         for item in raw_unknown:
             if item.strip().lower() not in ward_inputs:
                 unknown.append(item)
                 continue
-            cleaned = re.sub(r"^(?:phường|xã|p\.?)\s+", "", item.strip(), flags=re.IGNORECASE)
-            full_expr = FULL_NAME_SQL.replace("prefix", "wo.prefix").replace("name", "wo.name")
-            rows = (await self.session.execute(text(
-                f"SELECT wo.id, concat_ws(' ', nullif(wo.prefix, ''), wo.name) AS full_name,"
-                " d.id AS district_id, d.name AS district_name,"
-                " concat_ws(' ', nullif(wn.prefix, ''), wn.name) AS new_ward_name"
-                " FROM wards_old wo JOIN districts_old d ON d.id = wo.district_id"
-                " JOIN provinces_old po ON po.id = d.province_id"
-                " LEFT JOIN ward_mappings wm ON wm.old_ward_id = wo.id"
-                " LEFT JOIN wards_new wn ON wn.id = wm.new_ward_id"
-                " WHERE po.code = 'SG' AND (lower(unaccent(wo.name)) = lower(unaccent(:name))"
-                f" OR lower(unaccent({full_expr})) = lower(unaccent(:name)))"
-            ), {"name": cleaned})).mappings().all()
+            rows = await self._query_old_wards(_strip_ward_prefix(item))
             if district_ids:
                 scoped = [r for r in rows if r["district_id"] in district_ids]
                 rows = scoped or rows
@@ -236,7 +350,20 @@ class HybridSearch:
             new_ward_name = next((r["new_ward_name"] for r in rows if r["new_ward_name"]), None)
             mapped = f" – thuộc {new_ward_name} mới" if new_ward_name else ""
             notes.append(f"Đã nhận diện {first['full_name']} ({dist_name}{mapped}).")
-        return district_ids, new_ward_ids, sorted(set(old_ward_ids)), unknown, notes
+
+        return AreaOutcome(
+            district_ids, new_ward_ids, sorted(set(old_ward_ids)), unknown, notes,
+        )
+
+    async def resolve_areas_with_old(
+        self, district_names: list[str], ward_names: list[str],
+    ) -> tuple[list[int], list[int], list[int], list[str], list[str]]:
+        """Mở rộng resolve_areas: tên phường không có ở wards_new thì tra wards_old + mapping."""
+        outcome = await self.resolve_areas_for_turn(district_names, ward_names)
+        return (
+            outcome.district_ids, outcome.new_ward_ids, outcome.old_ward_ids,
+            outcome.unknown, outcome.notes,
+        )
 
     async def known_areas(self) -> tuple[list[str], list[str]]:
         """(tên phường/xã mới, tên đầy đủ quận/huyện cũ) của TP.HCM, để code tìm tên trong câu."""

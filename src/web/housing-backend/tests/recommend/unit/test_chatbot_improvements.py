@@ -176,3 +176,54 @@ def test_legal_and_floors_sql_filter(run_db, make_search):
         assert all(r["legal_group"] == "so_do_so_hong" and r["floors"] >= 3 for r in rows)
 
     run_db(check)
+
+
+def test_ambiguous_ward_prompts_chips_and_scoped_district():
+    if not os.environ.get("DATABASE_URL"):
+        pytest.skip("chưa đặt DATABASE_URL")
+    import asyncio
+
+    async def scenario():
+        # 1) Không kèm quận: "Phường Phú Mỹ" trùng mới vs Quận 7 cũ -> hỏi xác nhận + 2 chip
+        service = RecommendationService(
+            interpreter=FakeInterpreter([
+                plan(price_max=9000, property_kinds=["nha_rieng"],
+                     legal_groups=["so_do_so_hong"], floors_min=2,
+                     new_ward_names=["Phường Phú Mỹ"]),
+                plan(price_max=9000, property_kinds=["nha_rieng"],
+                     district_names=["Quận 7"], new_ward_names=["Phường Phú Mỹ"]),
+                plan(price_max=9000, property_kinds=["nha_rieng"],
+                     new_ward_names=["Phường An Khánh"]),
+            ]),
+            embedding_client=FakeEmbeddingClient(),
+            rerank_enabled=False,
+        )
+        turn1 = await service.chat(
+            None, "Tìm nhà riêng phường Phú Mỹ có sổ hồng từ 2 tầng dưới 9 tỷ", AS_OF,
+        )
+        assert turn1.status == "need_clarification"
+        assert turn1.suggestions == [
+            "Phường Phú Mỹ (Quận 7 cũ – nay là Phường Tân Mỹ)",
+            "Phường Phú Mỹ (mới)",
+        ]
+
+        # 2) Bấm chip 1 -> chạy thẳng ra tin nhà riêng ở Quận 7 cũ, giữ nguyên bộ lọc lượt 1
+        turn2 = await service.chat(turn1.conversation_id, turn1.suggestions[0], AS_OF)
+        assert turn2.status == "ok" and len(turn2.listings) >= 1
+        assert "Tân Mỹ" in turn2.answer
+        assert turn2.constraints.price_max == 9000
+
+        # 3) Đã kèm Quận 7 ngay từ đầu -> đi thẳng không cần hỏi lại
+        turn3 = await service.chat(
+            None, "Tìm nhà riêng phường Phú Mỹ Quận 7 dưới 9 tỷ", AS_OF,
+        )
+        assert turn3.status == "ok" and len(turn3.listings) >= 1
+        assert turn3.suggestions == []
+
+        # 4) Phường giữ nguyên tên như "Phường An Khánh" -> không hỏi thừa
+        turn4 = await service.chat(
+            None, "Tìm nhà riêng phường An Khánh dưới 9 tỷ", AS_OF,
+        )
+        assert turn4.suggestions == []
+
+    asyncio.run(scenario())

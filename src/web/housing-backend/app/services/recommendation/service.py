@@ -27,9 +27,10 @@ from app.services.recommendation.schemas import (
     PoiRequest,
     SearchConstraints,
     TurnPlan,
+    WardChoice,
 )
-from app.services.recommendation.search import TOP_K, HybridSearch
-from app.services.recommendation.text_rules import Correction, MessageRules, phrases
+from app.services.recommendation.search import TOP_K, AreaOutcome, HybridSearch
+from app.services.recommendation.text_rules import Correction, MessageRules, fold, phrases
 from app.services.recommendation.writer import (
     OUT_OF_SCOPE_ANSWER,
     ask_budget_or_area,
@@ -211,6 +212,29 @@ def _result(state: ConversationState, status: str, answer: str, **fields) -> Cha
     )
 
 
+def _pick_ward(choices: list[WardChoice], message: str) -> WardChoice | None:
+    """Khớp lựa chọn chip phường cũ/mới bằng nhãn đầy đủ, số thứ tự hoặc tên quận."""
+    if not choices:
+        return None
+    msg = fold(message).strip()
+    for choice in choices:
+        if msg == fold(choice.label).strip():
+            return choice
+    if msg.isdigit() and 1 <= int(msg) <= len(choices):
+        return choices[int(msg) - 1]
+    old_choices = [c for c in choices if c.kind == "old_ward"]
+    new_choices = [c for c in choices if c.kind == "new_ward"]
+    if len(new_choices) == 1 and "moi" in msg and "cu" not in msg and "nay la" not in msg:
+        return new_choices[0]
+    if len(old_choices) == 1 and ("cu" in msg or "dau" in msg):
+        return old_choices[0]
+    for choice in old_choices:
+        dist_part = fold(choice.label.split("(", 1)[-1].split(" cu", 1)[0]).strip()
+        if dist_part and dist_part in msg:
+            return choice
+    return None
+
+
 class RecommendationService:
     """Một lượt: đọc state -> hiểu câu -> chọn nhánh -> tìm/trả lời -> lưu state."""
 
@@ -269,6 +293,15 @@ class RecommendationService:
         """Hiểu câu (hoặc xử lý câu xác nhận ngân sách) rồi chọn nhánh trả lời."""
         areas = await search.area_names(state.constraints)
         rules = MessageRules(message)  # LLM chỉ đề xuất; quy tắc tất định có quyền bác
+        pending_wards, state.pending_wards = state.pending_wards, []
+        if picked_ward := _pick_ward(pending_wards, message):
+            old = state.constraints
+            merged = old.model_copy(deep=True)
+            merged.district_ids = []
+            merged.new_ward_ids = picked_ward.ward_ids if picked_ward.kind == "new_ward" else []
+            merged.old_ward_ids = picked_ward.ward_ids if picked_ward.kind == "old_ward" else []
+            note_list = [picked_ward.note] if picked_ward.note else []
+            return await self._execute_search(state, old, merged, areas, note_list, as_of, search)
         pending_places, state.pending_places = state.pending_places, []  # câu khác: bỏ chờ
         picked = self.places.choose(state.constraints, pending_places, message,
                                     rules.confirmation() == "yes")  # chọn bằng code, khỏi gọi LLM
@@ -326,22 +359,38 @@ class RecommendationService:
         merged_or_reply = await self._merge_or_ask(state, fixed, rules, note, search, found)
         if isinstance(merged_or_reply, ChatTurnResult):
             return merged_or_reply
-        merged, area_notes = merged_or_reply
+        merged, area_out = merged_or_reply
+        if area_out.ward_question:
+            state.constraints, state.pending_wards = merged, area_out.ward_choices
+            result = self._clarify(state, "ward", note + area_out.ward_question)
+            return result.model_copy(
+                update={"suggestions": [c.label for c in area_out.ward_choices]}
+            )
         if found.question:  # trùng tên / điểm Goong: điều kiện khác đã áp, hỏi rồi mới tìm
             state.constraints, state.pending_places = merged, found.pending
             result = self._clarify(state, "place", note + found.question)
             return result.model_copy(update={"suggestions": found.suggestions})
 
+        extra_notes = area_out.notes + found.notes + PlaceResolver.shrink_notes(
+            old.near_places, merged.near_places, rules.text)
+        return await self._execute_search(
+            state, old, merged, old_areas, extra_notes, as_of, search,
+            note=note, cheaper=delta.cheaper, ignored=fixed.ignored,
+        )
+
+    async def _execute_search(
+        self, state: ConversationState, old: SearchConstraints, merged: SearchConstraints,
+        old_areas: list[str], extra_notes: list[str], as_of: date, search: HybridSearch,
+        note: str = "", cheaper: bool = False, ignored: list[str] | None = None,
+    ) -> ChatTurnResult:
         state.constraints, state.pending_question = merged, None
         new_areas = await search.area_names(merged)
         changes = [note.strip()] if note else describe_changes(  # sau reset không so với state cũ
-            old, merged, old_areas, new_areas, cheaper=delta.cheaper,
+            old, merged, old_areas, new_areas, cheaper=cheaper,
         )
-        changes += area_notes + found.notes + PlaceResolver.shrink_notes(
-            old.near_places, merged.near_places, rules.text)
-        if fixed.ignored:  # spec 9 #32d: nói rõ điều kiện chưa hiểu, không bỏ im
-            unknown = ", ".join(fixed.ignored)
-            changes.append(f"Mình chưa hiểu rõ điều kiện {unknown} nên chưa áp dụng.")
+        changes += extra_notes
+        if ignored:  # spec 9 #32d: nói rõ điều kiện chưa hiểu, không bỏ im
+            changes.append(f"Mình chưa hiểu rõ điều kiện {', '.join(ignored)} nên chưa áp dụng.")
         hits, degraded = await search.search(merged, as_of)
         if hits:
             state.last_results = [hit.listing_id for hit in hits]
@@ -362,17 +411,15 @@ class RecommendationService:
     async def _merge_or_ask(
         self, state: ConversationState, fixed: Correction, rules: MessageRules, note: str,
         search: HybridSearch, found: PlaceOutcome,
-    ) -> tuple[SearchConstraints, list[str]] | ChatTurnResult:
-        """(điều kiện sau merge, ghi chú quy đổi khu vực), hoặc câu hỏi lại khi thiếu/sai."""
+    ) -> tuple[SearchConstraints, AreaOutcome] | ChatTurnResult:
+        """(điều kiện sau merge, kết quả tra khu vực), hoặc câu hỏi lại khi thiếu/sai."""
         plan = fixed.plan
         old, delta = state.constraints, plan.set_fields
-        district_ids, ward_ids, old_ward_ids, unknown, area_notes = (
-            await search.resolve_areas_with_old(delta.district_names, delta.new_ward_names)
-        )
-        if unknown:
+        area_out = await search.resolve_areas_for_turn(delta.district_names, delta.new_ward_names)
+        if area_out.unknown:
             return self._clarify(state, "area", note + (
-                f"Mình không tìm thấy khu vực {', '.join(unknown)} ở TP.HCM. Bạn kiểm tra lại "
-                "tên quận/huyện hoặc tên phường/xã giúp mình nhé."))
+                f"Mình không tìm thấy khu vực {', '.join(area_out.unknown)} ở TP.HCM. Bạn kiểm tra "
+                "lại tên quận/huyện hoặc tên phường/xã giúp mình nhé."))
         if delta.cheaper and old.price_max is None and delta.price_max is None:
             return self._clarify(state, "price_max", note
                                  + "Bạn cho mình biết ngân sách tối đa để mình giảm bớt nhé.")
@@ -381,7 +428,11 @@ class RecommendationService:
             return self._clarify(state, "confirm_budget", note
                                  + ask_confirm_budget(delta.price_max, old.price_max))
 
-        merged = merge_constraints(old, plan, district_ids, ward_ids, old_ward_ids)
+        merged = merge_constraints(
+            old, plan, area_out.district_ids, area_out.new_ward_ids, area_out.old_ward_ids,
+        )
+        if area_out.ward_question:
+            merged.district_ids, merged.new_ward_ids, merged.old_ward_ids = [], [], []
         merged.near_places = PlaceResolver.merge(merged.near_places, found.places)
         merged.soft_query = ", ".join([*phrases(merged.soft_query), *found.soft_names]) or None
         if problems := validate_constraints(merged):  # spec 9.3: không áp delta
@@ -395,13 +446,13 @@ class RecommendationService:
                 "Bạn nói lại giúp mình nhé."))
         if (merged.price_min is None and merged.price_max is None and not merged.district_ids
                 and not merged.new_ward_ids and not merged.old_ward_ids
-                and not merged.near_places and not found.pending):
+                and not merged.near_places and not found.pending and not area_out.ward_question):
             state.constraints = merged  # điều kiện một phần vẫn giữ cho lượt sau
             known = ", ".join(merged.property_types)
             repeated = state.pending_question == "budget_or_area"
             return self._clarify(state, "budget_or_area",
                                  ask_budget_or_area(note, repeated, known))
-        return merged, area_notes
+        return merged, area_out
 
     async def _answer_about_results(
         self, state: ConversationState, rules: MessageRules, message: str,
