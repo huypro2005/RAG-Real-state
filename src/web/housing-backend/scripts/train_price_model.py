@@ -1,7 +1,7 @@
-"""Train mô hình dự đoán giá: SimpleImputer(median) + ExtraTreesRegressor(200 cây), mục tiêu
-log(giá/m²), chia StratifiedShuffleSplit theo khoảng cách tới trung tâm, lọc ngoại lai chỉ trên
-tập train (như retrain.py của đồ án 1). Thêm hai đặc trưng số trường học trong 1 km và 3 km,
-đếm từ bảng pois của DB mà backend đang dùng (DATABASE_URL) nên cần Postgres đang chạy.
+"""Train mô hình dự đoán giá: SimpleImputer(median) + ExtraTreesRegressor(EXTRA_TREES_PARAMS),
+mục tiêu log(giá/m²), chia StratifiedShuffleSplit theo khoảng cách tới trung tâm, lọc ngoại lai
+chỉ trên tập train (như retrain.py của đồ án 1). Thêm hai đặc trưng số trường học trong 1 km và
+3 km, đếm từ bảng pois của DB mà backend đang dùng (DATABASE_URL) nên cần Postgres đang chạy.
 
 Chạy trong src/web/housing-backend/:
     python scripts/train_price_model.py
@@ -22,6 +22,7 @@ from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 
 from app.core.config import get_settings
+from app.services.prediction.constants import EXTRA_TREES_PARAMS
 from app.services.prediction.predictor import FEATURES
 from app.services.prediction.schools import SchoolCounter
 from app.services.prediction.training_table import TrainingTableCleaner
@@ -39,7 +40,7 @@ METRICS_PATH = BACKEND_DIR / "models/price_rf.metrics.json"
 MAX_BEDROOMS_EXCLUSIVE, MAX_FRONTAGE, MAX_PRICE_PER_M2 = 11, 30, 500
 AREA_RANGE = (15, 500)
 MIN_GROUP_SAMPLES = 10  # nhóm quận/loại ít hơn thì median không ổn định
-N_TREES, N_JOBS = 200, 4
+N_JOBS = 4
 
 
 class PriceModelTrainer:
@@ -100,7 +101,7 @@ class PriceModelTrainer:
     def fit(self, train: pd.DataFrame) -> Pipeline:
         pipeline = Pipeline([
             ("imputer", SimpleImputer(strategy="median")),
-            ("model", ExtraTreesRegressor(n_estimators=N_TREES, n_jobs=N_JOBS, random_state=42)),
+            ("model", ExtraTreesRegressor(**EXTRA_TREES_PARAMS, n_jobs=N_JOBS, random_state=42)),
         ])
         return pipeline.fit(train[FEATURES], np.log(train["giá/m2"]))
 
