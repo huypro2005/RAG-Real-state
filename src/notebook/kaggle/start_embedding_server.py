@@ -17,8 +17,28 @@ ROOT = NOTEBOOK_DIR.parents[2]
 ENV_FILES = (ROOT / 'src/pipeline/.env', ROOT / 'src/web/housing-backend/.env')
 SLUG = 'housing-bge-m3-embedding-server'
 TITLE = 'Housing BGE M3 Embedding Server'
-URL_PATTERN = re.compile(r'^EMBEDDING_API_URL=(https://[a-z0-9-]+\.trycloudflare\.com)$', re.MULTILINE)
+URL_PATTERN = re.compile(r'^EMBEDDING_API_URL=(https://[a-z0-9-]+\.ngrok-free\.dev)$', re.MULTILINE)
 KEY_PATTERN = re.compile(r'^EMBEDDING_API_KEY=([!-~]+)$', re.MULTILINE)
+
+
+def _inject_ngrok_token(notebook_path: Path, dest: Path) -> None:
+    """Chèn NGROK_AUTH_TOKEN từ .env local vào notebook trước khi push.
+
+    Kaggle Secrets không tự gắn khi push bằng API, nên ta đặt token vào
+    biến môi trường ngay trong notebook để cell 4 đọc được qua os.environ.
+    """
+    ngrok_token = os.environ.get('NGROK_AUTH_TOKEN') or dotenv_values(ROOT / '.env').get('NGROK_AUTH_TOKEN', '')
+    if not ngrok_token:
+        raise SystemExit('Thiếu NGROK_AUTH_TOKEN (biến môi trường hoặc .env gốc).')
+    nb = json.loads(notebook_path.read_text(encoding='utf-8'))
+    setup_cell = {
+        'cell_type': 'code', 'metadata': {}, 'outputs': [],
+        'execution_count': None,
+        'source': [f'import os\nos.environ["NGROK_AUTH_TOKEN"] = "{ngrok_token}"'],
+    }
+    # Chèn ngay trước cell 4 (index 4) — sau cell 3 (API server)
+    nb['cells'].insert(4, setup_cell)
+    dest.write_text(json.dumps(nb), encoding='utf-8')
 
 
 def start_notebook(api, ref, runtime):
@@ -30,7 +50,7 @@ def start_notebook(api, ref, runtime):
         'enable_gpu': True, 'enable_internet': True,
     }
     with tempfile.TemporaryDirectory() as temp_dir:
-        shutil.copyfile(notebook, Path(temp_dir) / notebook.name)
+        _inject_ngrok_token(notebook, Path(temp_dir) / notebook.name)
         (Path(temp_dir) / 'kernel-metadata.json').write_text(json.dumps(metadata), encoding='utf-8')
         result = api.kernels_push(temp_dir, timeout=runtime, acc='NvidiaTeslaT4')
     if result is None or result.error or not result.version_number:
@@ -52,7 +72,7 @@ def notebook_is_active(api, ref):
 
 def read_endpoint(api, ref):
     """Lấy URL và key từ log phiên riêng tư, không ghi log chứa key ra terminal."""
-    for attempt in range(12):
+    for attempt in range(36):
         log = ''
         try:
             for event in api.kernels_logs_stream(ref):
@@ -61,11 +81,11 @@ def read_endpoint(api, ref):
                 if url and key:
                     return url.group(1), key.group(1)
         except requests.HTTPError as error:
-            if error.response is None or error.response.status_code not in (404, 429, 502, 503, 504):
+            if error.response is None or error.response.status_code not in (400, 404, 429, 502, 503, 504):
                 raise
         except (requests.ConnectionError, requests.exceptions.ChunkedEncodingError):
             pass
-        if attempt < 11:
+        if attempt < 35:
             time.sleep(10)
     raise SystemExit('Chưa đọc được URL/key từ phiên Kaggle. Kiểm tra trạng thái notebook rồi chạy lại với --attach.')
 

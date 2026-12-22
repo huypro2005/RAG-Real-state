@@ -27,6 +27,7 @@ services:
     restart: "no"
     environment:
       KAGGLE_API_TOKEN: ${KAGGLE_API_TOKEN:-}
+      NGROK_AUTH_TOKEN: ${NGROK_AUTH_TOKEN:-}
     command:
       - timeout
       - 15m
