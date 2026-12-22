@@ -64,7 +64,8 @@ Chạy lại không nhân đôi, không xóa tin cũ. Chi tiết và giao diện
 
 ## 6. (Tuỳ chọn) Tạo embedding để gợi ý theo ngữ nghĩa
 
-Đặt `KAGGLE_API_TOKEN` trong `.env` ở gốc, rồi:
+Đặt `KAGGLE_API_TOKEN` và `NGROK_AUTH_TOKEN` (auth token trên [dashboard ngrok](https://dashboard.ngrok.com/get-started/your-authtoken))
+trong `.env` ở gốc, rồi:
 
 ```powershell
 & $PY -m pip install "kaggle>=2.2.5,<3" six                      # chỉ lần đầu
@@ -73,7 +74,8 @@ Chạy lại không nhân đôi, không xóa tin cũ. Chi tiết và giao diện
 ```
 
 Phiên Kaggle chạy tối đa một giờ (đổi bằng `--runtime <giây>`); mỗi phiên có URL mới nên phải khởi động lại backend. Nối lại phiên đang
-chạy: `--attach <owner/notebook/version>`. Xong thì bấm **Stop session** trên Kaggle. Log có khóa API, đừng công khai notebook.
+chạy: `--attach <owner/notebook/version>`. Xong thì bấm **Stop session** trên Kaggle. Script chèn `NGROK_AUTH_TOKEN` vào bản notebook
+đẩy lên Kaggle, và log có khóa API: luôn để notebook riêng tư.
 
 ## 7. Mô hình dự đoán giá
 
