@@ -13,6 +13,7 @@ const OPTIONAL_ORDER: OptionalField[] = ["bedrooms", "floors", "frontage"];
 const SOURCE_NOTES: Record<PriceLocation["source"], string> = {
   user: "Tọa độ bạn chọn",
   goong: "Tọa độ tìm từ địa chỉ",
+  ward_centroid: "Không tìm thấy địa chỉ trong phường, dùng tâm phường",
   district_centroid: "Không tìm thấy địa chỉ trong quận, dùng tâm quận",
 };
 

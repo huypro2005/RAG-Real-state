@@ -4,10 +4,10 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections.abc import Iterable
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any, Iterable
-
+from typing import Any
 
 OUTPUT_FIELDS = (
     "transaction_type",
@@ -57,9 +57,9 @@ SPEC_FIELD_MAP = {
 
 
 class _Node:
-    __slots__ = ("tag", "attrs", "children", "parent")
+    __slots__ = ("attrs", "children", "parent", "tag")
 
-    def __init__(self, tag: str, attrs: dict[str, str], parent: "_Node | None" = None):
+    def __init__(self, tag: str, attrs: dict[str, str], parent: _Node | None = None):
         self.tag = tag
         self.attrs = attrs
         self.children: list[_Node | str] = []

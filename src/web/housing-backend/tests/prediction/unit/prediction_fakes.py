@@ -6,7 +6,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 
-from app.services.prediction.geocoder import Location
+from app.services.prediction.geocoder import GoongPlace, Location
 from app.services.prediction.predictor import FEATURES, PricePredictor
 from app.services.prediction.schemas import Extraction
 
@@ -26,12 +26,22 @@ class FakeExtractor:
 class FakeGeocoder:
     """Trả tọa độ cố định (hoặc None); đếm số lần gọi để kiểm tra cache theo địa chỉ."""
 
-    def __init__(self, location: Location | None = None):
+    def __init__(self, location: Location | None = None, place: GoongPlace | None = None):
         self.location = location or Location(latitude=10.78, longitude=106.70, source="goong")
-        self.calls: list[tuple[str, int]] = []
+        self.place = place  # điểm Goong trả khi tra số nhà trong phường mới
+        self.calls: list[tuple] = []
+        self.ward_calls: list[tuple[str, str]] = []
 
     async def locate(self, address, district_code, hint=None):
         self.calls.append((address, district_code))
+        return self.location
+
+    async def find_in_ward(self, address, ward, hint=None):
+        self.ward_calls.append((address, ward.full_name))
+        return self.place
+
+    async def locate_in_ward(self, address, ward, district_code, hint=None):
+        self.calls.append((address, ward.full_name, district_code))
         return self.location
 
 

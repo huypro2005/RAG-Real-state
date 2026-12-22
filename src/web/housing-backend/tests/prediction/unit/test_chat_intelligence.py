@@ -4,6 +4,7 @@ hỏi lần lượt trường tuỳ chọn và xác nhận số bất thường.
 import asyncio
 
 import pytest
+from address_fixture import FakeAddressBooks
 from prediction_fakes import (
     METRICS,
     FakeExtractor,
@@ -13,8 +14,8 @@ from prediction_fakes import (
     make_predictor,
 )
 
+from app.services.address import DISTRICT_NAMES
 from app.services.prediction.chat import PredictionChat
-from app.services.prediction.constants import DISTRICT_NAMES
 from app.services.prediction.predictor import FEATURES
 from app.services.prediction.text import MessageRules
 
@@ -25,7 +26,7 @@ LABELS = {"frontage": "Mặt tiền", "floors": "mấy tầng", "bedrooms": "ph�
 
 def make_chat(*extractions, pipeline=None, medians=None):
     chat = PredictionChat(FakeExtractor(list(extractions)), make_predictor(medians, pipeline),
-                          FakeGeocoder())
+                          FakeGeocoder(), FakeAddressBooks())
     return chat
 
 

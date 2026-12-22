@@ -6,6 +6,7 @@ Kết quả tìm, 0 kết quả, câu hỏi bổ sung: câu soạn sẵn tại �
 import re
 from collections.abc import Callable
 
+from app.services.address import AddressMode
 from app.services.formatting import format_distance, format_number, format_price
 from app.services.places import PlaceResolver
 from app.services.recommendation.grounding import MISSING, detail_answer
@@ -54,7 +55,7 @@ def describe_constraints(constraints: SearchConstraints, areas: list[str]) -> st
     """'Căn hộ chung cư; khu vực Quận 7; giá khoảng 2,4 tỷ – 3,15 tỷ; từ 2 phòng ngủ'."""
     c = constraints
     parts = [", ".join(c.property_types)] if c.property_types else []
-    parts += ["khu vực " + ", ".join(areas)] if areas else ["toàn TP.HCM"]
+    parts += ["khu vực " + "; ".join(areas)] if areas else ["toàn TP.HCM"]
     if c.price_min_derived:  # khoảng do "tầm X" sinh ra (spec 9 #15)
         parts.append(f"giá khoảng {_price_range(c)}")
     else:
@@ -70,16 +71,17 @@ def describe_constraints(constraints: SearchConstraints, areas: list[str]) -> st
     return "; ".join(parts)
 
 
-def _listing_block(position: int, hit: ListingHit) -> str:
+def _listing_block(position: int, hit: ListingHit, mode: AddressMode) -> str:
     """Khối tin số `position` trong danh sách kết quả (khớp "căn thứ N")."""
     facts = [format_price(hit.price), f"{format_number(hit.area)} m²"]
     if hit.bedrooms is not None:
         facts.append(f"{hit.bedrooms} phòng ngủ")
     if hit.property_type:
         facts.append(hit.property_type)
-    address = hit.old_address or MISSING
-    if hit.new_address:
-        address += f" (địa chỉ mới: {hit.new_address})"
+    first, second, label = hit.old_address, hit.new_address, "địa chỉ mới"
+    if mode == "new":  # địa chỉ của chế độ đang dùng đứng trước
+        first, second, label = second, first, "địa chỉ cũ"
+    address = (first or MISSING) + (f" ({label}: {second})" if second else "")
     posted = hit.posted_at.strftime("%d/%m/%Y") if hit.posted_at else MISSING
     lines = [f"{position}. [Tin {hit.listing_id}] {hit.title}",
              f"   {' · '.join(facts)}",
@@ -105,7 +107,7 @@ def _relax_lines(options: list[RelaxOption]) -> list[str]:
 def results_answer(
     hits: list[ListingHit], constraints: SearchConstraints, areas: list[str],
     changes: list[str], degraded: bool, relax_options: list[RelaxOption],
-    with_listings: bool = True,
+    with_listings: bool = True, mode: AddressMode = "old",
 ) -> str:
     """Lượt ok: thay đổi + điều kiện đang áp (nêu rõ bán kính POI) + tin 1..N; ít hơn 5 tin
     mà nới được thêm thì kèm tối đa 2 dòng gợi ý nới. Sở thích mềm chỉ là thứ tự xếp.
@@ -117,7 +119,7 @@ def results_answer(
                   "(bạn xem mô tả từng tin để kiểm tra).")
         if CENTER_PATTERN.search(constraints.soft_query):
             intro += " " + CENTER_NOTE
-    blocks = [_listing_block(i, hit) for i, hit in enumerate(hits, start=1)] * with_listings
+    blocks = [_listing_block(i, hit, mode) for i, hit in enumerate(hits, start=1)] * with_listings
     more = [o for o in relax_options if o.result_count > len(hits)][:MAX_RELAX_HINTS]
     hints = ["Bạn có thể nới điều kiện để có thêm tin:", *_relax_lines(more)] if more else []
     head = ([DEGRADED_NOTE] if degraded else []) + [" ".join(changes + [intro])]
@@ -136,10 +138,12 @@ def no_results_answer(
     return "\n".join(lines) + f"\n\n{PRICE_NOTE}"
 
 
-def details_answer(rows: list[dict], question: str, notes: list[str]) -> tuple[str, list[str]]:
+def details_answer(
+    rows: list[dict], question: str, notes: list[str], mode: AddressMode = "old"
+) -> tuple[str, list[str]]:
     """Trả lời `question` về `rows` (dòng DB kèm "position"); `notes` nêu trước (vd. tham
     chiếu không tồn tại)."""
-    text, winners = detail_answer(question, rows)
+    text, winners = detail_answer(question, rows, mode)
     return "\n\n".join([*notes, text, PRICE_NOTE]), winners
 
 
@@ -147,9 +151,9 @@ def ask_budget_or_area(prefix: str = "", repeated: bool = False, known: str = ""
     """Hỏi ngân sách/khu vực; lần hỏi lặp lại đổi lời và ghi nhận điều kiện đã có (#27c)."""
     if not repeated:
         return (prefix + "Bạn cho mình biết ngân sách (ví dụ: dưới 3 tỷ) hoặc khu vực muốn "
-                "mua (quận/huyện ở TP.HCM) để mình tìm tin phù hợp nhé.")
-    recorded = f" Mình đã ghi nhận: {known}." if known else ""
-    return (prefix + "Cảm ơn bạn đã chia sẻ." + recorded + " Để bắt đầu tìm, mình chỉ cần "
+                "mua (quận/huyện hoặc phường/xã) để mình tìm tin phù hợp nhé.")
+    recorded = f"Mình đã ghi nhận: {known}. " if known else ""
+    return (prefix + recorded + "Để bắt đầu tìm, mình chỉ cần "
             "thêm một trong hai thông tin: mức giá bạn có thể chi (ví dụ: khoảng 3 tỷ) hoặc "
             "quận/huyện bạn muốn ở (ví dụ: Quận 7).")
 
@@ -194,7 +198,7 @@ def describe_changes(
                     else "giảm ngân sách xuống")
             changes.append(f"Đã {verb} {format_price(new.price_max)}.")
     if old_areas and new_areas != old_areas:
-        changes.append("Đã đổi khu vực sang " + ", ".join(new_areas) + "."
+        changes.append("Đã đổi khu vực sang " + "; ".join(new_areas) + "."
                        if new_areas else "Đã bỏ giới hạn khu vực (toàn TP.HCM).")
     if old.property_types and new.property_types != old.property_types:
         changes.append("Đã đổi loại nhà đất: " + ", ".join(new.property_types) + "."

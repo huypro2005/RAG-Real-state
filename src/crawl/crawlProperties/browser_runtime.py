@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import filecmp
-from pathlib import Path
 import re
 import shutil
 import tempfile
 import threading
 import time
+from pathlib import Path
 from typing import TypeAlias
 
 import psutil
@@ -15,7 +15,6 @@ import undetected_chromedriver as uc
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.remote.webdriver import WebDriver
 from webdriver_manager.chrome import ChromeDriverManager
-
 
 Driver: TypeAlias = WebDriver
 

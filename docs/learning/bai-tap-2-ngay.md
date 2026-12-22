@@ -47,7 +47,7 @@ Lặp lại với `/nonblock` và `/thread`. Ghi bảng: route → thời gian 3
 1. Vì sao `/block` mất ~9 giây mà `/nonblock` chỉ ~3 giây? "Event loop" là gì?
 2. `/thread` chạy trên thread nào? Ai tạo thread đó?
 3. Dependency `def` chạy trên thread nào? Giờ đọc lại comment dòng 32–33 trong
-   [app/api/deps.py](../../housing-backend/app/api/deps.py) và giải thích vì sao cần `threading.Lock`.
+   [app/api/deps.py](../../src/web/housing-backend/app/api/deps.py) và giải thích vì sao cần `threading.Lock`.
 4. Nếu trong `RecommendationService` có ai gọi `requests.get(...)` thì hậu quả là gì? Sửa thế nào?
 
 **Đạt khi:** giải thích được "concurrent ≠ parallel" bằng chính số liệu đo.
@@ -55,7 +55,7 @@ Lặp lại với `/nonblock` và `/thread`. Ghi bảng: route → thời gian 3
 ### Bài 1.2 — Vòng đời session (1 giờ) · lấp câu A1
 
 **Làm:** trong `async_lab.py`, viết dependency `fake_session()` kiểu `async def ... yield` giống
-[app/db/session.py](../../housing-backend/app/db/session.py), nhưng thay DB bằng `print`:
+[app/db/session.py](../../src/web/housing-backend/app/db/session.py), nhưng thay DB bằng `print`:
 in "MỞ id=...", "ĐÓNG", "ROLLBACK" ở đúng chỗ. Tạo object bằng `object()` và in `id()`.
 Viết 2 route: `/ok` trả bình thường, `/boom` ném `ValueError`.
 
@@ -97,7 +97,7 @@ và tab Network. Sau đó `curl -i localhost:8000/health`.
 **Trả lời:**
 1. Request có **tới** server không (xem log uvicorn)? Vậy ai chặn?
 2. `curl` có bị chặn không? Vậy CORS bảo vệ ai, chống lại kịch bản tấn công nào?
-3. Đọc [config.py:35](../../housing-backend/app/core/config.py) — câu "đang mở all" của bạn đúng không?
+3. Đọc [config.py:35](../../src/web/housing-backend/app/core/config.py) — câu "đang mở all" của bạn đúng không?
 
 ---
 
@@ -118,7 +118,7 @@ SELECT count(*) FROM listings WHERE NOT (expired_at < DATE '2026-10-11');
 **Trả lời:**
 1. Vì sao `2 NOT IN (1, NULL)` không trả `true`? Đây là bẫy gì?
 2. Hai câu cuối có cùng kết quả không? Vì sao (dù trông như tương đương)?
-3. Tin `expired_at IS NULL` bị [search.py:99](../../housing-backend/app/services/recommendation/search.py)
+3. Tin `expired_at IS NULL` bị [search.py:99](../../src/web/housing-backend/app/services/recommendation/search.py)
    loại hay giữ? Theo bạn **về nghiệp vụ** nên loại hay giữ? Viết 2 câu lý do.
 
 ### Bài 2.2 — EXPLAIN và index vector (2,5 giờ) · lấp câu B3
@@ -152,12 +152,12 @@ Thực tế đã kiểm tra: migration `0001_baseline.py` **không có index vec
 
 **Làm:** `lab/ml_lab.py`, đứng ở `housing-backend/` để import được `app` và `scripts`:
 
-1. Dùng `PriceModelTrainer` trong [scripts/train_price_model.py](../../housing-backend/scripts/train_price_model.py):
+1. Dùng `PriceModelTrainer` trong [scripts/train_price_model.py](../../src/web/housing-backend/scripts/train_price_model.py):
    gọi `clean` → `split` → `fill_missing` để có tập `test` **giống hệt lúc train** (`random_state=42`).
    **Không** gọi `fit`/`save` (không ghi đè model).
 2. Nạp `models/price_rf.joblib`. Với tập test, tạo ma trận dự đoán từng cây ở **không gian log**
    (cách làm: xem `_tree_range` trong
-   [predictor.py](../../housing-backend/app/services/prediction/predictor.py)), shape `(200, n_test)`.
+   [predictor.py](../../src/web/housing-backend/app/services/prediction/predictor.py)), shape `(200, n_test)`.
 3. Với mỗi dòng test tính 3 số: `exp(mean(log))`, `mean(exp(log))`, `median(exp(log))`.
    Ghi chênh lệch % trung bình giữa số 1 và số 2.
 4. Đếm bao nhiêu dòng có `exp(mean(log))` nằm **ngoài** `[p10, p90]` → dòng clamp 136 có cần không?

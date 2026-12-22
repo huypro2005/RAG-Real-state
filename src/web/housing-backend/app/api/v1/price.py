@@ -9,11 +9,11 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from app.api.deps import PredictionChatDep
+from app.services.address import DISTRICT_NAMES
 from app.services.prediction.chat import PredictionChat
 from app.services.prediction.constants import (
     BOUNDS,
     CENTER,
-    DISTRICT_NAMES,
     HCM_LAT,
     HCM_LON,
     OPTIONAL_FIELDS,

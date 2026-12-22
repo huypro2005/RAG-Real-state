@@ -44,6 +44,18 @@ class NormalizeTests(unittest.TestCase):
         self.assertNotIn('raw_record', row)
         self.assertEqual(row['new_address'], 'Phường Tân Sơn, Hồ Chí Minh mới')
 
+    def test_swapped_addresses_return_to_their_columns(self):
+        row, _ = clean_one(
+            old_ward='Phường Phú Nhuận', new_ward=None, new_city='Hồ Chí Minh cũ',
+            old_address='Đường Trương Quốc Dung, Phường Phú Nhuận, Hồ Chí Minh',
+            new_address='Quận Phú Nhuận, Hồ Chí Minh cũ')
+        self.assertTrue(pd.isna(row['old_ward']))
+        self.assertEqual(row['new_ward'], 'Phường Phú Nhuận')
+        self.assertEqual(row['new_city'], 'Hồ Chí Minh')
+        self.assertEqual(row['old_address'], 'Quận Phú Nhuận, Hồ Chí Minh cũ')
+        self.assertEqual(row['new_address'],
+                         'Đường Trương Quốc Dung, Phường Phú Nhuận, Hồ Chí Minh')
+
     def test_legal_group(self):
         cases = {'Sổ đỏ/ Sổ hồng': 'so_do_so_hong', 'SHR': 'so_do_so_hong',
                  'Đang chờ sổ': 'dang_cho_so', 'HĐMB': 'hop_dong_mua_ban',

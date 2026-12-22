@@ -25,7 +25,7 @@
   {"text": "Đất thổ cư Quận 9 tầm 10 tỷ", "expect": {"property_types": ["Bán đất"], "district_names": ["Quận 9"], "price_max": 10500.0, "price_min": 8000.0}},
   {"text": "Căn hộ 3 phòng ngủ 2 toilet Quận 2 dưới 8 tỷ", "expect": {"property_types": ["Căn hộ chung cư"], "district_names": ["Quận 2"], "price_max": 8000, "bedrooms_min": 3}},
   {"text": "Nhà riêng sổ hồng riêng, xây 2018, Quận 11 dưới 7 tỷ", "expect": {"property_types": ["Nhà riêng"], "district_names": ["Quận 11"], "price_max": 7000}},
-  {"text": "Căn hộ ở phường Tân Hưng tầm 4 tỷ", "expect": {"property_types": ["Căn hộ chung cư"], "new_ward_names": ["Tân Hưng"], "price_max": 4200.0, "price_min": 3200.0}},
+  {"text": "Căn hộ ở phường Tân Hưng tầm 4 tỷ", "expect": {"property_types": ["Căn hộ chung cư"], "old_ward_names": ["Tân Hưng, Quận 7"], "price_max": 4200.0, "price_min": 3200.0}},
   {"text": "Mình có 1,8 tỷ muốn mua căn hộ Bình Chánh", "expect": {"property_types": ["Căn hộ chung cư"], "district_names": ["Bình Chánh"], "price_max": 1800}},
   {"text": "Nhà riêng Quận 8 hẻm 3m, 3PN, giá 4 tỷ 2", "expect": {"property_types": ["Nhà riêng"], "district_names": ["Quận 8"], "price_max": 4200, "bedrooms_min": 3}},
   {"text": "Đất Bình Chánh 120m2 trở lên giá dưới 3 tỷ rưỡi", "expect": {"property_types": ["Bán đất"], "district_names": ["Bình Chánh"], "price_max": 3500, "area_min": 120}},

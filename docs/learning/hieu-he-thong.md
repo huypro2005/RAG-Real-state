@@ -15,7 +15,7 @@ PY=../.venv/Scripts/python.exe
 
 | Dự án Restate (Django) | Dự án này (FastAPI) | Vai trò |
 |---|---|---|
-| `urls.py` + `views.py` | `app/api/v1/routes.py` | nhận request, trả response — **mỏng**, không chứa nghiệp vụ |
+| `urls.py` + `views.py` | `app/api/v1/routes.py` và các module `chat.py`, `catalog.py`, `price.py`, `dashboard.py` | đăng ký route, nhận request và trả response |
 | `serializer.py` | `schemas.py` (Pydantic) | kiểm tra dữ liệu vào/ra |
 | `models.py` | `app/db/models/` (SQLAlchemy) | bảng database |
 | logic viết trong view | `app/services/` | **toàn bộ nghiệp vụ nằm ở đây** |

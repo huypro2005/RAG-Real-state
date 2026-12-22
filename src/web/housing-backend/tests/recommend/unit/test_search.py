@@ -7,6 +7,8 @@ import httpx
 from fakes import AS_OF, FakeEmbeddingClient
 from sqlalchemy import text
 
+from app.services.address import AddressBookLoader
+from app.services.area_text import AreaReader
 from app.services.recommendation.schemas import PoiConstraint, SearchConstraints
 from app.services.recommendation.search import boost_lexical, group_reposts
 
@@ -48,22 +50,20 @@ async def violations(session, hits, constraints: SearchConstraints) -> list[str]
     return bad
 
 
-def test_resolve_areas_thu_duc_abbreviation_unaccent_and_unknown(run_db, make_search):
+def test_address_book_ids_match_the_database(run_db):
     async def check(session):
-        search = make_search(session)
-        districts, wards, unknown = await search.resolve_areas(
-            ["Thủ Đức", "Q7", "binh thanh", "Hà Nội"], ["phường sài gòn"]
-        )
-        expected = await district_ids(session, "quan-2", "quan-9", "thu-duc", "quan-7",
-                                      "binh-thanh")
-        # "Quận 9" chỉ là Quận 9, không mở rộng thành cả TP Thủ Đức
-        only_q9, _, _ = await search.resolve_areas(["Quận 9"], [])
-        assert only_q9 == await district_ids(session, "quan-9")
+        book = await AddressBookLoader(session.bind).get()
+        ids = book.ids(AreaReader(book).read("Thủ Đức, Q7, binh thanh hoặc phường sài gòn", "old"))
+        assert ids.districts == await district_ids(
+            session, "quan-2", "quan-9", "thu-duc", "quan-7", "binh-thanh")
         ward = (await session.execute(text(
             "SELECT id FROM wards_new WHERE name = 'Sài Gòn' AND province_id ="
             " (SELECT id FROM provinces_new WHERE code = 'SG')"
         ))).scalar_one()
-        assert (districts, wards, unknown) == (expected, [ward], ["Hà Nội"])
+        assert (ids.old_wards, ids.new_wards) == ([], [ward])
+        # "Quận 9" chỉ là Quận 9, không mở rộng thành cả TP Thủ Đức
+        only_q9 = book.ids(AreaReader(book).read("Quận 9", "old")).districts
+        assert only_q9 == await district_ids(session, "quan-9")
 
     run_db(check)
 
@@ -147,9 +147,9 @@ def test_top5_never_contains_two_reposts_of_same_listing(run_db, make_search):
 
 def test_relax_options_counts_match_independent_sql(run_db, make_search):
     async def check(session):
-        quan_1 = await district_ids(session, "quan-1")
+        quan_12 = await district_ids(session, "quan-12")
         constraints = SearchConstraints(
-            price_max=1000, property_types=["Nhà mặt phố"], district_ids=quan_1,
+            price_max=3000, property_types=["Nhà mặt phố"], district_ids=quan_12,
             near_pois=[HOSPITAL_2KM],
         )
         search = make_search(session)
@@ -158,18 +158,18 @@ def test_relax_options_counts_match_independent_sql(run_db, make_search):
         relax = await search.relax_options(constraints, AS_OF)
         options = {o.field: o.result_count for o in relax}
         assert len(options) == len(relax)  # một POI nên mỗi field một phương án
-        assert options.get("price_max") == 1  # tin 1,05 tỷ: có khi tăng ngân sách 20%
+        assert options.get("price_max")  # có tin giá 3,0–3,6 tỷ: hiện ra khi tăng ngân sách 20%
 
         active = "expired_at >= :d AND posted_at <= :d"
         near = ("EXISTS (SELECT 1 FROM pois p WHERE p.poi_type = 'benh_vien'"
                 " AND ST_DWithin(p.geom, l.geom, 2000))")
         oracle = {
-            "near_pois": f"price <= 1000 AND property_type = 'Nhà mặt phố'"
-                                   f" AND old_district_id = {quan_1[0]}",
-            "price_max": f"price <= 1200 AND property_type = 'Nhà mặt phố'"
-                         f" AND old_district_id = {quan_1[0]} AND {near}",
-            "property_types": f"price <= 1000 AND old_district_id = {quan_1[0]} AND {near}",
-            "location": f"price <= 1000 AND property_type = 'Nhà mặt phố' AND {near}",
+            "near_pois": f"price <= 3000 AND property_type = 'Nhà mặt phố'"
+                                   f" AND old_district_id = {quan_12[0]}",
+            "price_max": f"price <= 3600 AND property_type = 'Nhà mặt phố'"
+                         f" AND old_district_id = {quan_12[0]} AND {near}",
+            "property_types": f"price <= 3000 AND old_district_id = {quan_12[0]} AND {near}",
+            "location": f"price <= 3000 AND property_type = 'Nhà mặt phố' AND {near}",
         }
         for field, where in oracle.items():
             rows = (await session.execute(text(

@@ -133,14 +133,15 @@ a { color: var(--accent-text); text-underline-offset: 2px; }
   .splitter { display: none; }
   .chat { border-right: 0; border-bottom: 1px solid var(--border-strong); }
 }
-.page { overflow-y: auto; padding: var(--space-4); }
+/* relative: mốc cho .sr-only bên trong, không thì chúng kéo dài cả trang (hai thanh cuộn) */
+.page { position: relative; overflow-y: auto; padding: var(--space-4); }
 @media (min-width: 720px) { .page { padding: var(--space-5); } }
 
 /* Chat */
 .chat { display: flex; flex-direction: column; min-height: 0; background: var(--bg); border-right: 1px solid var(--border-strong); }
 .chat__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface); }
 .chat__actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); width: 100%; }
-.chat__list { flex: 1; overflow-y: auto; padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-5); }
+.chat__list { position: relative; flex: 1; overflow-y: auto; padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-5); }
 .chat__empty { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); color: var(--ink-2); }
 .chat__empty h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .chat__empty p { max-width: 46ch; }
@@ -171,6 +172,8 @@ a { color: var(--accent-text); text-underline-offset: 2px; }
 
 .chip { align-self: flex-start; background: transparent; color: var(--ink); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 6px 12px; font-size: var(--fs-sm); cursor: pointer; text-align: left; transition: background-color 0.15s, border-color 0.15s; }
 .chip:hover { background: var(--surface); border-color: var(--accent-fill); }
+.chip--primary { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; font-weight: 600; }
+.chip--primary:hover { background: var(--accent-fill-hover); }
 .chip--example { display: flex; justify-content: space-between; gap: var(--space-3); width: 100%; padding: 10px 2px; border: 0; border-radius: 0; font-size: var(--fs-md); }
 .chip--example::after { content: "→"; color: var(--accent-text); }
 .chip--example:hover { background: transparent; color: var(--accent-text); }
@@ -211,7 +214,7 @@ a { color: var(--accent-text); text-underline-offset: 2px; }
 .card__facts { font-size: var(--fs-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
 .card__title { margin: var(--space-1) 0 0; font-size: var(--fs-md); font-weight: 500; line-height: 1.4; }
 .card__addr { font-size: var(--fs-sm); color: var(--ink-2); }
-.card__addr--new { font-size: var(--fs-xs); }
+.card__addr--alt { font-size: var(--fs-xs); }
 .specs { display: flex; flex-wrap: wrap; margin: var(--space-2) 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .specs__item { display: grid; padding: 4px var(--space-3) 4px 0; margin-right: var(--space-3); }
 .specs__item + .specs__item { padding-left: var(--space-3); border-left: 1px solid var(--border); }

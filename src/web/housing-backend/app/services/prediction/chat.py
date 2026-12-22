@@ -9,11 +9,27 @@ import logging
 from collections import OrderedDict
 from uuid import uuid4
 
+from sqlalchemy.exc import SQLAlchemyError
+
 from app.services import assistant_text as texts  # câu cố định dùng chung
+from app.services.address import (
+    DISTRICT_NAMES,
+    DISTRICTS_ONLY,
+    AddressBook,
+    AddressBookLoader,
+    AddressMode,
+    Areas,
+    Ward,
+    WardChoice,
+    WardPick,
+    district_label,
+    expand_district,
+    plain,
+)
+from app.services.area_text import AreaReader, complete_district
 from app.services.prediction.constants import (
     APARTMENT,
     BOUNDS,
-    DISTRICT_NAMES,
     FIELD_LABELS,
     LAND,
     OPTIONAL_FIELDS,
@@ -23,7 +39,7 @@ from app.services.prediction.constants import (
 )
 from app.services.prediction.extractor import FieldExtractor
 from app.services.prediction.facts import PredictionFacts
-from app.services.prediction.geocoder import Geocoder
+from app.services.prediction.geocoder import Geocoder, Location
 from app.services.prediction.predictor import (
     TREE_PERCENTILES,
     PriceEstimate,
@@ -36,7 +52,7 @@ from app.services.prediction.schemas import (
     PredictionTurn,
     TurnStatus,
 )
-from app.services.prediction.text import MessageRules, plain
+from app.services.prediction.text import MessageRules
 
 logger = logging.getLogger(__name__)
 
@@ -66,8 +82,8 @@ UNUSUAL = (
 QUESTIONS = {
     "property_type": "Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, "
                      "nhà biệt thự/liền kề, nhà mặt phố hay đất?",
-    "district": "Bất động sản nằm ở quận/huyện nào của TP.HCM? (có thể kèm tên đường, "
-                "vd. \"Nguyễn Trãi, Quận 5\")",
+    "district": "Bất động sản nằm ở quận/huyện hoặc phường/xã nào của TP.HCM? (có thể kèm tên "
+                "đường, vd. \"Nguyễn Trãi, Quận 5\")",
     "area": "Diện tích bao nhiêu m² (từ 10 đến 2.000 m², vd. 60 hoặc 4x15)?",
 }
 OUT_OF_SCOPE_ANSWER = "Mình chỉ hỗ trợ định giá nhà đất để bán ở 24 quận/huyện cũ của TP.HCM. "
@@ -75,8 +91,12 @@ OUT_OF_SCOPE_FOLLOW_UP = "Bạn có thể sửa thông tin hoặc gõ ok để d
 RESET_ANSWER = "Đã xoá thông tin cũ, mình bắt đầu một bất động sản mới. "
 NOT_ENOUGH = "Mình chưa dự đoán được vì còn thiếu thông tin bắt buộc. "
 NO_LOCATION = "Mình chưa xác định được vị trí. Bạn cho mình tên đường hoặc quận/huyện rõ hơn nhé?"
+NEED_DISTRICT = ("Mình cần tên quận/huyện mới định giá được, vì mô hình tính giá theo từng quận. "
+                 "Bạn xem trên sổ hồng hoặc hỏi người bán rồi cho mình biết nhé.")
 WHAT_IF_FOOTER = ("Đây chỉ là giả định, mình chưa lưu thay đổi. Muốn áp dụng thay đổi này, bạn nói "
                   "\"đổi …\" (vd. \"đổi diện tích 100m2\").")
+ASSUMED_DISTRICT = ("{ward} gồm một phần {districts} cũ; bạn chưa rõ nhà thuộc quận nào nên mình "
+                    "giả định là {district}, nơi có nhiều tin đăng nhất.")
 FOOTER = ("Đây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá "
           "giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán "
           "lại, hoặc gõ reset để định giá BĐS khác.")
@@ -85,17 +105,21 @@ FOOTER = ("Đây là ước tính tham khảo từ mô hình học máy trên ti
 class PredictionChat:
     """State hội thoại giữ trong bộ nhớ, có giới hạn số hội thoại (LRU)."""
 
-    def __init__(self, extractor: FieldExtractor, predictor: PricePredictor, geocoder: Geocoder):
+    def __init__(self, extractor: FieldExtractor, predictor: PricePredictor, geocoder: Geocoder,
+                 addresses: AddressBookLoader):
         self.extractor = extractor
         self.predictor = predictor
         self.geocoder = geocoder
+        self.addresses = addresses
         self.facts = PredictionFacts(predictor)
         self._states: OrderedDict[str, PredictionState] = OrderedDict()
 
     def reset(self, conversation_id: str) -> None:
         self._states.pop(conversation_id, None)
 
-    async def turn(self, conversation_id: str | None, message: str) -> PredictionTurn:
+    async def turn(
+        self, conversation_id: str | None, message: str, address_mode: AddressMode = "old"
+    ) -> PredictionTurn:
         """Một lượt: trích xuất → kiểm chứng intent/trường → trả lời ngoài luồng hoặc cập nhật
         state rồi hỏi / chờ ok / dự đoán. `conversation_id` None thì tạo hội thoại mới.
 
@@ -113,7 +137,17 @@ class PredictionChat:
                 setattr(state, key, value)
             return await self._respond(state, "", [], False, old)
         lead, problems, done = "", [], command in ("confirm", "agree")
+        if command == "skip" and state.asking == "district":  # "Không biết" nhà thuộc quận nào
+            if not (state.pending_ward and state.pending_ward.splits_one_ward):
+                return self._reply(state, "collecting", NEED_DISTRICT)
+            self._set_ward(state, state.pending_ward.options[0])
+            state.district_assumed = True
+            if state.address_text is None:  # như khi nói thẳng tên quận: còn phải hỏi tên đường
+                state.address_text = DISTRICT_NAMES[state.district_code]
+            lead = self._ward_note(state) + " "
         if command is None:  # lệnh thuần ("ok", "bỏ qua") không cần gọi LLM
+            if state.pending_ward and state.asking == "district":
+                message = complete_district(message)
             extraction = await self.extractor.extract(
                 self._clip(message), state.asking, self._fields(state)
             )
@@ -121,12 +155,20 @@ class PredictionChat:
                     MessageRules.asks_reset(message)):
                 state, lead = self._fresh(state), RESET_ANSWER
                 old = state.model_copy(deep=True)
-            if self._out_of_scope(state, extraction, message):
+            book, names = await self._address_book(), self._area_names(extraction)
+            areas = AreaReader(book).read(
+                message, address_mode, names, [state.pending_ward] if state.pending_ward else (),
+                [] if state.district_code is None else [DISTRICT_NAMES[state.district_code]])
+            if self._out_of_scope(state, extraction, message, areas):
                 return self._refuse(state)
             trial = state.model_copy(deep=True)  # thử ghi trường; intent ngoài luồng thì bỏ bản này
             problems = self._apply(trial, extraction, message)
+            address = MessageRules.clean_address(
+                self._said_address(extraction, message), book, names)
+            problems += self._apply_location(
+                trial, areas, address, can_miss=book is not DISTRICTS_ONLY)
             lead += self._derive_area(trial, message)
-            if reply := await self._side_turn(state, trial, extraction, message, problems):
+            if reply := await self._side_turn(state, trial, extraction, message, problems, areas):
                 return reply
             state = trial
             self._flag_unusual(state, old)
@@ -143,11 +185,11 @@ class PredictionChat:
         lead += "".join(f"{problem} " for problem in problems)
         if state.pending_values:  # có số bất thường: hỏi xác nhận trước khi hỏi/dự đoán tiếp
             return self._reply(state, None, lead + state.pending_check)
-        missing = self._missing(state)
-        if missing:
-            state.asking = missing[0]
-            return self._reply(state, "collecting",
-                               lead + (NOT_ENOUGH if done else "") + QUESTIONS[missing[0]])
+        if self._missing(state)[:1] == ["district"]:  # chỉ còn thiếu quận: thử tra số nhà trước
+            await self._settle_ward(state)
+        if missing := self._missing(state):
+            question = self._ask_required(state, missing[0])
+            return self._reply(state, "collecting", lead + (NOT_ENOUGH if done else "") + question)
         if done or (old.prediction and changed and not problems):  # sửa thông tin: dự đoán lại
             compare = (self._fields(old), old.prediction) if old.prediction and changed else None
             return await self._predict(state, lead, compare)
@@ -157,7 +199,7 @@ class PredictionChat:
 
     async def _side_turn(
         self, state: PredictionState, trial: PredictionState, extraction: Extraction,
-        message: str, problems: list[str],
+        message: str, problems: list[str], areas: Areas,
     ) -> PredictionTurn | None:
         """Intent không ghi state (câu hỏi, giả định, chào, chuyển chế độ) sau khi code kiểm chứng.
 
@@ -174,12 +216,16 @@ class PredictionChat:
                 return await self._what_if(state, trial, problems)
             state.asking = unknown[0]  # "thêm 1 tầng" khi chưa biết số tầng: hỏi, không tính từ 0
             return self._reply(state, None, texts.RELATIVE_UNKNOWN.format(FIELD_LABELS[unknown[0]]))
-        found = MessageRules.districts(message)  # chỉ quận có thật trong tin nhắn
-        compare = extraction.question_topic == "compare_district" or len(found) > 1
-        if intent == "question" and compare:  # nêu nhiều quận là so sánh, không đổi quận
-            named = {PricePredictor.find_district(name) for name in extraction.compare_districts}
-            answer = self.facts.answer("compare_district", state,
-                                       [code for code in found if code in named] or found)
+        # chỉ khu vực có thật trong tin nhắn; phường đổi sang quận cũ
+        found = [DISTRICT_NAMES.index(name) for name in areas.old_districts]
+        named = {PricePredictor.find_district(name) for name in extraction.compare_districts}
+        if not areas.wards:
+            found = [code for code in found if code in named] or found
+        compare = extraction.question_topic == "compare_district" or len(found) > 1 or (
+            len(areas.wards) > 1)
+        if intent == "question" and compare:  # nêu nhiều khu vực là so sánh, không đổi quận
+            answer = self._same_district_note(areas) + self.facts.answer(
+                "compare_district", state, found)
         elif changed:
             return None
         elif intent == "question":
@@ -195,6 +241,10 @@ class PredictionChat:
         """Dự đoán trên bản sao state với trường giả định; state thật không đổi."""
         if problems:
             return self._reply(state, None, " ".join(problems))
+        await self._settle_ward(trial)
+        if self._missing(trial):  # phường giả định chưa rõ quận
+            return self._reply(state, None, f"{self._ask_required(trial, 'district')} Bạn nói lại "
+                                            "giả định kèm tên quận giúp mình nhé.")
         before = state.prediction or await self._estimate(state)
         after = await self._estimate(trial)
         if before is None or after is None:
@@ -204,10 +254,8 @@ class PredictionChat:
 
     def _follow_up(self, state: PredictionState) -> str:
         """Sau câu trả lời ngoài luồng: quay lại hỏi trường bắt buộc còn thiếu hoặc mời gõ ok."""
-        missing = self._missing(state)
-        if missing:
-            state.asking = missing[0]
-            return "\n\n" + QUESTIONS[missing[0]]
+        if missing := self._missing(state):
+            return "\n\n" + self._ask_required(state, missing[0])
         return "" if state.prediction else "\n\nKhi sẵn sàng, bạn gõ ok để mình dự đoán nhé."
 
     @staticmethod
@@ -226,12 +274,14 @@ class PredictionChat:
             state.pending_check = (f"Số liệu này hơi bất thường ({'; '.join(reasons)}). Bạn xác "
                                    "nhận đúng không? Gõ \"đúng\" để ghi nhận, hoặc nhập lại.")
 
-    def _out_of_scope(self, state: PredictionState, extraction: Extraction, message: str) -> bool:
+    def _out_of_scope(self, state: PredictionState, extraction: Extraction, message: str,
+                      areas: Areas) -> bool:
         """LLM hay từ chối nhầm câu ngắn ("bình thạnh", "đất"), nên code có quyền bác bỏ.
 
         Tỉnh khác do code quyết (other_province); tỉnh lạ chưa có trong danh sách chỉ làm
         thiếu quận nên vẫn bị hỏi lại, không dự đoán."""
-        if MessageRules.other_province(message) or MessageRules.out_of_domain(message):
+        other_province = not areas.wards and MessageRules.other_province(message)
+        if other_province or MessageRules.out_of_domain(message):
             return True
         refused = extraction.refusal != "none" or extraction.intent == "off_topic"
         if not refused or extraction.intent in ("chitchat", "other_mode"):
@@ -242,13 +292,12 @@ class PredictionChat:
             v is not None and MessageRules.number_status(v, message, False) == "ok"
             for v in numbers
         )
-        has_district = bool(MessageRules.districts(message))
-        return not (has_district or MessageRules.mentions_property(message) or answers_question)
+        return not (any(areas[:3]) or MessageRules.mentions_property(message) or answers_question)
 
     def _refuse(self, state: PredictionState) -> PredictionTurn:
         """Từ chối ngắn, chỉ hỏi tiếp trường còn thiếu (không hỏi lại trường đã có)."""
         missing = self._missing(state)
-        follow_up = QUESTIONS[missing[0]] if missing else OUT_OF_SCOPE_FOLLOW_UP
+        follow_up = self._ask_required(state, missing[0]) if missing else OUT_OF_SCOPE_FOLLOW_UP
         return self._reply(state, "out_of_scope", OUT_OF_SCOPE_ANSWER + follow_up)
 
     def _apply(self, state: PredictionState, extraction: Extraction, message: str) -> list[str]:
@@ -258,7 +307,6 @@ class PredictionChat:
             state.property_code = PROPERTY_TYPES[kind]
         elif len(found) == 1 and state.property_code is None:  # LLM bỏ sót, tin chỉ nhắc một loại
             state.property_code = PROPERTY_TYPES[found[0]]
-        self._apply_location(state, extraction, message)
         return self._apply_numbers(state, extraction, message)
 
     @staticmethod
@@ -297,32 +345,133 @@ class PredictionChat:
         state.area = area
         return f"Mình hiểu diện tích đất là {area:g} m² (ngang x dài). " if from_size else ""
 
-    def _apply_location(self, state: PredictionState, extraction: Extraction, message: str):
-        """Quận phải có trong tin nhắn; đổi quận thì bỏ địa chỉ cũ; địa chỉ phải chép từ tin."""
-        codes = MessageRules.districts(message)
-        named = PricePredictor.find_district(extraction.district_name or "")
-        code = named if named in codes else (codes[0] if codes else None)
-        address, old_address = extraction.address_text, state.address_text
-        if address and plain(address) not in plain(message):
-            address = None
-        address = MessageRules.clean_address(address) if address else None  # None: giữ địa chỉ cũ
-        if code is not None and code != state.district_code:
-            state.district_code, state.address_text = code, None
-            if address and plain(address) == plain(old_address or ""):
-                address = None
-        if address:
+    async def _address_book(self) -> AddressBook:
+        """Danh mục địa chỉ; DB lỗi thì vẫn hiểu được 24 quận."""
+        try:
+            return await self.addresses.get()
+        except (SQLAlchemyError, OSError):
+            logger.exception("Không nạp được danh mục địa chỉ, chỉ nhận tên quận")
+            return DISTRICTS_ONLY
+
+    @staticmethod
+    def _area_names(extraction: Extraction) -> list[str]:
+        names = [extraction.district_name, extraction.ward_name, *extraction.compare_districts]
+        return [name for name in names if name]
+
+    @staticmethod
+    def _said_address(extraction: Extraction, message: str) -> str:
+        """Địa chỉ LLM trích, rỗng khi không chép từ tin nhắn."""
+        address = extraction.address_text or ""
+        return address if plain(address) in plain(message) else ""
+
+    def _apply_location(self, state: PredictionState, areas: Areas, address: str | None,
+                        can_miss: bool) -> list[str]:
+        """Ghi phường/quận/địa chỉ; trả câu báo khi không có khu vực người dùng nói (`can_miss`).
+
+        Đổi quận hoặc phường thì bỏ phường, địa chỉ cũ không còn đúng."""
+        old_code, old_ward = state.district_code, state.ward
+        old_address, problems = state.address_text, []
+        if areas.wards:
+            self._set_ward(state, areas.wards[0], areas.districts)
+        elif areas.unclear:
+            state.ward, state.district_code = None, None
+            state.pending_ward = areas.unclear[0]
+        elif areas.districts:
+            name = areas.districts[0]
+            if state.ward and not set(state.ward.districts) & set(expand_district(name)):
+                state.ward = None
+            state.district_code = DISTRICT_NAMES.index(name)
+            state.district_assumed, state.pending_ward = False, None
+        elif areas.unknown and can_miss and not address:
+            problems = [(f"Mình không tìm thấy {', '.join(areas.unknown)} ở TP.HCM, bạn kiểm tra "
+                        "lại tên quận/huyện hoặc phường/xã giúp.")]
+        moved = state.ward != old_ward if old_ward else old_code not in (None, state.district_code)
+        if moved or state.address_text in DISTRICT_NAMES:  # chỉ là tên quận: dựng lại ở dưới
+            state.address_text = None
+        if address and not (moved and plain(address) == plain(old_address or "")):
             state.address_text = address
         if state.address_text is None and state.district_code is not None:
             state.address_text = DISTRICT_NAMES[state.district_code]
+        return problems
+
+    @staticmethod
+    def _set_ward(
+        state: PredictionState, pick: WardPick, said_districts: tuple[str, ...] = ()
+    ) -> None:
+        """Ghi phường và quận cũ của nó; còn nhiều quận thì để chờ hỏi."""
+        known = [] if state.district_code is None or state.district_assumed else [
+            DISTRICT_NAMES[state.district_code]]
+        hints = {d for name in (*said_districts, *known) for d in expand_district(name)}
+        districts = [d for d in pick.districts if d in hints] or pick.districts
+        state.district_assumed, state.pending_ward = False, None
+        if len(districts) == 1:
+            state.ward, state.district_code = pick.ward, DISTRICT_NAMES.index(districts[0])
+            return
+        state.ward, state.district_code = None, None
+        state.pending_ward = WardChoice(
+            pick.ward.full_name, tuple(WardPick(pick.ward, (d,)) for d in districts))
+
+    async def _settle_ward(self, state: PredictionState) -> None:
+        """Phường mới nằm trên nhiều quận: số nhà đủ để Goong nói nhà thuộc phường cũ nào."""
+        choice = state.pending_ward
+        if not (choice and choice.splits_one_ward
+                and MessageRules.has_house_number(state.address_text)):
+            return
+        ward = choice.options[0].ward
+        place = await self.geocoder.find_in_ward(
+            state.address_text, ward, PROPERTY_PHRASES.get(state.property_code))
+        if place and place.old_commune and (district := ward.old_district_of(place.old_commune)):
+            self._set_ward(state, WardPick(ward, (district,)))
+
+    @staticmethod
+    def _ask_required(state: PredictionState, key: str) -> str:
+        """Câu hỏi trường bắt buộc `key`; phường chưa rõ quận thì hỏi đúng các quận của nó."""
+        state.asking = key
+        if key == "district" and state.pending_ward:
+            return AreaReader.ask([state.pending_ward])[0]
+        return QUESTIONS[key]
+
+    @staticmethod
+    def _ward_label(ward: Ward) -> str:
+        return f"{ward.full_name} (mới)" if ward.is_new else ward.full_name
+
+    def _ward_note(self, state: PredictionState) -> str:
+        """Câu nói rõ phường mới đã được đổi sang quận cũ nào; phường cũ thì không cần."""
+        ward = state.ward
+        if ward is None or not ward.is_new:
+            return ""
+        district = district_label(DISTRICT_NAMES[state.district_code])
+        if state.district_assumed:
+            return ASSUMED_DISTRICT.format(
+                ward=self._ward_label(ward), district=district,
+                districts=" và ".join(map(district_label, ward.districts)))
+        part = "Nhà bạn ở phần " if len(ward.districts) > 1 else ""
+        return (f"{part}{self._ward_label(ward)} thuộc {district} cũ nên mình dự đoán theo "
+                f"{district}.")
+
+    def _same_district_note(self, areas: Areas) -> str:
+        """So sánh các phường cùng một quận cũ: nói rõ mô hình không tách được."""
+        if len(areas.wards) < 2 or len(areas.old_districts) > 1:
+            return ""
+        wards = " và ".join(self._ward_label(pick.ward) for pick in areas.wards)
+        return (f"{wards} cùng thuộc {district_label(areas.old_districts[0])} cũ. Mô hình chỉ biết "
+                "tới cấp quận nên không tách được giá giữa các phường này.\n")
+
+    async def _locate(self, state: PredictionState) -> Location | None:
+        """Toạ độ theo phường (nếu có) rồi tới quận."""
+        ward, code = state.ward, state.district_code
+        hint = PROPERTY_PHRASES[state.property_code]
+        address = None if state.district_only() else state.address_text
+        if ward and ward.is_new:
+            return await self.geocoder.locate_in_ward(address, ward, code, hint)
+        query = ", ".join(part for part in (address, ward and ward.full_name) if part)
+        return await self.geocoder.locate(query or DISTRICT_NAMES[code], code, hint)
 
     async def _estimate(self, state: PredictionState) -> PriceEstimate | None:
-        """Geocode (cache theo địa chỉ + quận) rồi gọi model; None nếu không có toạ độ dùng được."""
-        key = (state.address_text, state.district_code)
+        """Geocode (cache theo địa chỉ + khu vực) rồi gọi model; None nếu không có toạ độ."""
+        key = (state.address_text, state.district_code, state.ward.ids if state.ward else ())
         if state.located_for != key or state.location is None:
-            state.location = await self.geocoder.locate(
-                state.address_text, state.district_code, PROPERTY_PHRASES[state.property_code]
-            )
-            state.located_for = key
+            state.location, state.located_for = await self._locate(state), key
         if state.location is None:
             return None
         try:
@@ -358,7 +507,8 @@ class PredictionChat:
             f"{label} {self._show(fields_before[key])} → {self._show(after[key])}"
             for key, label in FIELD_LABELS.items()
             if fields_before[key] != after[key]
-            and not (key == "address" and fields_before["district"] != after["district"])
+            and not (key == "address" and any(
+                fields_before[area] != after[area] for area in ("district", "ward")))
         ]
         return (f"{verb} {', '.join(changes)}. "
                 f"Giá/m² trước → sau: {previous.price_per_m2:.2f} → {estimate.price_per_m2:.2f} "
@@ -380,6 +530,8 @@ class PredictionChat:
              f"tức {estimate.price_per_m2_low * area:.1f}–"
              f"{estimate.price_per_m2_high * area:.1f} triệu VND"),
         ]
+        if note := self._ward_note(state):
+            lines.insert(1, note)
         return "\n".join(lines + self.facts.details(state, estimate) + [FOOTER])
 
     def _ready_prompt(self, state: PredictionState) -> str:
@@ -401,6 +553,7 @@ class PredictionChat:
         fields = {
             "property_type": PROPERTY_NAMES.get(state.property_code),
             "district": None if code is None else DISTRICT_NAMES[code],
+            "ward": None if state.ward is None else self._ward_label(state.ward),
             "address": state.address_text, "area": state.area,
         }
         return fields | {key: getattr(state, key) if key in used else None
@@ -462,6 +615,9 @@ class PredictionChat:
     @staticmethod
     def _suggestions(state: PredictionState, missing: list[str]) -> list[str]:
         """Câu trả lời nhanh theo bước đang hỏi, do code chọn (giao diện hiện thành chip)."""
+        if state.pending_ward and state.asking == "district":
+            _, chips = AreaReader.ask([state.pending_ward])
+            return chips + ["Không biết"] * state.pending_ward.splits_one_ward
         step = ("confirm" if state.pending_values else "predicted" if state.prediction
                 else "property" if state.property_code is None else None)
         if step:

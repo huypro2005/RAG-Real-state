@@ -1,6 +1,7 @@
 """/api/v1/price/* (form định giá): options, geocode, predict với predictor/geocoder giả."""
 
 import pytest
+from address_fixture import FakeAddressBooks
 from fastapi.testclient import TestClient
 from prediction_fakes import FakeExtractor, FakeGeocoder, make_predictor
 
@@ -16,7 +17,7 @@ HOUSE = {"property_code": 2, "district_code": 22, "area": 60}
 @pytest.fixture
 def chat():
     geocoder = FakeGeocoder(Location(latitude=10.80, longitude=106.65, source="goong"))
-    instance = PredictionChat(FakeExtractor(), make_predictor(), geocoder)
+    instance = PredictionChat(FakeExtractor(), make_predictor(), geocoder, FakeAddressBooks())
     app.dependency_overrides[get_prediction_chat] = lambda: instance
     yield instance
     app.dependency_overrides.clear()

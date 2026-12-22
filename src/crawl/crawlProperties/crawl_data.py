@@ -7,13 +7,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent
 
 
 def run(command: list[str]) -> None:
     print("Running:", " ".join(command))
-    completed = subprocess.run(command, cwd=BASE_DIR)
+    completed = subprocess.run(command, cwd=BASE_DIR, check=False)
     if completed.returncode != 0:
         raise SystemExit(completed.returncode)
 

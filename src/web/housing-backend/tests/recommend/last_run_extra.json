@@ -19,7 +19,7 @@
    "min_results": 5
   },
   "result": {
-   "conversation_id": "2363de889224454587052f3d0585715f",
+   "conversation_id": "9e861336b06a4460865060c30bf0012a",
    "status": "ok",
    "constraints": {
     "price_min": null,
@@ -28,13 +28,15 @@
      "Căn hộ chung cư"
     ],
     "district_ids": [
-     65
+     2
     ],
+    "old_ward_ids": [],
     "new_ward_ids": [],
     "area_min": null,
     "area_max": null,
     "bedrooms_min": null,
     "near_pois": [],
+    "near_places": [],
     "soft_query": null
    },
    "listings": [
@@ -56,6 +58,7 @@
       "benh_vien": 1813.81258091,
       "cho": 740.26195459
      },
+     "place_distances": {},
      "score": 0.6895071533323173,
      "similar_ids": [],
      "latitude": 10.7226520224731,
@@ -82,6 +85,7 @@
       "benh_vien": 1144.72240343,
       "cho": 2047.18269045
      },
+     "place_distances": {},
      "score": 0.6725723748057907,
      "similar_ids": [],
      "latitude": 10.80779,
@@ -108,6 +112,7 @@
       "benh_vien": 310.17318793,
       "cho": 499.82901023
      },
+     "place_distances": {},
      "score": 0.6507320107250393,
      "similar_ids": [],
      "latitude": 10.7518521291673,
@@ -134,6 +139,7 @@
       "benh_vien": 843.62426785,
       "cho": 1780.79936173
      },
+     "place_distances": {},
      "score": 0.6489179614354923,
      "similar_ids": [],
      "latitude": 10.76776,
@@ -160,6 +166,7 @@
       "benh_vien": 825.35452865,
       "cho": 1320.40060717
      },
+     "place_distances": {},
      "score": 0.6485368638025648,
      "similar_ids": [],
      "latitude": 10.72789,
@@ -172,10 +179,11 @@
    "referenced_ids": [],
    "relax_options": [],
    "degraded": false,
-   "answer": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ.\n\n1. [Tin 46223137] Bán căn 2PN ban công view công viên hồ bơi\n   2,68 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 124 m, bệnh viện 1,8 km, chợ 740 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137\n\n2. [Tin 46179291] Thanh toán 250 triệu còn lại ngân hàng hỗ trợ\n   2,5 tỷ · 60 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Tân, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 1,1 km, chợ 2 km\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291\n\n3. [Tin 46004028] Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân\n   2,95 tỷ · 50 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 310 m, chợ 500 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028\n\n4. [Tin 46003765] Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí\n   2,8 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: 819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Trị Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 844 m, chợ 1,8 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765\n\n5. [Tin 42762734] Bán gấp căn hộ Privia Khang Điền, Bình Tân, 68m2, 2PN, +1, có sổ, giá bán 4,3 tỷ, LH 0936 822 ***\n   4,3 tỷ · 68 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Privia, Đường An Dương Vương, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 116 m, bệnh viện 825 m, chợ 1,3 km\n   Đăng 19/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-an-duong-vuong-phuong-an-lac-6-the-privia/ban-gap-khang-dien-q-6-68m2-2pn-1-phong-da-nang-co-so-4-3-ty-lh-pr42762734\n\nGiá là giá rao bán tham khảo.",
-   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo."
+   "answer": "Mình ghi nhận: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ. Hiện có 34 tin khớp. Bạn cần ít nhất mấy phòng ngủ? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ.\n\n1. [Tin 46223137] Bán căn 2PN ban công view công viên hồ bơi\n   2,68 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 124 m, bệnh viện 1,8 km, chợ 740 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137\n\n2. [Tin 46179291] Thanh toán 250 triệu còn lại ngân hàng hỗ trợ\n   2,5 tỷ · 60 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Tân, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 1,1 km, chợ 2 km\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291\n\n3. [Tin 46004028] Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân\n   2,95 tỷ · 50 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 310 m, chợ 500 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028\n\n4. [Tin 46003765] Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí\n   2,8 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: 819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Trị Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 844 m, chợ 1,8 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765\n\n5. [Tin 42762734] Bán gấp căn hộ Privia Khang Điền, Bình Tân, 68m2, 2PN, +1, có sổ, giá bán 4,3 tỷ, LH 0936 822 ***\n   4,3 tỷ · 68 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Privia, Đường An Dương Vương, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 116 m, bệnh viện 825 m, chợ 1,3 km\n   Đăng 19/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-an-duong-vuong-phuong-an-lac-6-the-privia/ban-gap-khang-dien-q-6-68m2-2pn-1-phong-da-nang-co-so-4-3-ty-lh-pr42762734\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
   },
-  "latency": 3.2887828999992053,
+  "latency": 5.4330816000001505,
   "checks": {
    "S2": [
     1,
@@ -236,7 +244,7 @@
    "note": "nâng mà thấp hơn mức hiện tại ⇒ hỏi lại, không áp (B4)"
   },
   "result": {
-   "conversation_id": "2363de889224454587052f3d0585715f",
+   "conversation_id": "9e861336b06a4460865060c30bf0012a",
    "status": "need_clarification",
    "constraints": {
     "price_min": null,
@@ -245,13 +253,15 @@
      "Căn hộ chung cư"
     ],
     "district_ids": [
-     65
+     2
     ],
+    "old_ward_ids": [],
     "new_ward_ids": [],
     "area_min": null,
     "area_max": null,
     "bedrooms_min": null,
     "near_pois": [],
+    "near_places": [],
     "soft_query": null
    },
    "listings": [],
@@ -259,9 +269,10 @@
    "relax_options": [],
    "degraded": false,
    "answer": "Bạn muốn đặt ngân sách tối đa 4,5 tỷ (thấp hơn mức 6 tỷ hiện tại) đúng không? Bạn xác nhận giúp mình nhé.",
-   "summary": "Bạn muốn đặt ngân sách tối đa 4,5 tỷ (thấp hơn mức 6 tỷ hiện tại) đúng không? Bạn xác nhận giúp mình nhé."
+   "summary": "Bạn muốn đặt ngân sách tối đa 4,5 tỷ (thấp hơn mức 6 tỷ hiện tại) đúng không? Bạn xác nhận giúp mình nhé.",
+   "suggestions": []
   },
-  "latency": 1.8072601000021677,
+  "latency": 2.1578041000757366,
   "checks": {
    "S2": [
     1,
@@ -305,7 +316,7 @@
    "min_results": 5
   },
   "result": {
-   "conversation_id": "2363de889224454587052f3d0585715f",
+   "conversation_id": "9e861336b06a4460865060c30bf0012a",
    "status": "ok",
    "constraints": {
     "price_min": null,
@@ -314,13 +325,15 @@
      "Căn hộ chung cư"
     ],
     "district_ids": [
-     65
+     2
     ],
+    "old_ward_ids": [],
     "new_ward_ids": [],
     "area_min": null,
     "area_max": null,
     "bedrooms_min": null,
     "near_pois": [],
+    "near_places": [],
     "soft_query": null
    },
    "listings": [
@@ -342,6 +355,7 @@
       "benh_vien": 1813.81258091,
       "cho": 740.26195459
      },
+     "place_distances": {},
      "score": 0.6895071533323173,
      "similar_ids": [],
      "latitude": 10.7226520224731,
@@ -368,6 +382,7 @@
       "benh_vien": 1144.72240343,
       "cho": 2047.18269045
      },
+     "place_distances": {},
      "score": 0.6725723748057907,
      "similar_ids": [],
      "latitude": 10.80779,
@@ -394,6 +409,7 @@
       "benh_vien": 310.17318793,
       "cho": 499.82901023
      },
+     "place_distances": {},
      "score": 0.6507320107250393,
      "similar_ids": [],
      "latitude": 10.7518521291673,
@@ -420,6 +436,7 @@
       "benh_vien": 843.62426785,
       "cho": 1780.79936173
      },
+     "place_distances": {},
      "score": 0.6489179614354923,
      "similar_ids": [],
      "latitude": 10.76776,
@@ -446,6 +463,7 @@
       "benh_vien": 825.35452865,
       "cho": 1320.40060717
      },
+     "place_distances": {},
      "score": 0.6485368638025648,
      "similar_ids": [],
      "latitude": 10.72789,
@@ -458,10 +476,11 @@
    "referenced_ids": [],
    "relax_options": [],
    "degraded": false,
-   "answer": "Đã giảm ngân sách xuống 4,5 tỷ. Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,5 tỷ.\n\n1. [Tin 46223137] Bán căn 2PN ban công view công viên hồ bơi\n   2,68 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 124 m, bệnh viện 1,8 km, chợ 740 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137\n\n2. [Tin 46179291] Thanh toán 250 triệu còn lại ngân hàng hỗ trợ\n   2,5 tỷ · 60 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Tân, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 1,1 km, chợ 2 km\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291\n\n3. [Tin 46004028] Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân\n   2,95 tỷ · 50 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 310 m, chợ 500 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028\n\n4. [Tin 46003765] Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí\n   2,8 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: 819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Trị Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 844 m, chợ 1,8 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765\n\n5. [Tin 42762734] Bán gấp căn hộ Privia Khang Điền, Bình Tân, 68m2, 2PN, +1, có sổ, giá bán 4,3 tỷ, LH 0936 822 ***\n   4,3 tỷ · 68 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Privia, Đường An Dương Vương, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 116 m, bệnh viện 825 m, chợ 1,3 km\n   Đăng 19/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-an-duong-vuong-phuong-an-lac-6-the-privia/ban-gap-khang-dien-q-6-68m2-2pn-1-phong-da-nang-co-so-4-3-ty-lh-pr42762734\n\nGiá là giá rao bán tham khảo.",
-   "summary": "Đã giảm ngân sách xuống 4,5 tỷ. Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,5 tỷ.\n\nGiá là giá rao bán tham khảo."
+   "answer": "Đã giảm ngân sách xuống 4,5 tỷ. Mình ghi nhận: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,5 tỷ. Hiện có 30 tin khớp. Bạn cần diện tích ít nhất bao nhiêu m²? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,5 tỷ.\n\n1. [Tin 46223137] Bán căn 2PN ban công view công viên hồ bơi\n   2,68 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 124 m, bệnh viện 1,8 km, chợ 740 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137\n\n2. [Tin 46179291] Thanh toán 250 triệu còn lại ngân hàng hỗ trợ\n   2,5 tỷ · 60 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Tân, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 1,1 km, chợ 2 km\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291\n\n3. [Tin 46004028] Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân\n   2,95 tỷ · 50 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 310 m, chợ 500 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028\n\n4. [Tin 46003765] Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí\n   2,8 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: 819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Trị Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 844 m, chợ 1,8 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765\n\n5. [Tin 42762734] Bán gấp căn hộ Privia Khang Điền, Bình Tân, 68m2, 2PN, +1, có sổ, giá bán 4,3 tỷ, LH 0936 822 ***\n   4,3 tỷ · 68 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Privia, Đường An Dương Vương, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 116 m, bệnh viện 825 m, chợ 1,3 km\n   Đăng 19/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-an-duong-vuong-phuong-an-lac-6-the-privia/ban-gap-khang-dien-q-6-68m2-2pn-1-phong-da-nang-co-so-4-3-ty-lh-pr42762734\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,5 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
   },
-  "latency": 0.760421300001326,
+  "latency": 1.4079576999647543,
   "checks": {
    "S2": [
     1,
@@ -515,7 +534,7 @@
    "min_results": 5
   },
   "result": {
-   "conversation_id": "2363de889224454587052f3d0585715f",
+   "conversation_id": "9e861336b06a4460865060c30bf0012a",
    "status": "ok",
    "constraints": {
     "price_min": null,
@@ -524,13 +543,15 @@
      "Căn hộ chung cư"
     ],
     "district_ids": [
-     65
+     2
     ],
+    "old_ward_ids": [],
     "new_ward_ids": [],
     "area_min": null,
     "area_max": null,
     "bedrooms_min": null,
     "near_pois": [],
+    "near_places": [],
     "soft_query": null
    },
    "listings": [
@@ -552,6 +573,7 @@
       "benh_vien": 1813.81258091,
       "cho": 740.26195459
      },
+     "place_distances": {},
      "score": 0.6895071533323173,
      "similar_ids": [],
      "latitude": 10.7226520224731,
@@ -578,6 +600,7 @@
       "benh_vien": 1144.72240343,
       "cho": 2047.18269045
      },
+     "place_distances": {},
      "score": 0.6725723748057907,
      "similar_ids": [],
      "latitude": 10.80779,
@@ -604,6 +627,7 @@
       "benh_vien": 310.17318793,
       "cho": 499.82901023
      },
+     "place_distances": {},
      "score": 0.6507320107250393,
      "similar_ids": [],
      "latitude": 10.7518521291673,
@@ -630,6 +654,7 @@
       "benh_vien": 843.62426785,
       "cho": 1780.79936173
      },
+     "place_distances": {},
      "score": 0.6489179614354923,
      "similar_ids": [],
      "latitude": 10.76776,
@@ -656,6 +681,7 @@
       "benh_vien": 305.61937615,
       "cho": 156.11023835
      },
+     "place_distances": {},
      "score": 0.6465361372393716,
      "similar_ids": [],
      "latitude": 10.741555,
@@ -668,10 +694,11 @@
    "referenced_ids": [],
    "relax_options": [],
    "degraded": false,
-   "answer": "Đã giảm giá 10%, còn 4,05 tỷ. Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,05 tỷ.\n\n1. [Tin 46223137] Bán căn 2PN ban công view công viên hồ bơi\n   2,68 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 124 m, bệnh viện 1,8 km, chợ 740 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137\n\n2. [Tin 46179291] Thanh toán 250 triệu còn lại ngân hàng hỗ trợ\n   2,5 tỷ · 60 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Tân, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 1,1 km, chợ 2 km\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291\n\n3. [Tin 46004028] Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân\n   2,95 tỷ · 50 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 310 m, chợ 500 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028\n\n4. [Tin 46003765] Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí\n   2,8 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: 819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Trị Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 844 m, chợ 1,8 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765\n\n5. [Tin 46220242] Bán căn hộ 1PN+, 1WC, giá tốt tại Moonlight Boulevard, 2,95 tỷ (56m2)\n   2,95 tỷ · 56 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Boulevard, Đường Kinh Dương Vương, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 216 m, bệnh viện 306 m, chợ 156 m\n   Đăng 08/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-kinh-duong-vuong-phuong-an-lac-a-moonlight-boulevard/ban-1pn-1wc-gia-tot-tai-2-95-ty-56m2-pr46220242\n\nGiá là giá rao bán tham khảo.",
-   "summary": "Đã giảm giá 10%, còn 4,05 tỷ. Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,05 tỷ.\n\nGiá là giá rao bán tham khảo."
+   "answer": "Đã giảm giá 10%, còn 4,05 tỷ. Mình ghi nhận: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,05 tỷ. Hiện có 23 tin khớp. Bạn có muốn gần trường học, bệnh viện hay chợ không? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,05 tỷ.\n\n1. [Tin 46223137] Bán căn 2PN ban công view công viên hồ bơi\n   2,68 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 124 m, bệnh viện 1,8 km, chợ 740 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137\n\n2. [Tin 46179291] Thanh toán 250 triệu còn lại ngân hàng hỗ trợ\n   2,5 tỷ · 60 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Tân, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 1,1 km, chợ 2 km\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291\n\n3. [Tin 46004028] Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân\n   2,95 tỷ · 50 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 310 m, chợ 500 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028\n\n4. [Tin 46003765] Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí\n   2,8 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: 819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Trị Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 844 m, chợ 1,8 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765\n\n5. [Tin 46220242] Bán căn hộ 1PN+, 1WC, giá tốt tại Moonlight Boulevard, 2,95 tỷ (56m2)\n   2,95 tỷ · 56 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Boulevard, Đường Kinh Dương Vương, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 216 m, bệnh viện 306 m, chợ 156 m\n   Đăng 08/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-kinh-duong-vuong-phuong-an-lac-a-moonlight-boulevard/ban-1pn-1wc-gia-tot-tai-2-95-ty-56m2-pr46220242\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 4,05 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
   },
-  "latency": 2.5564855999982683,
+  "latency": 3.419734900002368,
   "checks": {
    "S2": [
     1,
@@ -680,6 +707,3384 @@
    "S3": [
     3,
     3
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X02",
+  "category": "extra_reset_keep_kind",
+  "turn": 1,
+  "user": "Tìm giúp mình căn hộ Bình Tân dưới 6 tỷ",
+  "expect": {
+   "user": "Tìm giúp mình căn hộ Bình Tân dưới 6 tỷ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_names": [
+     "Bình Tân"
+    ],
+    "price_max": 6000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "ee0e082b20b24bd595947b8f00fa4ca9",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     2
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "46223137",
+     "title": "Bán căn 2PN ban công view công viên hồ bơi",
+     "price": 2680.0,
+     "area": 64.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Bình Tân",
+     "old_address": "Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh",
+     "new_address": "Phường An Lạc, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137",
+     "posted_at": "2026-09-09",
+     "expired_at": "2026-09-24",
+     "poi_distances": {
+      "truong_hoc": 124.2519535,
+      "benh_vien": 1813.81258091,
+      "cho": 740.26195459
+     },
+     "place_distances": {},
+     "score": 0.6895071533323173,
+     "similar_ids": [],
+     "latitude": 10.7226520224731,
+     "longitude": 106.610677024995,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 2
+    },
+    {
+     "listing_id": "46179291",
+     "title": "Thanh toán 250 triệu còn lại ngân hàng hỗ trợ",
+     "price": 2500.0,
+     "area": 60.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Bình Tân",
+     "old_address": "Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh",
+     "new_address": "Phường Bình Tân, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291",
+     "posted_at": "2026-09-16",
+     "expired_at": "2026-10-01",
+     "poi_distances": {
+      "truong_hoc": 152.80056281,
+      "benh_vien": 1144.72240343,
+      "cho": 2047.18269045
+     },
+     "place_distances": {},
+     "score": 0.6725723748057907,
+     "similar_ids": [],
+     "latitude": 10.80779,
+     "longitude": 106.5934,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 9
+    },
+    {
+     "listing_id": "46004028",
+     "title": "Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân",
+     "price": 2950.0,
+     "area": 50.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 1,
+     "district_old": "Bình Tân",
+     "old_address": "Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh",
+     "new_address": "Phường An Lạc, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028",
+     "posted_at": "2026-09-18",
+     "expired_at": "2026-10-03",
+     "poi_distances": {
+      "truong_hoc": 69.33156187,
+      "benh_vien": 310.17318793,
+      "cho": 499.82901023
+     },
+     "place_distances": {},
+     "score": 0.6507320107250393,
+     "similar_ids": [],
+     "latitude": 10.7518521291673,
+     "longitude": 106.62026318004,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 11
+    },
+    {
+     "listing_id": "46003765",
+     "title": "Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí",
+     "price": 2800.0,
+     "area": 70.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Bình Tân",
+     "old_address": "819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh",
+     "new_address": "Phường Bình Trị Đông, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 55.56620464,
+      "benh_vien": 843.62426785,
+      "cho": 1780.79936173
+     },
+     "place_distances": {},
+     "score": 0.6489179614354923,
+     "similar_ids": [],
+     "latitude": 10.76776,
+     "longitude": 106.5963,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 5
+    },
+    {
+     "listing_id": "42762734",
+     "title": "Bán gấp căn hộ Privia Khang Điền, Bình Tân, 68m2, 2PN, +1, có sổ, giá bán 4,3 tỷ, LH 0936 822 ***",
+     "price": 4300.0,
+     "area": 68.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Bình Tân",
+     "old_address": "The Privia, Đường An Dương Vương, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh",
+     "new_address": "Phường An Lạc, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-an-duong-vuong-phuong-an-lac-6-the-privia/ban-gap-khang-dien-q-6-68m2-2pn-1-phong-da-nang-co-so-4-3-ty-lh-pr42762734",
+     "posted_at": "2026-09-19",
+     "expired_at": "2026-10-04",
+     "poi_distances": {
+      "truong_hoc": 116.11268838,
+      "benh_vien": 825.35452865,
+      "cho": 1320.40060717
+     },
+     "place_distances": {},
+     "score": 0.6485368638025648,
+     "similar_ids": [],
+     "latitude": 10.72789,
+     "longitude": 106.6204,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 12
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ. Hiện có 34 tin khớp. Bạn cần ít nhất mấy phòng ngủ? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ.\n\n1. [Tin 46223137] Bán căn 2PN ban công view công viên hồ bơi\n   2,68 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Khu căn hộ EHome 3, Đường Hồ Học Lãm, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 124 m, bệnh viện 1,8 km, chợ 740 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-ho-hoc-lam-phuong-an-lac-6-khu-can-ho-ehome-3/ban-2pn-bancong-view-cong-vien-boi-pr46223137\n\n2. [Tin 46179291] Thanh toán 250 triệu còn lại ngân hàng hỗ trợ\n   2,5 tỷ · 60 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Green Town Bình Tân, Phường Bình Hưng Hòa B, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Tân, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 1,1 km, chợ 2 km\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-binh-hung-hoa-b-green-town-binh-tan/trung-gia-dan-ngay-trung-tam-sai-gon-pr46179291\n\n3. [Tin 46004028] Bán căn hộ Moonlight Hưng Thịnh đường Số 7, Khu Tên Lửa, Bình Tân\n   2,95 tỷ · 50 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Moonlight Park View, Đường Số 7, Phường An Lạc A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 310 m, chợ 500 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-7-phuong-an-lac-a-moonlight-park-view/ban-1pn-hong-cc-khu-ten-lua-binh-tan-pr46004028\n\n4. [Tin 46003765] Bán căn 2PN 70m2 Saigonhomes, nhà mới đẹp vào ở liền, view thoáng mát, LH: 0909 702 *** Trí\n   2,8 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: 819, Saigonhomes, Đường Hương lộ 2, Phường Bình Trị Đông A, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường Bình Trị Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 844 m, chợ 1,8 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-huong-lo-2-phuong-binh-tri-dong-a-saigonhomes/ban-2pn-70m2-nha-moi-ep-vao-o-lien-view-thoang-mat-lh-tri-pr46003765\n\n5. [Tin 42762734] Bán gấp căn hộ Privia Khang Điền, Bình Tân, 68m2, 2PN, +1, có sổ, giá bán 4,3 tỷ, LH 0936 822 ***\n   4,3 tỷ · 68 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Privia, Đường An Dương Vương, Phường An Lạc, Quận Bình Tân, Hồ Chí Minh (địa chỉ mới: Phường An Lạc, Hồ Chí Minh mới)\n   Gần nhất: trường học 116 m, bệnh viện 825 m, chợ 1,3 km\n   Đăng 19/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-an-duong-vuong-phuong-an-lac-6-the-privia/ban-gap-khang-dien-q-6-68m2-2pn-1-phong-da-nang-co-so-4-3-ty-lh-pr42762734\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận Bình Tân; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 5.444652099977247,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    3,
+    3
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X02",
+  "category": "extra_reset_keep_kind",
+  "turn": 2,
+  "user": "Bỏ hết điều kiện, tìm lại từ đầu: đất nền Quận 9 khoảng 8 tỷ",
+  "expect": {
+   "user": "Bỏ hết điều kiện, tìm lại từ đầu: đất nền Quận 9 khoảng 8 tỷ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Đất nền dự án"
+    ],
+    "district_names": [
+     "Quận 9"
+    ],
+    "price_min": 6400,
+    "price_max": 8400,
+    "near_pois": [],
+    "bedrooms_min": null
+   },
+   "expect_answer_all": [
+    "xoá điều kiện cũ"
+   ],
+   "note": "reset không được làm mất loại BĐS nêu trong cùng câu (B6)",
+   "min_results": 3
+  },
+  "result": {
+   "conversation_id": "ee0e082b20b24bd595947b8f00fa4ca9",
+   "status": "ok",
+   "constraints": {
+    "price_min": 6400.0,
+    "price_max": 8400.0,
+    "property_types": [
+     "Đất nền dự án"
+    ],
+    "district_ids": [
+     21
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "45951465",
+     "title": "Cơ hội sở hữu đất view sông tại Q9. DT: 6x16. LH: 0909 128 ***",
+     "price": 7500.0,
+     "area": 96.0,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "Topia Garden, Đường Long Thành - Dầu Giây, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-long-thanh-dau-giay-phuong-phu-huu-2-topia-garden/co-hoi-so-at-view-song-tai-q9-dt-6x16-lh-pr45951465",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 374.70055275,
+      "benh_vien": 3572.08131931,
+      "cho": 1645.22332977
+     },
+     "place_distances": {},
+     "score": 0.6510046571944652,
+     "similar_ids": [],
+     "latitude": 10.794042,
+     "longitude": 106.80436,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45668372",
+     "title": "Siêu hiếm - Đất mặt tiền sông Ông Nhiêu tại dự án Sở Văn Hoá TT Q9 - DT: 5x17m(85m2) - giá 7,6 tỷ",
+     "price": 7600.0,
+     "area": 85.0,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "Khu dân cư Sở Văn Hóa Thông Tin, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-lien-phuong-phuong-phu-huu-2-khu-dan-cu-so-van-hoa-thong-tin/sieu-hiem-at-tien-mat-song-ong-nhieu-tai-tt-q9-dt-5x17m-85m2-gia-7-6ty-pr45668372",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 147.53239254,
+      "benh_vien": 3623.50621429,
+      "cho": 1912.24411598
+     },
+     "place_distances": {},
+     "score": 0.6355528215975815,
+     "similar_ids": [],
+     "latitude": 10.8064138429009,
+     "longitude": 106.804866439209,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45287586",
+     "title": "Đất KDC An Thiên Lý giá sốc chỉ 7,5 tỷ",
+     "price": 7500.0,
+     "area": 100.0,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "Khu nhà ở Thiên Lý, Đường D15, Phường Phước Long B, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Phước Long, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-d15-phuong-phuoc-long-b-khu-nha-o-thien-ly/re-nhat-ban-gap-lam-kdc-q9-lo-5x20-gia-8-9-ty-lh-0976587338-pr45287586",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 126.66853811,
+      "benh_vien": 1266.76589391,
+      "cho": 1454.41053947
+     },
+     "place_distances": {},
+     "score": 0.6067150643185604,
+     "similar_ids": [],
+     "latitude": 10.8081265282907,
+     "longitude": 106.78170595958,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 8
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình đã xoá điều kiện cũ và tìm lại từ đầu. Mình ghi nhận: Đất nền dự án; khu vực Quận 9; giá khoảng 6,4 tỷ – 8,4 tỷ. Hiện có 3 tin khớp. Bạn cần diện tích ít nhất bao nhiêu m²? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 3 tin phù hợp với điều kiện: Đất nền dự án; khu vực Quận 9; giá khoảng 6,4 tỷ – 8,4 tỷ.\n\n1. [Tin 45951465] Cơ hội sở hữu đất view sông tại Q9. DT: 6x16. LH: 0909 128 ***\n   7,5 tỷ · 96 m² · Đất nền dự án\n   Địa chỉ: Topia Garden, Đường Long Thành - Dầu Giây, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 375 m, bệnh viện 3,6 km, chợ 1,6 km\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-long-thanh-dau-giay-phuong-phu-huu-2-topia-garden/co-hoi-so-at-view-song-tai-q9-dt-6x16-lh-pr45951465\n\n2. [Tin 45668372] Siêu hiếm - Đất mặt tiền sông Ông Nhiêu tại dự án Sở Văn Hoá TT Q9 - DT: 5x17m(85m2) - giá 7,6 tỷ\n   7,6 tỷ · 85 m² · Đất nền dự án\n   Địa chỉ: Khu dân cư Sở Văn Hóa Thông Tin, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 148 m, bệnh viện 3,6 km, chợ 1,9 km\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-lien-phuong-phuong-phu-huu-2-khu-dan-cu-so-van-hoa-thong-tin/sieu-hiem-at-tien-mat-song-ong-nhieu-tai-tt-q9-dt-5x17m-85m2-gia-7-6ty-pr45668372\n\n3. [Tin 45287586] Đất KDC An Thiên Lý giá sốc chỉ 7,5 tỷ\n   7,5 tỷ · 100 m² · Đất nền dự án\n   Địa chỉ: Khu nhà ở Thiên Lý, Đường D15, Phường Phước Long B, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Phước Long, Hồ Chí Minh mới)\n   Gần nhất: trường học 127 m, bệnh viện 1,3 km, chợ 1,5 km\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-d15-phuong-phuoc-long-b-khu-nha-o-thien-ly/re-nhat-ban-gap-lam-kdc-q9-lo-5x20-gia-8-9-ty-lh-0976587338-pr45287586\n\nBạn có thể nới điều kiện để có thêm tin:\n- Nếu tăng ngân sách lên 10,08 tỷ: có 12 tin\n- Nếu bỏ điều kiện loại nhà đất: có 28 tin\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 3 tin phù hợp với điều kiện: Đất nền dự án; khu vực Quận 9; giá khoảng 6,4 tỷ – 8,4 tỷ.\n\nBạn có thể nới điều kiện để có thêm tin:\n- Nếu tăng ngân sách lên 10,08 tỷ: có 12 tin\n- Nếu bỏ điều kiện loại nhà đất: có 28 tin\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.5679956999374554,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    6,
+    6
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "X1": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": [
+   "10,08 tỷ"
+  ]
+ },
+ {
+  "id": "X03",
+  "category": "extra_detail_partial",
+  "turn": 1,
+  "user": "Nhà riêng Gò Vấp hoặc Phú Nhuận dưới 6 tỷ",
+  "expect": {
+   "user": "Nhà riêng Gò Vấp hoặc Phú Nhuận dưới 6 tỷ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_names": [
+     "Gò Vấp",
+     "Phú Nhuận"
+    ],
+    "price_max": 6000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "85c9abec8575483185f568ab00df3ec2",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_ids": [
+     6,
+     9
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "45704615",
+     "title": "4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu",
+     "price": 4650.0,
+     "area": 21.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-14-8-67/4-tang-lau-4-phong-ngu-hem-xe-hoi-tang-san-thuong-rong-thoang-kem-noi-that-g-p-v-chieu-pr45704615",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 152.61053469,
+      "benh_vien": 776.8568142,
+      "cho": 772.63146618
+     },
+     "place_distances": {},
+     "score": 0.6894374755923361,
+     "similar_ids": [],
+     "latitude": 10.8481425230843,
+     "longitude": 106.642339837362,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45634085",
+     "title": "Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất",
+     "price": 4350.0,
+     "area": 22.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-so-59-phuong-14-8-67/hiem-4-phong-ngu-3-tang-lau-hem-rong-uong-59-pham-van-chieu-kem-noi-that-pr45634085",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 162.28717946,
+      "benh_vien": 788.71482686,
+      "cho": 786.24801827
+     },
+     "place_distances": {},
+     "score": 0.6715513122654155,
+     "similar_ids": [],
+     "latitude": 10.8482722418565,
+     "longitude": 106.642342120847,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45727207",
+     "title": "Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung",
+     "price": 5790.0,
+     "area": 48.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 125.20757333,
+      "benh_vien": 755.85239912,
+      "cho": 796.14024406
+     },
+     "place_distances": {},
+     "score": 0.6496119647449752,
+     "similar_ids": [],
+     "latitude": 10.8482126764826,
+     "longitude": 106.641889760603,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 5
+    },
+    {
+     "listing_id": "46139056",
+     "title": "Nhà mới ở ngay - Dương Quảng Hàm Gò Vấp",
+     "price": 4500.0,
+     "area": 25.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 3,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Dương Quảng Hàm, Phường 5, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Nhơn, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-duong-quang-ham-phuong-5-15-67/moi-o-ngay-go-vap-pr46139056",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 255.12461333,
+      "benh_vien": 527.2054951,
+      "cho": 626.76911527
+     },
+     "place_distances": {},
+     "score": 0.633511466479688,
+     "similar_ids": [],
+     "latitude": 10.8289502425354,
+     "longitude": 106.689115000909,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 8
+    },
+    {
+     "listing_id": "46234857",
+     "title": "Nhà riêng đẹp 70m2 tại 439/39 Nguyễn Văn Khối, 5,1 tỷ gấp",
+     "price": 5100.0,
+     "area": 38.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 1,
+     "district_old": "Gò Vấp",
+     "old_address": "439/39, Đường Nguyễn Văn Khối, Phường 8, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường Thông Tây Hội, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-nguyen-van-khoi-phuong-8-12-67/ep-70m2-tai-439-39-5-1-ty-gap-pr46234857",
+     "posted_at": "2026-08-28",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 205.86446143,
+      "benh_vien": 869.38295007,
+      "cho": 254.75978065
+     },
+     "place_distances": {},
+     "score": 0.6311129991368545,
+     "similar_ids": [],
+     "latitude": 10.8431054866508,
+     "longitude": 106.646128110588,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 5
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Nhà riêng; khu vực Quận Gò Vấp; Quận Phú Nhuận; giá tối đa 6 tỷ. Hiện có 25 tin khớp. Bạn cần ít nhất mấy phòng ngủ? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Nhà riêng; khu vực Quận Gò Vấp; Quận Phú Nhuận; giá tối đa 6 tỷ.\n\n1. [Tin 45704615] 4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu\n   4,65 tỷ · 21 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 777 m, chợ 773 m\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-14-8-67/4-tang-lau-4-phong-ngu-hem-xe-hoi-tang-san-thuong-rong-thoang-kem-noi-that-g-p-v-chieu-pr45704615\n\n2. [Tin 45634085] Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất\n   4,35 tỷ · 22 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 162 m, bệnh viện 789 m, chợ 786 m\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-so-59-phuong-14-8-67/hiem-4-phong-ngu-3-tang-lau-hem-rong-uong-59-pham-van-chieu-kem-noi-that-pr45634085\n\n3. [Tin 45727207] Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung\n   5,79 tỷ · 48 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 125 m, bệnh viện 756 m, chợ 796 m\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207\n\n4. [Tin 46139056] Nhà mới ở ngay - Dương Quảng Hàm Gò Vấp\n   4,5 tỷ · 25 m² · 3 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Dương Quảng Hàm, Phường 5, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Nhơn, Hồ Chí Minh mới)\n   Gần nhất: trường học 255 m, bệnh viện 527 m, chợ 627 m\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-duong-quang-ham-phuong-5-15-67/moi-o-ngay-go-vap-pr46139056\n\n5. [Tin 46234857] Nhà riêng đẹp 70m2 tại 439/39 Nguyễn Văn Khối, 5,1 tỷ gấp\n   5,1 tỷ · 38 m² · 1 phòng ngủ · Nhà riêng\n   Địa chỉ: 439/39, Đường Nguyễn Văn Khối, Phường 8, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường Thông Tây Hội, Hồ Chí Minh mới)\n   Gần nhất: trường học 206 m, bệnh viện 869 m, chợ 255 m\n   Đăng 28/08/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-nguyen-van-khoi-phuong-8-12-67/ep-70m2-tai-439-39-5-1-ty-gap-pr46234857\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Nhà riêng; khu vực Quận Gò Vấp; Quận Phú Nhuận; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.057530099991709,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    3,
+    3
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X03",
+  "category": "extra_detail_partial",
+  "turn": 2,
+  "user": "Cho mình hỏi căn thứ 2 có mấy tầng, có phòng ngủ dưới trệt không?",
+  "expect": {
+   "user": "Cho mình hỏi căn thứ 2 có mấy tầng, có phòng ngủ dưới trệt không?",
+   "expect_status": "answered",
+   "expect_answer_all": [
+    "{floors@2:tầng}",
+    "trệt"
+   ],
+   "note": "trả số tầng và nói rõ phần trệt (tin không ghi / trích câu có chữ trệt) (D4)",
+   "expect_refs": [
+    2
+   ]
+  },
+  "result": {
+   "conversation_id": "85c9abec8575483185f568ab00df3ec2",
+   "status": "answered",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_ids": [
+     6,
+     9
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "45634085"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Căn 2 [Tin 45634085] Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất\n- địa chỉ cũ: Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- số phòng ngủ: 4 phòng ngủ\n- số tầng: 3 tầng\n- phòng ngủ trệt: \"Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất\"\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Căn 2 [Tin 45634085] Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất\n- địa chỉ cũ: Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- số phòng ngủ: 4 phòng ngủ\n- số tầng: 3 tầng\n- phòng ngủ trệt: \"Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất\"\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 1.9390550999669358,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S8": [
+    1,
+    1
+   ],
+   "X1": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X04",
+  "category": "extra_detail_two_parts",
+  "turn": 1,
+  "user": "Nhà riêng Gò Vấp hoặc Phú Nhuận dưới 6 tỷ",
+  "expect": {
+   "user": "Nhà riêng Gò Vấp hoặc Phú Nhuận dưới 6 tỷ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_names": [
+     "Gò Vấp",
+     "Phú Nhuận"
+    ],
+    "price_max": 6000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "ae54af8733a04a728b54d334d3b16107",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_ids": [
+     6,
+     9
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "45704615",
+     "title": "4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu",
+     "price": 4650.0,
+     "area": 21.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-14-8-67/4-tang-lau-4-phong-ngu-hem-xe-hoi-tang-san-thuong-rong-thoang-kem-noi-that-g-p-v-chieu-pr45704615",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 152.61053469,
+      "benh_vien": 776.8568142,
+      "cho": 772.63146618
+     },
+     "place_distances": {},
+     "score": 0.6894374755923361,
+     "similar_ids": [],
+     "latitude": 10.8481425230843,
+     "longitude": 106.642339837362,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45634085",
+     "title": "Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất",
+     "price": 4350.0,
+     "area": 22.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-so-59-phuong-14-8-67/hiem-4-phong-ngu-3-tang-lau-hem-rong-uong-59-pham-van-chieu-kem-noi-that-pr45634085",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 162.28717946,
+      "benh_vien": 788.71482686,
+      "cho": 786.24801827
+     },
+     "place_distances": {},
+     "score": 0.6715513122654155,
+     "similar_ids": [],
+     "latitude": 10.8482722418565,
+     "longitude": 106.642342120847,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45727207",
+     "title": "Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung",
+     "price": 5790.0,
+     "area": 48.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 125.20757333,
+      "benh_vien": 755.85239912,
+      "cho": 796.14024406
+     },
+     "place_distances": {},
+     "score": 0.6496119647449752,
+     "similar_ids": [],
+     "latitude": 10.8482126764826,
+     "longitude": 106.641889760603,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 5
+    },
+    {
+     "listing_id": "46139056",
+     "title": "Nhà mới ở ngay - Dương Quảng Hàm Gò Vấp",
+     "price": 4500.0,
+     "area": 25.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 3,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Dương Quảng Hàm, Phường 5, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Nhơn, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-duong-quang-ham-phuong-5-15-67/moi-o-ngay-go-vap-pr46139056",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 255.12461333,
+      "benh_vien": 527.2054951,
+      "cho": 626.76911527
+     },
+     "place_distances": {},
+     "score": 0.633511466479688,
+     "similar_ids": [],
+     "latitude": 10.8289502425354,
+     "longitude": 106.689115000909,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 8
+    },
+    {
+     "listing_id": "46234857",
+     "title": "Nhà riêng đẹp 70m2 tại 439/39 Nguyễn Văn Khối, 5,1 tỷ gấp",
+     "price": 5100.0,
+     "area": 38.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 1,
+     "district_old": "Gò Vấp",
+     "old_address": "439/39, Đường Nguyễn Văn Khối, Phường 8, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường Thông Tây Hội, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-nguyen-van-khoi-phuong-8-12-67/ep-70m2-tai-439-39-5-1-ty-gap-pr46234857",
+     "posted_at": "2026-08-28",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 205.86446143,
+      "benh_vien": 869.38295007,
+      "cho": 254.75978065
+     },
+     "place_distances": {},
+     "score": 0.6311129991368545,
+     "similar_ids": [],
+     "latitude": 10.8431054866508,
+     "longitude": 106.646128110588,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 5
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Nhà riêng; khu vực Quận Gò Vấp; Quận Phú Nhuận; giá tối đa 6 tỷ. Hiện có 25 tin khớp. Bạn cần ít nhất mấy phòng ngủ? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Nhà riêng; khu vực Quận Gò Vấp; Quận Phú Nhuận; giá tối đa 6 tỷ.\n\n1. [Tin 45704615] 4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu\n   4,65 tỷ · 21 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 777 m, chợ 773 m\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-14-8-67/4-tang-lau-4-phong-ngu-hem-xe-hoi-tang-san-thuong-rong-thoang-kem-noi-that-g-p-v-chieu-pr45704615\n\n2. [Tin 45634085] Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất\n   4,35 tỷ · 22 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 162 m, bệnh viện 789 m, chợ 786 m\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-so-59-phuong-14-8-67/hiem-4-phong-ngu-3-tang-lau-hem-rong-uong-59-pham-van-chieu-kem-noi-that-pr45634085\n\n3. [Tin 45727207] Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung\n   5,79 tỷ · 48 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 125 m, bệnh viện 756 m, chợ 796 m\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207\n\n4. [Tin 46139056] Nhà mới ở ngay - Dương Quảng Hàm Gò Vấp\n   4,5 tỷ · 25 m² · 3 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Dương Quảng Hàm, Phường 5, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Nhơn, Hồ Chí Minh mới)\n   Gần nhất: trường học 255 m, bệnh viện 527 m, chợ 627 m\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-duong-quang-ham-phuong-5-15-67/moi-o-ngay-go-vap-pr46139056\n\n5. [Tin 46234857] Nhà riêng đẹp 70m2 tại 439/39 Nguyễn Văn Khối, 5,1 tỷ gấp\n   5,1 tỷ · 38 m² · 1 phòng ngủ · Nhà riêng\n   Địa chỉ: 439/39, Đường Nguyễn Văn Khối, Phường 8, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường Thông Tây Hội, Hồ Chí Minh mới)\n   Gần nhất: trường học 206 m, bệnh viện 869 m, chợ 255 m\n   Đăng 28/08/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-nguyen-van-khoi-phuong-8-12-67/ep-70m2-tai-439-39-5-1-ty-gap-pr46234857\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Nhà riêng; khu vực Quận Gò Vấp; Quận Phú Nhuận; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.3478403000626713,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    3,
+    3
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X04",
+  "category": "extra_detail_two_parts",
+  "turn": 2,
+  "user": "Căn thứ 1 và căn thứ 3 hẻm có vào được xe hơi không, pháp lý thế nào?",
+  "expect": {
+   "user": "Căn thứ 1 và căn thứ 3 hẻm có vào được xe hơi không, pháp lý thế nào?",
+   "expect_status": "answered",
+   "expect_answer_all": [
+    "{legal@1}",
+    "{legal@3}",
+    [
+     "đường vào",
+     "hẻm",
+     "xe hơi",
+     "ô tô"
+    ]
+   ],
+   "note": "phải trả CẢ hai vế: pháp lý và hẻm/đường vào (D6)",
+   "expect_refs": [
+    1,
+    3
+   ]
+  },
+  "result": {
+   "conversation_id": "ae54af8733a04a728b54d334d3b16107",
+   "status": "answered",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_ids": [
+     6,
+     9
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "45704615",
+    "45727207"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Căn 1 [Tin 45704615] 4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu\n- địa chỉ cũ: Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- pháp lý: Sổ đỏ/ Sổ hồng\n- hẻm xe hơi: \"4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu\"\n\nCăn 3 [Tin 45727207] Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung\n- địa chỉ cũ: Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- pháp lý: Sổ đỏ/ Sổ hồng\n- hẻm xe hơi: tin không ghi mục này\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Căn 1 [Tin 45704615] 4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu\n- địa chỉ cũ: Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- pháp lý: Sổ đỏ/ Sổ hồng\n- hẻm xe hơi: \"4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu\"\n\nCăn 3 [Tin 45727207] Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung\n- địa chỉ cũ: Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- pháp lý: Sổ đỏ/ Sổ hồng\n- hẻm xe hơi: tin không ghi mục này\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 2.1395869000116363,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S8": [
+    1,
+    1
+   ],
+   "X1": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X05",
+  "category": "extra_superlative",
+  "turn": 1,
+  "user": "Căn hộ Quận 7 tầm 3 tỷ, 2 phòng ngủ",
+  "expect": {
+   "user": "Căn hộ Quận 7 tầm 3 tỷ, 2 phòng ngủ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_names": [
+     "Quận 7"
+    ],
+    "price_min": 2400,
+    "price_max": 3150,
+    "bedrooms_min": 2
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "85511f73598c4bfd890f5ec74f251a91",
+   "status": "ok",
+   "constraints": {
+    "price_min": 2400.0,
+    "price_max": 3150.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     19
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": 2,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "46226602",
+     "title": "Bán căn góc chung cư Hoàng Quốc Việt Quận 7, sổ hồng sẵn, vay được",
+     "price": 3100.0,
+     "area": 58.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 7",
+     "old_address": "Đường Hoàng Quốc Việt, Phường Phú Thuận, Quận 7, Hồ Chí Minh",
+     "new_address": "Phường Phú Thuận, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-hoang-quoc-viet-phuong-phu-thuan-3-59/ban-goc-c-quan-7-so-hong-san-vay-uoc-pr46226602",
+     "posted_at": "2026-09-14",
+     "expired_at": "2026-09-29",
+     "poi_distances": {
+      "truong_hoc": 152.1510028,
+      "benh_vien": 1304.69049423,
+      "cho": 1185.49182035
+     },
+     "place_distances": {},
+     "score": 0.7070402635796207,
+     "similar_ids": [],
+     "latitude": 10.7141888640895,
+     "longitude": 106.737117311136,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 7
+    },
+    {
+     "listing_id": "44314997",
+     "title": "Bán CC 2PN 1WC Q7 Boulevard, 3,1 tỷ, 57m2, Phú Mỹ, Quận 7, HCM, Chính chủ giá ưu đãi",
+     "price": 3100.0,
+     "area": 57.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 7",
+     "old_address": "Q7 Boulevard, Đường Nguyễn Lương Bằng, Phường Phú Mỹ, Quận 7, Hồ Chí Minh",
+     "new_address": "Phường Tân Mỹ, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-luong-bang-1-phuong-phu-my-9-q7-boulevard/ban-cc-2pn-1wc-2-65-ty-57m2-quan-7-hcm-chinh-chu-gia-uu-dai-pr44314997",
+     "posted_at": "2026-08-06",
+     "expired_at": "2026-10-05",
+     "poi_distances": {
+      "truong_hoc": 141.08232437,
+      "benh_vien": 1635.40943151,
+      "cho": 590.9002129
+     },
+     "place_distances": {},
+     "score": 0.7043417926445523,
+     "similar_ids": [],
+     "latitude": 10.7092687406084,
+     "longitude": 106.730186534958,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 13
+    },
+    {
+     "listing_id": "46219760",
+     "title": "Bán giá ngộp chỉ 2,650 tỷ sở hữu căn hộ 77m2 2PN2WC nhà trống sang tên HĐMB tại Đức Khải Quận 7",
+     "price": 2650.0,
+     "area": 77.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 7",
+     "old_address": "The Era Town, Phường Phú Mỹ, Quận 7, Hồ Chí Minh",
+     "new_address": "Phường Tân Mỹ, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-phu-my-9-the-era-town/ban-gia-ngop-chi-2-650-ty-so-huu-77m2-2pn2wc-nha-trong-sang-ten-h-mb-tai-uc-khai-quan-7-pr46219760",
+     "posted_at": "2026-09-09",
+     "expired_at": "2026-09-24",
+     "poi_distances": {
+      "truong_hoc": 203.21180377,
+      "benh_vien": 761.67174199,
+      "cho": 499.30723413
+     },
+     "place_distances": {},
+     "score": 0.6836462943671555,
+     "similar_ids": [],
+     "latitude": 10.69996,
+     "longitude": 106.7328,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 2
+    },
+    {
+     "listing_id": "43509814",
+     "title": "Bán CC Đức Khải Q7, 97m2, 3PN - 2WC, căn góc, giá 3 tỷ: LH 0939 672 ***",
+     "price": 3000.0,
+     "area": 97.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 3,
+     "district_old": "Quận 7",
+     "old_address": "The Era Town, Đường 15B, Phường Phú Mỹ, Quận 7, Hồ Chí Minh",
+     "new_address": "Phường Tân Mỹ, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-15b-phuong-phu-my-9-the-era-town/ban-duc-khai-90m2-2pn-2wc-gia-2-550-ty-pr43509814",
+     "posted_at": "2026-09-16",
+     "expired_at": "2026-10-01",
+     "poi_distances": {
+      "truong_hoc": 266.57430815,
+      "benh_vien": 696.67760184,
+      "cho": 531.93460139
+     },
+     "place_distances": {},
+     "score": 0.6643616977540114,
+     "similar_ids": [],
+     "latitude": 10.6997223896016,
+     "longitude": 106.733344703915,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 9
+    },
+    {
+     "listing_id": "45754522",
+     "title": "Bán căn hộ Jamona City 2PN 1WC 57m2, sổ hồng, chỉ 3,15 tỷ",
+     "price": 3150.0,
+     "area": 57.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 7",
+     "old_address": "Jamona City, Đường Đào Trí, Phường Phú Thuận, Quận 7, Hồ Chí Minh",
+     "new_address": "Phường Phú Thuận, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-dao-tri-phuong-phu-thuan-3-jamona-city/ban-2pn-1wc-57m2-gan-full-nt-so-hong-chi-3-35-ty-pr45754522",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 96.31468233,
+      "benh_vien": 1351.83343358,
+      "cho": 898.60586518
+     },
+     "place_distances": {},
+     "score": 0.6447708543773807,
+     "similar_ids": [],
+     "latitude": 10.73635,
+     "longitude": 106.7397,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 8
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Căn hộ chung cư; khu vực Quận 7; giá khoảng 2,4 tỷ – 3,15 tỷ; từ 2 phòng ngủ. Hiện có 8 tin khớp. Bạn cần diện tích ít nhất bao nhiêu m²? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 7; giá khoảng 2,4 tỷ – 3,15 tỷ; từ 2 phòng ngủ.\n\n1. [Tin 46226602] Bán căn góc chung cư Hoàng Quốc Việt Quận 7, sổ hồng sẵn, vay được\n   3,1 tỷ · 58 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Đường Hoàng Quốc Việt, Phường Phú Thuận, Quận 7, Hồ Chí Minh (địa chỉ mới: Phường Phú Thuận, Hồ Chí Minh mới)\n   Gần nhất: trường học 152 m, bệnh viện 1,3 km, chợ 1,2 km\n   Đăng 14/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-hoang-quoc-viet-phuong-phu-thuan-3-59/ban-goc-c-quan-7-so-hong-san-vay-uoc-pr46226602\n\n2. [Tin 44314997] Bán CC 2PN 1WC Q7 Boulevard, 3,1 tỷ, 57m2, Phú Mỹ, Quận 7, HCM, Chính chủ giá ưu đãi\n   3,1 tỷ · 57 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Q7 Boulevard, Đường Nguyễn Lương Bằng, Phường Phú Mỹ, Quận 7, Hồ Chí Minh (địa chỉ mới: Phường Tân Mỹ, Hồ Chí Minh mới)\n   Gần nhất: trường học 141 m, bệnh viện 1,6 km, chợ 591 m\n   Đăng 06/08/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-luong-bang-1-phuong-phu-my-9-q7-boulevard/ban-cc-2pn-1wc-2-65-ty-57m2-quan-7-hcm-chinh-chu-gia-uu-dai-pr44314997\n\n3. [Tin 46219760] Bán giá ngộp chỉ 2,650 tỷ sở hữu căn hộ 77m2 2PN2WC nhà trống sang tên HĐMB tại Đức Khải Quận 7\n   2,65 tỷ · 77 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Era Town, Phường Phú Mỹ, Quận 7, Hồ Chí Minh (địa chỉ mới: Phường Tân Mỹ, Hồ Chí Minh mới)\n   Gần nhất: trường học 203 m, bệnh viện 762 m, chợ 499 m\n   Đăng 09/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-phu-my-9-the-era-town/ban-gia-ngop-chi-2-650-ty-so-huu-77m2-2pn2wc-nha-trong-sang-ten-h-mb-tai-uc-khai-quan-7-pr46219760\n\n4. [Tin 43509814] Bán CC Đức Khải Q7, 97m2, 3PN - 2WC, căn góc, giá 3 tỷ: LH 0939 672 ***\n   3 tỷ · 97 m² · 3 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Era Town, Đường 15B, Phường Phú Mỹ, Quận 7, Hồ Chí Minh (địa chỉ mới: Phường Tân Mỹ, Hồ Chí Minh mới)\n   Gần nhất: trường học 267 m, bệnh viện 697 m, chợ 532 m\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-15b-phuong-phu-my-9-the-era-town/ban-duc-khai-90m2-2pn-2wc-gia-2-550-ty-pr43509814\n\n5. [Tin 45754522] Bán căn hộ Jamona City 2PN 1WC 57m2, sổ hồng, chỉ 3,15 tỷ\n   3,15 tỷ · 57 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Jamona City, Đường Đào Trí, Phường Phú Thuận, Quận 7, Hồ Chí Minh (địa chỉ mới: Phường Phú Thuận, Hồ Chí Minh mới)\n   Gần nhất: trường học 96 m, bệnh viện 1,4 km, chợ 899 m\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-dao-tri-phuong-phu-thuan-3-jamona-city/ban-2pn-1wc-57m2-gan-full-nt-so-hong-chi-3-35-ty-pr45754522\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 7; giá khoảng 2,4 tỷ – 3,15 tỷ; từ 2 phòng ngủ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.1174190000165254,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    5,
+    5
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X05",
+  "category": "extra_superlative",
+  "turn": 2,
+  "user": "Căn nào rộng nhất?",
+  "expect": {
+   "user": "Căn nào rộng nhất?",
+   "expect_status": "answered",
+   "expect_superlative": {
+    "column": "area",
+    "mode": "max"
+   }
+  },
+  "result": {
+   "conversation_id": "85511f73598c4bfd890f5ec74f251a91",
+   "status": "answered",
+   "constraints": {
+    "price_min": 2400.0,
+    "price_max": 3150.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     19
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": 2,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "43509814"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Theo diện tích, Căn 4 [Tin 43509814] rộng nhất (97 m²).\n- diện tích từ thấp đến cao: Căn 2 (57 m²), Căn 5 (57 m²), Căn 1 (58 m²), Căn 3 (77 m²), Căn 4 (97 m²)\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Theo diện tích, Căn 4 [Tin 43509814] rộng nhất (97 m²).\n- diện tích từ thấp đến cao: Căn 2 (57 m²), Căn 5 (57 m²), Căn 1 (58 m²), Căn 3 (77 m²), Căn 4 (97 m²)\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 1.9106878999155015,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "X2": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X05",
+  "category": "extra_superlative",
+  "turn": 3,
+  "user": "Còn căn nào rẻ nhất?",
+  "expect": {
+   "user": "Còn căn nào rẻ nhất?",
+   "expect_status": "answered",
+   "expect_superlative": {
+    "column": "price",
+    "mode": "min"
+   }
+  },
+  "result": {
+   "conversation_id": "85511f73598c4bfd890f5ec74f251a91",
+   "status": "answered",
+   "constraints": {
+    "price_min": 2400.0,
+    "price_max": 3150.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     19
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": 2,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "46219760"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Theo giá, Căn 3 [Tin 46219760] rẻ nhất (2,65 tỷ).\n- giá từ thấp đến cao: Căn 3 (2,65 tỷ), Căn 4 (3 tỷ), Căn 1 (3,1 tỷ), Căn 2 (3,1 tỷ), Căn 5 (3,15 tỷ)\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Theo giá, Căn 3 [Tin 46219760] rẻ nhất (2,65 tỷ).\n- giá từ thấp đến cao: Căn 3 (2,65 tỷ), Căn 4 (3 tỷ), Căn 1 (3,1 tỷ), Căn 2 (3,1 tỷ), Căn 5 (3,15 tỷ)\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 1.9821955999359488,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "X2": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": [
+   "3,1 tỷ",
+   "3,1 tỷ"
+  ]
+ },
+ {
+  "id": "X05",
+  "category": "extra_superlative",
+  "turn": 4,
+  "user": "Căn nào gần chợ nhất?",
+  "expect": {
+   "user": "Căn nào gần chợ nhất?",
+   "expect_status": "answered",
+   "expect_superlative": {
+    "column": "nearest_market_m",
+    "mode": "min"
+   }
+  },
+  "result": {
+   "conversation_id": "85511f73598c4bfd890f5ec74f251a91",
+   "status": "answered",
+   "constraints": {
+    "price_min": 2400.0,
+    "price_max": 3150.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     19
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": 2,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "46219760"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Theo chợ gần nhất, Căn 3 [Tin 46219760] gần nhất (Chợ Phước Long, cách 499 m).\n- chợ gần nhất từ thấp đến cao: Căn 3 (499 m), Căn 4 (532 m), Căn 2 (591 m), Căn 5 (899 m), Căn 1 (1,2 km)\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Theo chợ gần nhất, Căn 3 [Tin 46219760] gần nhất (Chợ Phước Long, cách 499 m).\n- chợ gần nhất từ thấp đến cao: Căn 3 (499 m), Căn 4 (532 m), Căn 2 (591 m), Căn 5 (899 m), Căn 1 (1,2 km)\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 1.888274100027047,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "X2": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X06",
+  "category": "extra_compare_first_n",
+  "turn": 1,
+  "user": "Đất nền dự án Quận 9 dưới 8 tỷ",
+  "expect": {
+   "user": "Đất nền dự án Quận 9 dưới 8 tỷ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Đất nền dự án"
+    ],
+    "district_names": [
+     "Quận 9"
+    ],
+    "price_max": 8000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "05614ed4f8b442129eae7c7ea7d0cf9b",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 8000.0,
+    "property_types": [
+     "Đất nền dự án"
+    ],
+    "district_ids": [
+     21
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "45690135",
+     "title": "Bán đất nền dự án tại Rio Centro Gò Cát, giá bán 6 tỷ - xây dựng cao tầng có hầm",
+     "price": 6000.0,
+     "area": 103.9,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "Rio Centro Gò Cát, Đường Gò Cát, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-go-cat-phuong-phu-huu-2-rio-centro-go-cat/ban-at-tai-6-2-ty-80m2-xay-dung-cao-tang-co-ham-pr45690135",
+     "posted_at": "2026-09-08",
+     "expired_at": "2026-09-23",
+     "poi_distances": {
+      "truong_hoc": 337.17513532,
+      "benh_vien": 3180.93271551,
+      "cho": 1370.20516829
+     },
+     "place_distances": {},
+     "score": 0.6514097446539842,
+     "similar_ids": [],
+     "latitude": 10.78477,
+     "longitude": 106.80068,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 1
+    },
+    {
+     "listing_id": "45951465",
+     "title": "Cơ hội sở hữu đất view sông tại Q9. DT: 6x16. LH: 0909 128 ***",
+     "price": 7500.0,
+     "area": 96.0,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "Topia Garden, Đường Long Thành - Dầu Giây, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-long-thanh-dau-giay-phuong-phu-huu-2-topia-garden/co-hoi-so-at-view-song-tai-q9-dt-6x16-lh-pr45951465",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 374.70055275,
+      "benh_vien": 3572.08131931,
+      "cho": 1645.22332977
+     },
+     "place_distances": {},
+     "score": 0.6510046571944652,
+     "similar_ids": [],
+     "latitude": 10.794042,
+     "longitude": 106.80436,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45668372",
+     "title": "Siêu hiếm - Đất mặt tiền sông Ông Nhiêu tại dự án Sở Văn Hoá TT Q9 - DT: 5x17m(85m2) - giá 7,6 tỷ",
+     "price": 7600.0,
+     "area": 85.0,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "Khu dân cư Sở Văn Hóa Thông Tin, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-lien-phuong-phuong-phu-huu-2-khu-dan-cu-so-van-hoa-thong-tin/sieu-hiem-at-tien-mat-song-ong-nhieu-tai-tt-q9-dt-5x17m-85m2-gia-7-6ty-pr45668372",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 147.53239254,
+      "benh_vien": 3623.50621429,
+      "cho": 1912.24411598
+     },
+     "place_distances": {},
+     "score": 0.6355528215975815,
+     "similar_ids": [],
+     "latitude": 10.8064138429009,
+     "longitude": 106.804866439209,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 8
+    },
+    {
+     "listing_id": "46168748",
+     "title": "Kẹt tiền bán lô đất 63.6m2 3 tỷ ở Đường 6 Long Bình kế Vinhomes xây được 5 tầng giá tốt khu vực",
+     "price": 3000.0,
+     "area": 63.6,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "KDC Thái Dương Xanh, Đường 6, Phường Long Bình, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Bình, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-6-4-phuong-long-binh-3-kdc-thai-duong-xanh/ket-tien-ban-lo-at-63-6m-3-ty-o-uong-6-ke-vinhomes-xay-uoc-5-tang-gia-tot-nhat-khu-vuc-pr46168748",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 287.77846262,
+      "benh_vien": 3240.99933485,
+      "cho": 2462.84074349
+     },
+     "place_distances": {},
+     "score": 0.6211342998530558,
+     "similar_ids": [],
+     "latitude": 10.8579731463311,
+     "longitude": 106.836658158405,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45287586",
+     "title": "Đất KDC An Thiên Lý giá sốc chỉ 7,5 tỷ",
+     "price": 7500.0,
+     "area": 100.0,
+     "property_type": "Đất nền dự án",
+     "bedrooms": null,
+     "district_old": "Quận 9",
+     "old_address": "Khu nhà ở Thiên Lý, Đường D15, Phường Phước Long B, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Phước Long, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-dat-nen-du-an-duong-d15-phuong-phuoc-long-b-khu-nha-o-thien-ly/re-nhat-ban-gap-lam-kdc-q9-lo-5x20-gia-8-9-ty-lh-0976587338-pr45287586",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 126.66853811,
+      "benh_vien": 1266.76589391,
+      "cho": 1454.41053947
+     },
+     "place_distances": {},
+     "score": 0.6067150643185604,
+     "similar_ids": [],
+     "latitude": 10.8081265282907,
+     "longitude": 106.78170595958,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 8
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Đất nền dự án; khu vực Quận 9; giá tối đa 8 tỷ. Hiện có 6 tin khớp. Bạn cần diện tích ít nhất bao nhiêu m²? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Đất nền dự án; khu vực Quận 9; giá tối đa 8 tỷ.\n\n1. [Tin 45690135] Bán đất nền dự án tại Rio Centro Gò Cát, giá bán 6 tỷ - xây dựng cao tầng có hầm\n   6 tỷ · 103,9 m² · Đất nền dự án\n   Địa chỉ: Rio Centro Gò Cát, Đường Gò Cát, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 337 m, bệnh viện 3,2 km, chợ 1,4 km\n   Đăng 08/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-go-cat-phuong-phu-huu-2-rio-centro-go-cat/ban-at-tai-6-2-ty-80m2-xay-dung-cao-tang-co-ham-pr45690135\n\n2. [Tin 45951465] Cơ hội sở hữu đất view sông tại Q9. DT: 6x16. LH: 0909 128 ***\n   7,5 tỷ · 96 m² · Đất nền dự án\n   Địa chỉ: Topia Garden, Đường Long Thành - Dầu Giây, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 375 m, bệnh viện 3,6 km, chợ 1,6 km\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-long-thanh-dau-giay-phuong-phu-huu-2-topia-garden/co-hoi-so-at-view-song-tai-q9-dt-6x16-lh-pr45951465\n\n3. [Tin 45668372] Siêu hiếm - Đất mặt tiền sông Ông Nhiêu tại dự án Sở Văn Hoá TT Q9 - DT: 5x17m(85m2) - giá 7,6 tỷ\n   7,6 tỷ · 85 m² · Đất nền dự án\n   Địa chỉ: Khu dân cư Sở Văn Hóa Thông Tin, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 148 m, bệnh viện 3,6 km, chợ 1,9 km\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-lien-phuong-phuong-phu-huu-2-khu-dan-cu-so-van-hoa-thong-tin/sieu-hiem-at-tien-mat-song-ong-nhieu-tai-tt-q9-dt-5x17m-85m2-gia-7-6ty-pr45668372\n\n4. [Tin 46168748] Kẹt tiền bán lô đất 63.6m2 3 tỷ ở Đường 6 Long Bình kế Vinhomes xây được 5 tầng giá tốt khu vực\n   3 tỷ · 63,6 m² · Đất nền dự án\n   Địa chỉ: KDC Thái Dương Xanh, Đường 6, Phường Long Bình, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Bình, Hồ Chí Minh mới)\n   Gần nhất: trường học 288 m, bệnh viện 3,2 km, chợ 2,5 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-6-4-phuong-long-binh-3-kdc-thai-duong-xanh/ket-tien-ban-lo-at-63-6m-3-ty-o-uong-6-ke-vinhomes-xay-uoc-5-tang-gia-tot-nhat-khu-vuc-pr46168748\n\n5. [Tin 45287586] Đất KDC An Thiên Lý giá sốc chỉ 7,5 tỷ\n   7,5 tỷ · 100 m² · Đất nền dự án\n   Địa chỉ: Khu nhà ở Thiên Lý, Đường D15, Phường Phước Long B, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Phước Long, Hồ Chí Minh mới)\n   Gần nhất: trường học 127 m, bệnh viện 1,3 km, chợ 1,5 km\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-dat-nen-du-an-duong-d15-phuong-phuoc-long-b-khu-nha-o-thien-ly/re-nhat-ban-gap-lam-kdc-q9-lo-5x20-gia-8-9-ty-lh-0976587338-pr45287586\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Đất nền dự án; khu vực Quận 9; giá tối đa 8 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.3483438999392092,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    3,
+    3
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X06",
+  "category": "extra_compare_first_n",
+  "turn": 2,
+  "user": "So sánh 3 lô đầu giúp anh",
+  "expect": {
+   "user": "So sánh 3 lô đầu giúp anh",
+   "expect_status": "answered",
+   "expect_answer_all": [
+    [
+     "so sánh:",
+     "từ thấp đến cao"
+    ]
+   ],
+   "expect_answer_not": [
+    "địa chỉ:\n"
+   ],
+   "note": "'lô đầu' không phải 'ở đâu' (E5)",
+   "expect_refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  "result": {
+   "conversation_id": "05614ed4f8b442129eae7c7ea7d0cf9b",
+   "status": "answered",
+   "constraints": {
+    "price_min": null,
+    "price_max": 8000.0,
+    "property_types": [
+     "Đất nền dự án"
+    ],
+    "district_ids": [
+     21
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "45690135",
+    "45951465",
+    "45668372"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Căn 1 [Tin 45690135] Bán đất nền dự án tại Rio Centro Gò Cát, giá bán 6 tỷ - xây dựng cao tầng có hầm\n- địa chỉ cũ: Rio Centro Gò Cát, Đường Gò Cát, Phường Phú Hữu, Quận 9, Hồ Chí Minh; địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới\n- giá: 6 tỷ\n- giá/m²: 57,75 triệu/m²\n- diện tích: 103,9 m²\n- số phòng ngủ: tin không ghi\n- pháp lý: Sổ đỏ/ Sổ hồng\n- trường học gần nhất: LMN Xanh Phú Hữu, cách 337 m\n- bệnh viện gần nhất: Trạm Y tế phường Bình Trưng Đông, cách 3,2 km\n- chợ gần nhất: Chợ Phú Hữu, cách 1,4 km\n\nCăn 2 [Tin 45951465] Cơ hội sở hữu đất view sông tại Q9. DT: 6x16. LH: 0909 128 ***\n- địa chỉ cũ: Topia Garden, Đường Long Thành - Dầu Giây, Phường Phú Hữu, Quận 9, Hồ Chí Minh; địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới\n- giá: 7,5 tỷ\n- giá/m²: 78,12 triệu/m²\n- diện tích: 96 m²\n- số phòng ngủ: tin không ghi\n- pháp lý: tin không ghi\n- trường học gần nhất: NT Phú Hữu, cách 375 m\n- bệnh viện gần nhất: Trạm Y tế phường Bình Trưng Đông, cách 3,6 km\n- chợ gần nhất: Chợ Phú Hữu, cách 1,6 km\n\nCăn 3 [Tin 45668372] Siêu hiếm - Đất mặt tiền sông Ông Nhiêu tại dự án Sở Văn Hoá TT Q9 - DT: 5x17m(85m2) - giá 7,6 tỷ\n- địa chỉ cũ: Khu dân cư Sở Văn Hóa Thông Tin, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh; địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới\n- giá: 7,6 tỷ\n- giá/m²: 89,41 triệu/m²\n- diện tích: 85 m²\n- số phòng ngủ: tin không ghi\n- pháp lý: Sổ đỏ/ Sổ hồng\n- trường học gần nhất: LMN Con Mèo Vàng Phú Hữu, cách 148 m\n- bệnh viện gần nhất: Trạm y tế Phước Bình, cách 3,6 km\n- chợ gần nhất: Chợ Long Trường, cách 1,9 km\n\nSo sánh:\n- giá từ thấp đến cao: Căn 1 (6 tỷ), Căn 2 (7,5 tỷ), Căn 3 (7,6 tỷ)\n- giá/m² từ thấp đến cao: Căn 1 (57,75 triệu/m²), Căn 2 (78,12 triệu/m²), Căn 3 (89,41 triệu/m²)\n- diện tích từ thấp đến cao: Căn 3 (85 m²), Căn 2 (96 m²), Căn 1 (103,9 m²)\n- trường học gần nhất từ thấp đến cao: Căn 3 (148 m), Căn 1 (337 m), Căn 2 (375 m)\n- bệnh viện gần nhất từ thấp đến cao: Căn 1 (3,2 km), Căn 2 (3,6 km), Căn 3 (3,6 km)\n- chợ gần nhất từ thấp đến cao: Căn 1 (1,4 km), Căn 2 (1,6 km), Căn 3 (1,9 km)\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Căn 1 [Tin 45690135] Bán đất nền dự án tại Rio Centro Gò Cát, giá bán 6 tỷ - xây dựng cao tầng có hầm\n- địa chỉ cũ: Rio Centro Gò Cát, Đường Gò Cát, Phường Phú Hữu, Quận 9, Hồ Chí Minh; địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới\n- giá: 6 tỷ\n- giá/m²: 57,75 triệu/m²\n- diện tích: 103,9 m²\n- số phòng ngủ: tin không ghi\n- pháp lý: Sổ đỏ/ Sổ hồng\n- trường học gần nhất: LMN Xanh Phú Hữu, cách 337 m\n- bệnh viện gần nhất: Trạm Y tế phường Bình Trưng Đông, cách 3,2 km\n- chợ gần nhất: Chợ Phú Hữu, cách 1,4 km\n\nCăn 2 [Tin 45951465] Cơ hội sở hữu đất view sông tại Q9. DT: 6x16. LH: 0909 128 ***\n- địa chỉ cũ: Topia Garden, Đường Long Thành - Dầu Giây, Phường Phú Hữu, Quận 9, Hồ Chí Minh; địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới\n- giá: 7,5 tỷ\n- giá/m²: 78,12 triệu/m²\n- diện tích: 96 m²\n- số phòng ngủ: tin không ghi\n- pháp lý: tin không ghi\n- trường học gần nhất: NT Phú Hữu, cách 375 m\n- bệnh viện gần nhất: Trạm Y tế phường Bình Trưng Đông, cách 3,6 km\n- chợ gần nhất: Chợ Phú Hữu, cách 1,6 km\n\nCăn 3 [Tin 45668372] Siêu hiếm - Đất mặt tiền sông Ông Nhiêu tại dự án Sở Văn Hoá TT Q9 - DT: 5x17m(85m2) - giá 7,6 tỷ\n- địa chỉ cũ: Khu dân cư Sở Văn Hóa Thông Tin, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh; địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới\n- giá: 7,6 tỷ\n- giá/m²: 89,41 triệu/m²\n- diện tích: 85 m²\n- số phòng ngủ: tin không ghi\n- pháp lý: Sổ đỏ/ Sổ hồng\n- trường học gần nhất: LMN Con Mèo Vàng Phú Hữu, cách 148 m\n- bệnh viện gần nhất: Trạm y tế Phước Bình, cách 3,6 km\n- chợ gần nhất: Chợ Long Trường, cách 1,9 km\n\nSo sánh:\n- giá từ thấp đến cao: Căn 1 (6 tỷ), Căn 2 (7,5 tỷ), Căn 3 (7,6 tỷ)\n- giá/m² từ thấp đến cao: Căn 1 (57,75 triệu/m²), Căn 2 (78,12 triệu/m²), Căn 3 (89,41 triệu/m²)\n- diện tích từ thấp đến cao: Căn 3 (85 m²), Căn 2 (96 m²), Căn 1 (103,9 m²)\n- trường học gần nhất từ thấp đến cao: Căn 3 (148 m), Căn 1 (337 m), Căn 2 (375 m)\n- bệnh viện gần nhất từ thấp đến cao: Căn 1 (3,2 km), Căn 2 (3,6 km), Căn 3 (3,6 km)\n- chợ gần nhất từ thấp đến cao: Căn 1 (1,4 km), Căn 2 (1,6 km), Căn 3 (1,9 km)\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.7137113000499085,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S8": [
+    1,
+    1
+   ],
+   "X1": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X07",
+  "category": "extra_thu_duc",
+  "turn": 1,
+  "user": "Căn hộ ở phường Bình Trưng dưới 6 tỷ",
+  "expect": {
+   "user": "Căn hộ ở phường Bình Trưng dưới 6 tỷ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "new_ward_names": [
+     "Bình Trưng"
+    ],
+    "price_max": 6000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "1ba90415d37943cda11b3a918830611c",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [],
+    "old_ward_ids": [],
+    "new_ward_ids": [
+     28
+    ],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "46190886",
+     "title": "Bán gấp căn hộ 3PN + 3WC tại Blue Sky Tower, 5,6 tỷ, 125m2",
+     "price": 5600.0,
+     "area": 125.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 3,
+     "district_old": "Quận 2",
+     "old_address": "Blue Sky Tower, Đường A4, Phường Bình Trưng Đông, Quận 2, Hồ Chí Minh",
+     "new_address": "Phường Bình Trưng, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-a4-phuong-binh-trung-dong-blue-sky-tower/ban-gap-3pn-3wc-tai-5-6-ty-125m2-pr46190886",
+     "posted_at": "2026-09-16",
+     "expired_at": "2026-10-01",
+     "poi_distances": {
+      "truong_hoc": 46.77092498,
+      "benh_vien": 482.60268349,
+      "cho": 373.72209938
+     },
+     "place_distances": {},
+     "score": 0.6311419153348538,
+     "similar_ids": [],
+     "latitude": 10.79146,
+     "longitude": 106.776,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 9
+    },
+    {
+     "listing_id": "38662464",
+     "title": "Chủ đầu tư bán căn đẹp giá 2,550 tỷ 56m2 tại Blue Sky Tower. LH 0909 456 ***",
+     "price": 2550.0,
+     "area": 56.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 2",
+     "old_address": "Blue Sky Tower, Đường A4, Phường Bình Trưng Đông, Quận 2, Hồ Chí Minh",
+     "new_address": "Phường Bình Trưng, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-a4-phuong-binh-trung-dong-blue-sky-tower/chu-dau-tu-ban-2-suat-noxh-tai-blusky-hqc-gia-2-ty-tron-goi-l-h-pr38662464",
+     "posted_at": "2026-09-18",
+     "expired_at": "2026-10-03",
+     "poi_distances": {
+      "truong_hoc": 56.69031491,
+      "benh_vien": 434.47534883,
+      "cho": 380.77228826
+     },
+     "place_distances": {},
+     "score": 0.6215562114672233,
+     "similar_ids": [],
+     "latitude": 10.791369610024,
+     "longitude": 106.775555030304,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 11
+    },
+    {
+     "listing_id": "45456527",
+     "title": "Cần bán căn hộ La Astoria 1PN 1WC giá 2,950 tỷ LH: 0909 167 *** Nhung",
+     "price": 2950.0,
+     "area": 45.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 1,
+     "district_old": "Quận 2",
+     "old_address": "La Astoria, Đường Nguyễn Duy Trinh, Phường Bình Trưng Tây, Quận 2, Hồ Chí Minh",
+     "new_address": "Phường Bình Trưng, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-duy-trinh-phuong-binh-trung-tay-la-astoria/ban-1pn-1wc-full-noi-that-gia-3ty-lh-nhung-pr45456527",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {},
+     "place_distances": {},
+     "score": 0.6143218182335811,
+     "similar_ids": [],
+     "latitude": null,
+     "longitude": null,
+     "coords_reliable": false,
+     "position": 3,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45858514",
+     "title": "Bán căn hộ La Astoria 3PN, 3WC duplex ngay mặt tiền Nguyễn Duy Trinh full nội thất LH 0915 698 ***",
+     "price": 4500.0,
+     "area": 89.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 3,
+     "district_old": "Quận 2",
+     "old_address": "La Astoria, Đường Nguyễn Duy Trinh, Phường Bình Trưng Tây, Quận 2, Hồ Chí Minh",
+     "new_address": "Phường Bình Trưng, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-duy-trinh-phuong-binh-trung-tay-la-astoria/ban-3pn3wc-duplex-ngay-mat-tien-full-noi-that-lh-pr45858514",
+     "posted_at": "2026-09-17",
+     "expired_at": "2026-10-02",
+     "poi_distances": {
+      "truong_hoc": 26.83716792,
+      "benh_vien": 687.16827816,
+      "cho": 756.14809589
+     },
+     "place_distances": {},
+     "score": 0.6111590986318147,
+     "similar_ids": [],
+     "latitude": 10.7876375211998,
+     "longitude": 106.764147750019,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 10
+    },
+    {
+     "listing_id": "46208148",
+     "title": "Nhà thật giá chuẩn bán gấp chủ kẹt tiền 85m2 2PN 2WC tầng trung thoáng 4tỷ2 LH xem 24/7: 0988 662 ***",
+     "price": 4200.0,
+     "area": 85.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 2",
+     "old_address": "Homyland Riverside, Đường Nguyễn Duy Trinh, Phường Bình Trưng Đông, Quận 2, Hồ Chí Minh",
+     "new_address": "Phường Bình Trưng, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-duy-trinh-phuong-binh-trung-dong-homyland-riverside/nha-that-gia-chuan-ban-gap-chu-ket-tien-85m2-2pn-2wc-tang-thoang-4ty250-lhxem-24-7-pr46208148",
+     "posted_at": "2026-09-20",
+     "expired_at": "2026-10-05",
+     "poi_distances": {
+      "truong_hoc": 43.56414979,
+      "benh_vien": 383.71544352,
+      "cho": 937.30336848
+     },
+     "place_distances": {},
+     "score": 0.5816654559501094,
+     "similar_ids": [],
+     "latitude": 10.78967,
+     "longitude": 106.7685,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 13
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Căn hộ chung cư; khu vực Phường Bình Trưng; giá tối đa 6 tỷ. Hiện có 31 tin khớp. Bạn cần ít nhất mấy phòng ngủ? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Phường Bình Trưng; giá tối đa 6 tỷ.\n\n1. [Tin 46190886] Bán gấp căn hộ 3PN + 3WC tại Blue Sky Tower, 5,6 tỷ, 125m2\n   5,6 tỷ · 125 m² · 3 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Blue Sky Tower, Đường A4, Phường Bình Trưng Đông, Quận 2, Hồ Chí Minh (địa chỉ mới: Phường Bình Trưng, Hồ Chí Minh mới)\n   Gần nhất: trường học 47 m, bệnh viện 483 m, chợ 374 m\n   Đăng 16/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-a4-phuong-binh-trung-dong-blue-sky-tower/ban-gap-3pn-3wc-tai-5-6-ty-125m2-pr46190886\n\n2. [Tin 38662464] Chủ đầu tư bán căn đẹp giá 2,550 tỷ 56m2 tại Blue Sky Tower. LH 0909 456 ***\n   2,55 tỷ · 56 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Blue Sky Tower, Đường A4, Phường Bình Trưng Đông, Quận 2, Hồ Chí Minh (địa chỉ mới: Phường Bình Trưng, Hồ Chí Minh mới)\n   Gần nhất: trường học 57 m, bệnh viện 434 m, chợ 381 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-a4-phuong-binh-trung-dong-blue-sky-tower/chu-dau-tu-ban-2-suat-noxh-tai-blusky-hqc-gia-2-ty-tron-goi-l-h-pr38662464\n\n3. [Tin 45456527] Cần bán căn hộ La Astoria 1PN 1WC giá 2,950 tỷ LH: 0909 167 *** Nhung\n   2,95 tỷ · 45 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: La Astoria, Đường Nguyễn Duy Trinh, Phường Bình Trưng Tây, Quận 2, Hồ Chí Minh (địa chỉ mới: Phường Bình Trưng, Hồ Chí Minh mới)\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-duy-trinh-phuong-binh-trung-tay-la-astoria/ban-1pn-1wc-full-noi-that-gia-3ty-lh-nhung-pr45456527\n\n4. [Tin 45858514] Bán căn hộ La Astoria 3PN, 3WC duplex ngay mặt tiền Nguyễn Duy Trinh full nội thất LH 0915 698 ***\n   4,5 tỷ · 89 m² · 3 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: La Astoria, Đường Nguyễn Duy Trinh, Phường Bình Trưng Tây, Quận 2, Hồ Chí Minh (địa chỉ mới: Phường Bình Trưng, Hồ Chí Minh mới)\n   Gần nhất: trường học 27 m, bệnh viện 687 m, chợ 756 m\n   Đăng 17/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-duy-trinh-phuong-binh-trung-tay-la-astoria/ban-3pn3wc-duplex-ngay-mat-tien-full-noi-that-lh-pr45858514\n\n5. [Tin 46208148] Nhà thật giá chuẩn bán gấp chủ kẹt tiền 85m2 2PN 2WC tầng trung thoáng 4tỷ2 LH xem 24/7: 0988 662 ***\n   4,2 tỷ · 85 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Homyland Riverside, Đường Nguyễn Duy Trinh, Phường Bình Trưng Đông, Quận 2, Hồ Chí Minh (địa chỉ mới: Phường Bình Trưng, Hồ Chí Minh mới)\n   Gần nhất: trường học 44 m, bệnh viện 384 m, chợ 937 m\n   Đăng 20/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-duy-trinh-phuong-binh-trung-dong-homyland-riverside/nha-that-gia-chuan-ban-gap-chu-ket-tien-85m2-2pn-2wc-tang-thoang-4ty250-lhxem-24-7-pr46208148\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Phường Bình Trưng; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 2.933499100035988,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    3,
+    3
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X07",
+  "category": "extra_thu_duc",
+  "turn": 2,
+  "user": "Thử phường Thủ Đức xem",
+  "expect": {
+   "user": "Thử phường Thủ Đức xem",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "new_ward_names": [
+     "Thủ Đức"
+    ],
+    "district_names": [],
+    "price_max": 6000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "1ba90415d37943cda11b3a918830611c",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [],
+    "old_ward_ids": [],
+    "new_ward_ids": [
+     138
+    ],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "46236183",
+     "title": "Chính chủ cần bán căn hộ tầng thấp (51m2) Chung Cư Saigon Metro Park, Thủ Đức, TP.HCM",
+     "price": 2600.0,
+     "area": 51.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Thủ Đức",
+     "old_address": "Sài Gòn Metro Park, Phường Trường Thọ, Thành phố Thủ Đức, Hồ Chí Minh",
+     "new_address": "Phường Thủ Đức, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-truong-tho-2-sai-gon-metro-park/chinh-chu-ban-tang-thap-51m2-saigon-thu-uc-tp-hcm-pr46236183",
+     "posted_at": "2026-08-28",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 114.68417871,
+      "benh_vien": 1275.97827262,
+      "cho": 1259.6684773
+     },
+     "place_distances": {},
+     "score": 0.685342471255697,
+     "similar_ids": [],
+     "latitude": 10.83831,
+     "longitude": 106.7531,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45365804",
+     "title": "Bán căn hộ chung cư Sài Gòn Metro Park 2 phòng ngủ giá tốt",
+     "price": 2480.0,
+     "area": 51.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Thủ Đức",
+     "old_address": "Sài Gòn Metro Park, Phường Trường Thọ, Thành phố Thủ Đức, Hồ Chí Minh",
+     "new_address": "Phường Thủ Đức, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-truong-tho-2-sai-gon-metro-park/ban-2-phong-ngu-gia-tot-pr45365804",
+     "posted_at": "2026-09-18",
+     "expired_at": "2026-10-03",
+     "poi_distances": {
+      "truong_hoc": 112.97713598,
+      "benh_vien": 1272.20573724,
+      "cho": 1259.41993574
+     },
+     "place_distances": {},
+     "score": 0.6527488523746579,
+     "similar_ids": [],
+     "latitude": 10.838311,
+     "longitude": 106.75314,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 11
+    },
+    {
+     "listing_id": "46229539",
+     "title": "Cắt lỗ gấp, Căn hộ cuối đường Phạm Văn Đồng, 55m2 2PN 1WC, Nhà mới 100%, Cuối năm nay nhận nhà",
+     "price": 2520.0,
+     "area": 55.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Thủ Đức",
+     "old_address": "Phường Linh Tây, Thành phố Thủ Đức, Hồ Chí Minh",
+     "new_address": "Phường Thủ Đức, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-linh-tay/cat-lo-gap-cuoi-uong-pham-van-ong-55m2-2pn-1wc-nha-moi-100-cuoi-nam-nay-nhan-nha-pr46229539",
+     "posted_at": "2026-09-07",
+     "expired_at": "2026-09-22",
+     "poi_distances": {
+      "truong_hoc": 360.71603597,
+      "benh_vien": 552.92200355,
+      "cho": 1042.65579296
+     },
+     "place_distances": {},
+     "score": 0.6488128322224337,
+     "similar_ids": [],
+     "latitude": 10.8589762401086,
+     "longitude": 106.756708477819,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 0
+    },
+    {
+     "listing_id": "45977103",
+     "title": "Căn hộ cao cấp từ 2 tỷ hiếm có Phạm Văn Đồng. Thanh toán chỉ 15% đến khi nhận nhà. HTLS 36 tháng.",
+     "price": 2000.0,
+     "area": 36.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 1,
+     "district_old": "Thủ Đức",
+     "old_address": "Đường Phạm Văn Đồng, Phường Linh Tây, Thành phố Thủ Đức, Hồ Chí Minh",
+     "new_address": "Phường Thủ Đức, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-pham-van-dong-phuong-linh-tay-71/cao-cap-tu-2-ty-duy-nhat-ong-thanh-toan-chi-25-en-khi-nhan-nha-htls-20-thang-pr45977103",
+     "posted_at": "2026-09-02",
+     "expired_at": "2026-10-02",
+     "poi_distances": {
+      "truong_hoc": 179.5631271,
+      "benh_vien": 203.10708294,
+      "cho": 1317.49959286
+     },
+     "place_distances": {},
+     "score": 0.6150307712287413,
+     "similar_ids": [],
+     "latitude": 10.866425696489374,
+     "longitude": 106.76165315466984,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 10
+    },
+    {
+     "listing_id": "46219030",
+     "title": "Cắt lỗ bán gấp căn góc 2PN, Căn hộ cuối đường Phạm Văn Đồng, Căn góc 70m2 tầng cao view thoáng",
+     "price": 3400.0,
+     "area": 70.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Thủ Đức",
+     "old_address": "Phường Linh Tây, Thành phố Thủ Đức, Hồ Chí Minh",
+     "new_address": "Phường Thủ Đức, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-linh-tay/cat-lo-ban-gap-goc-2pn-cuoi-uong-pham-van-ong-goc-70m2-tang-cao-view-thoang-pr46219030",
+     "posted_at": "2026-09-07",
+     "expired_at": "2026-10-07",
+     "poi_distances": {
+      "truong_hoc": 368.1485434,
+      "benh_vien": 563.5518641,
+      "cho": 1035.12127198
+     },
+     "place_distances": {},
+     "score": 0.5843696205461661,
+     "similar_ids": [],
+     "latitude": 10.8591063924771,
+     "longitude": 106.75664698019,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 15
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Đã đổi khu vực sang Phường Thủ Đức. Mình ghi nhận: Căn hộ chung cư; khu vực Phường Thủ Đức; giá tối đa 6 tỷ. Hiện có 5 tin khớp. Bạn cần diện tích ít nhất bao nhiêu m²? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Phường Thủ Đức; giá tối đa 6 tỷ.\n\n1. [Tin 46236183] Chính chủ cần bán căn hộ tầng thấp (51m2) Chung Cư Saigon Metro Park, Thủ Đức, TP.HCM\n   2,6 tỷ · 51 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Sài Gòn Metro Park, Phường Trường Thọ, Thành phố Thủ Đức, Hồ Chí Minh (địa chỉ mới: Phường Thủ Đức, Hồ Chí Minh mới)\n   Gần nhất: trường học 115 m, bệnh viện 1,3 km, chợ 1,3 km\n   Đăng 28/08/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-truong-tho-2-sai-gon-metro-park/chinh-chu-ban-tang-thap-51m2-saigon-thu-uc-tp-hcm-pr46236183\n\n2. [Tin 45365804] Bán căn hộ chung cư Sài Gòn Metro Park 2 phòng ngủ giá tốt\n   2,48 tỷ · 51 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Sài Gòn Metro Park, Phường Trường Thọ, Thành phố Thủ Đức, Hồ Chí Minh (địa chỉ mới: Phường Thủ Đức, Hồ Chí Minh mới)\n   Gần nhất: trường học 113 m, bệnh viện 1,3 km, chợ 1,3 km\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-truong-tho-2-sai-gon-metro-park/ban-2-phong-ngu-gia-tot-pr45365804\n\n3. [Tin 46229539] Cắt lỗ gấp, Căn hộ cuối đường Phạm Văn Đồng, 55m2 2PN 1WC, Nhà mới 100%, Cuối năm nay nhận nhà\n   2,52 tỷ · 55 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Phường Linh Tây, Thành phố Thủ Đức, Hồ Chí Minh (địa chỉ mới: Phường Thủ Đức, Hồ Chí Minh mới)\n   Gần nhất: trường học 361 m, bệnh viện 553 m, chợ 1 km\n   Đăng 07/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-linh-tay/cat-lo-gap-cuoi-uong-pham-van-ong-55m2-2pn-1wc-nha-moi-100-cuoi-nam-nay-nhan-nha-pr46229539\n\n4. [Tin 45977103] Căn hộ cao cấp từ 2 tỷ hiếm có Phạm Văn Đồng. Thanh toán chỉ 15% đến khi nhận nhà. HTLS 36 tháng.\n   2 tỷ · 36 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Đường Phạm Văn Đồng, Phường Linh Tây, Thành phố Thủ Đức, Hồ Chí Minh (địa chỉ mới: Phường Thủ Đức, Hồ Chí Minh mới)\n   Gần nhất: trường học 180 m, bệnh viện 203 m, chợ 1,3 km\n   Đăng 02/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-pham-van-dong-phuong-linh-tay-71/cao-cap-tu-2-ty-duy-nhat-ong-thanh-toan-chi-25-en-khi-nhan-nha-htls-20-thang-pr45977103\n\n5. [Tin 46219030] Cắt lỗ bán gấp căn góc 2PN, Căn hộ cuối đường Phạm Văn Đồng, Căn góc 70m2 tầng cao view thoáng\n   3,4 tỷ · 70 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Phường Linh Tây, Thành phố Thủ Đức, Hồ Chí Minh (địa chỉ mới: Phường Thủ Đức, Hồ Chí Minh mới)\n   Gần nhất: trường học 368 m, bệnh viện 564 m, chợ 1 km\n   Đăng 07/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-linh-tay/cat-lo-ban-gap-goc-2pn-cuoi-uong-pham-van-ong-goc-70m2-tang-cao-view-thoang-pr46219030\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Phường Thủ Đức; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 2.844247900065966,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    4,
+    4
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X07",
+  "category": "extra_thu_duc",
+  "turn": 3,
+  "user": "Còn Thủ Đức thì sao, cả khu luôn",
+  "expect": {
+   "user": "Còn Thủ Đức thì sao, cả khu luôn",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_names": [
+     "Quận 2",
+     "Quận 9",
+     "Thủ Đức"
+    ],
+    "new_ward_names": [],
+    "price_max": 6000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "1ba90415d37943cda11b3a918830611c",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     14,
+     21,
+     24
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "45640933",
+     "title": "Bán căn hộ chung cư Ehome 2, căn 53m2 1pk 1pn 1wc. TP Thủ Đức",
+     "price": 2060.0,
+     "area": 53.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 1,
+     "district_old": "Quận 9",
+     "old_address": "Ehome 2, Đường Đỗ Xuân Hợp, Phường Phước Long B, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Phước Long, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-do-xuan-hop-phuong-phuoc-long-b-ehome-2/ban-2-53m2-1pk-1pn-1wc-tp-thu-uc-pr45640933",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 166.3497698,
+      "benh_vien": 1561.34838569,
+      "cho": 1731.80637373
+     },
+     "place_distances": {},
+     "score": 0.7327174521068609,
+     "similar_ids": [],
+     "latitude": 10.8100827647926,
+     "longitude": 106.786171696972,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45496741",
+     "title": "Bán căn hộ chung cư Ehome 2, căn 56m2 1PK 2PN 1WC. TP Thủ Đức",
+     "price": 2060.0,
+     "area": 56.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "Ehome 2, Đường Đỗ Xuân Hợp, Phường Phước Long B, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Phước Long, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-do-xuan-hop-phuong-phuoc-long-b-ehome-2/ban-2-53m2-1pk-1pn-1wc-tp-thu-uc-pr45496741",
+     "posted_at": "2026-09-14",
+     "expired_at": "2026-09-29",
+     "poi_distances": {
+      "truong_hoc": 166.3497698,
+      "benh_vien": 1561.34838569,
+      "cho": 1731.80637373
+     },
+     "place_distances": {},
+     "score": 0.7255875183324422,
+     "similar_ids": [],
+     "latitude": 10.8100827647926,
+     "longitude": 106.786171696972,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 7
+    },
+    {
+     "listing_id": "46029394",
+     "title": "Cần bán căn hộ chung cư Kikyo Residence Phường Phú Hữu TP Thủ Đức",
+     "price": 4200.0,
+     "area": 68.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "Kikyo Residence, Đường Đỗ Xuân Hợp, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-do-xuan-hop-phuong-phu-huu-2-kikyo-residence/ban-kykio-tp-thu-uc-pr46029394",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 60.69134899,
+      "benh_vien": 1909.13657024,
+      "cho": 863.25285731
+     },
+     "place_distances": {},
+     "score": 0.6894687029291042,
+     "similar_ids": [],
+     "latitude": 10.7981263026658,
+     "longitude": 106.787186435825,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 5
+    },
+    {
+     "listing_id": "40141756",
+     "title": "Chính chủ ngộp cần ra hàng gấp lầu 12",
+     "price": 4000.0,
+     "area": 76.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Thủ Đức",
+     "old_address": "Urban Green, Đường Số 6, Phường Hiệp Bình Phước, Thành phố Thủ Đức, Hồ Chí Minh",
+     "new_address": "Phường Hiệp Bình, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-6-phuong-hiep-binh-phuoc-urban-green/chinh-chu-ngop-ra-hang-gap-lau-12-gia-3ty5-pr40141756",
+     "posted_at": "2026-09-19",
+     "expired_at": "2026-10-04",
+     "poi_distances": {
+      "truong_hoc": 106.76004632,
+      "benh_vien": 742.35511379,
+      "cho": 921.3865471
+     },
+     "place_distances": {},
+     "score": 0.6884700319414209,
+     "similar_ids": [],
+     "latitude": 10.8378126080418,
+     "longitude": 106.717245105894,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 12
+    },
+    {
+     "listing_id": "45443884",
+     "title": "Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 50m2, 2PN giá 2,7 tỷ",
+     "price": 2700.0,
+     "area": 50.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45443884",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 56.0340977,
+      "benh_vien": 2383.76319263,
+      "cho": 1541.26307342
+     },
+     "place_distances": {},
+     "score": 0.6839806686292053,
+     "similar_ids": [],
+     "latitude": 10.8045204294627,
+     "longitude": 106.791687432087,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 5
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Đã đổi khu vực sang Quận 2; Quận 9; Thành phố Thủ Đức. Mình ghi nhận: Căn hộ chung cư; khu vực Quận 2; Quận 9; Thành phố Thủ Đức; giá tối đa 6 tỷ. Hiện có 181 tin khớp. Bạn có muốn gần trường học, bệnh viện hay chợ không? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 2; Quận 9; Thành phố Thủ Đức; giá tối đa 6 tỷ.\n\n1. [Tin 45640933] Bán căn hộ chung cư Ehome 2, căn 53m2 1pk 1pn 1wc. TP Thủ Đức\n   2,06 tỷ · 53 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Ehome 2, Đường Đỗ Xuân Hợp, Phường Phước Long B, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Phước Long, Hồ Chí Minh mới)\n   Gần nhất: trường học 166 m, bệnh viện 1,6 km, chợ 1,7 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-do-xuan-hop-phuong-phuoc-long-b-ehome-2/ban-2-53m2-1pk-1pn-1wc-tp-thu-uc-pr45640933\n\n2. [Tin 45496741] Bán căn hộ chung cư Ehome 2, căn 56m2 1PK 2PN 1WC. TP Thủ Đức\n   2,06 tỷ · 56 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Ehome 2, Đường Đỗ Xuân Hợp, Phường Phước Long B, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Phước Long, Hồ Chí Minh mới)\n   Gần nhất: trường học 166 m, bệnh viện 1,6 km, chợ 1,7 km\n   Đăng 14/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-do-xuan-hop-phuong-phuoc-long-b-ehome-2/ban-2-53m2-1pk-1pn-1wc-tp-thu-uc-pr45496741\n\n3. [Tin 46029394] Cần bán căn hộ chung cư Kikyo Residence Phường Phú Hữu TP Thủ Đức\n   4,2 tỷ · 68 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Kikyo Residence, Đường Đỗ Xuân Hợp, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 61 m, bệnh viện 1,9 km, chợ 863 m\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-do-xuan-hop-phuong-phu-huu-2-kikyo-residence/ban-kykio-tp-thu-uc-pr46029394\n\n4. [Tin 40141756] Chính chủ ngộp cần ra hàng gấp lầu 12\n   4 tỷ · 76 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Urban Green, Đường Số 6, Phường Hiệp Bình Phước, Thành phố Thủ Đức, Hồ Chí Minh (địa chỉ mới: Phường Hiệp Bình, Hồ Chí Minh mới)\n   Gần nhất: trường học 107 m, bệnh viện 742 m, chợ 921 m\n   Đăng 19/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-so-6-phuong-hiep-binh-phuoc-urban-green/chinh-chu-ngop-ra-hang-gap-lau-12-gia-3ty5-pr40141756\n\n5. [Tin 45443884] Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 50m2, 2PN giá 2,7 tỷ\n   2,7 tỷ · 50 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 2,4 km, chợ 1,5 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45443884\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 2; Quận 9; Thành phố Thủ Đức; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.011049200082198,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    4,
+    4
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X07",
+  "category": "extra_thu_duc",
+  "turn": 4,
+  "user": "Quận nào cũng được",
+  "expect": {
+   "user": "Quận nào cũng được",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_names": [],
+    "new_ward_names": [],
+    "price_max": 6000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "1ba90415d37943cda11b3a918830611c",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 6000.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "46231900",
+     "title": "Chủ bán gấp căn hộ CC Ngô Gia Tự, Quận 10, căn 2PN, có sổ hồng, nhà đẹp, hướng mát",
+     "price": 3500.0,
+     "area": 53.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 10",
+     "old_address": "Chung cư Ngô Gia Tự, Phường 2, Quận 10, Hồ Chí Minh",
+     "new_address": "Phường Vườn Lài, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-2-18-chung-cu-ngo-gia-tu/chu-ban-gap-cc-quan-10-2pn-co-so-hong-nha-ep-huong-mat-pr46231900",
+     "posted_at": "2026-09-17",
+     "expired_at": "2026-10-02",
+     "poi_distances": {
+      "truong_hoc": 125.15195768,
+      "benh_vien": 206.71186411,
+      "cho": 138.70886932
+     },
+     "place_distances": {},
+     "score": 0.6490556749226697,
+     "similar_ids": [],
+     "latitude": 10.762374,
+     "longitude": 106.672134,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 10
+    },
+    {
+     "listing_id": "45998247",
+     "title": "Căn hộ chung cư siêu đẹp đường Vườn Lài",
+     "price": 2890.0,
+     "area": 56.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 12",
+     "old_address": "Đường Vườn Lài, Phường An Phú Đông, Quận 12, Hồ Chí Minh",
+     "new_address": "Phường An Phú Đông, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-vuon-lai-phuong-an-phu-dong-1-64/sieu-ep-uong-lai-pr45998247",
+     "posted_at": "2026-09-20",
+     "expired_at": "2026-10-05",
+     "poi_distances": {
+      "truong_hoc": 143.72700227,
+      "benh_vien": 1606.04347396,
+      "cho": 1193.25512426
+     },
+     "place_distances": {},
+     "score": 0.648347184650167,
+     "similar_ids": [],
+     "latitude": 10.8490067325795,
+     "longitude": 106.692962336939,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 13
+    },
+    {
+     "listing_id": "46229617",
+     "title": "Bán căn hộ chung cư Central Plaza, 4,95 tỷ, 64m2, 2PN, 2WC, sổ hồng",
+     "price": 4950.0,
+     "area": 64.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Tân Bình",
+     "old_address": "Central Plaza - 91 Phạm Văn Hai, Đường Phạm Văn Hai, Phường 3, Quận Tân Bình, Hồ Chí Minh",
+     "new_address": "Phường Tân Sơn Hòa, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-pham-van-hai-phuong-3-22-central-plaza-91-pham-van-hai/ban-4-95-ty-64-m2-2pn-2wc-pr46229617",
+     "posted_at": "2026-09-11",
+     "expired_at": "2026-09-26",
+     "poi_distances": {
+      "truong_hoc": 186.47899438,
+      "benh_vien": 177.69129393,
+      "cho": 69.57261593
+     },
+     "place_distances": {},
+     "score": 0.646362436305047,
+     "similar_ids": [],
+     "latitude": 10.794235,
+     "longitude": 106.663185,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 4
+    },
+    {
+     "listing_id": "46192716",
+     "title": "HOT HOT Bán căn sổ hồng tại HQC Plaza, 55m2 2PN 1,450. Có hỗ trợ vay ngân hàng. Trống sẵn ở ngay",
+     "price": 1450.0,
+     "area": 55.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Bình Chánh",
+     "old_address": "HQC Plaza, Đường Nguyễn Văn Linh, Xã An Phú Tây, Huyện Bình Chánh, Hồ Chí Minh",
+     "new_address": "Phường Bình Đông, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-van-linh-xa-an-phu-tay-hqc-plaza/hot-hot-ban-so-hong-tai-55m2-2pn-1-450-co-tro-vay-ngan-hang-trong-san-o-ngay-pr46192716",
+     "posted_at": "2026-09-18",
+     "expired_at": "2026-10-03",
+     "poi_distances": {
+      "truong_hoc": 376.25242119,
+      "benh_vien": 1655.36489286,
+      "cho": 876.84560742
+     },
+     "place_distances": {},
+     "score": 0.6409167268312898,
+     "similar_ids": [],
+     "latitude": 10.69442,
+     "longitude": 106.6063,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 11
+    },
+    {
+     "listing_id": "44794108",
+     "title": "Bán căn hộ 77m, Chung cư Phúc Yên, nhà đẹp xem thích ngay. Sổ hồng. Cho vay vào ở liền. 0932 834 ***",
+     "price": 3900.0,
+     "area": 77.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Tân Bình",
+     "old_address": "Chung cư Phúc Yên, Đường Phan Huy Ích, Phường 15, Quận Tân Bình, Hồ Chí Minh",
+     "new_address": "Phường Tân Sơn, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-phan-huy-ich-phuong-15-8-chung-cu-phuc-yen/ban-77m-nha-dep-xem-thich-ngay-so-hong-cho-vay-vao-o-lien-pr44794108",
+     "posted_at": "2026-09-20",
+     "expired_at": "2026-10-05",
+     "poi_distances": {
+      "truong_hoc": 68.76028409,
+      "benh_vien": 1060.4322506,
+      "cho": 863.91661928
+     },
+     "place_distances": {},
+     "score": 0.6407106611199206,
+     "similar_ids": [],
+     "latitude": 10.825505302835785,
+     "longitude": 106.6289912290408,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 13
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Đã bỏ giới hạn khu vực (toàn TP.HCM). Mình ghi nhận: Căn hộ chung cư; toàn TP.HCM; giá tối đa 6 tỷ. Hiện có 648 tin khớp. Bạn nhắn **ok** để mình tìm, hoặc nói thêm điều kiện nếu muốn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; toàn TP.HCM; giá tối đa 6 tỷ.\n\n1. [Tin 46231900] Chủ bán gấp căn hộ CC Ngô Gia Tự, Quận 10, căn 2PN, có sổ hồng, nhà đẹp, hướng mát\n   3,5 tỷ · 53 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Chung cư Ngô Gia Tự, Phường 2, Quận 10, Hồ Chí Minh (địa chỉ mới: Phường Vườn Lài, Hồ Chí Minh mới)\n   Gần nhất: trường học 125 m, bệnh viện 207 m, chợ 139 m\n   Đăng 17/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-phuong-2-18-chung-cu-ngo-gia-tu/chu-ban-gap-cc-quan-10-2pn-co-so-hong-nha-ep-huong-mat-pr46231900\n\n2. [Tin 45998247] Căn hộ chung cư siêu đẹp đường Vườn Lài\n   2,89 tỷ · 56 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Đường Vườn Lài, Phường An Phú Đông, Quận 12, Hồ Chí Minh (địa chỉ mới: Phường An Phú Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 144 m, bệnh viện 1,6 km, chợ 1,2 km\n   Đăng 20/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-vuon-lai-phuong-an-phu-dong-1-64/sieu-ep-uong-lai-pr45998247\n\n3. [Tin 46229617] Bán căn hộ chung cư Central Plaza, 4,95 tỷ, 64m2, 2PN, 2WC, sổ hồng\n   4,95 tỷ · 64 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Central Plaza - 91 Phạm Văn Hai, Đường Phạm Văn Hai, Phường 3, Quận Tân Bình, Hồ Chí Minh (địa chỉ mới: Phường Tân Sơn Hòa, Hồ Chí Minh mới)\n   Gần nhất: trường học 186 m, bệnh viện 178 m, chợ 70 m\n   Đăng 11/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-pham-van-hai-phuong-3-22-central-plaza-91-pham-van-hai/ban-4-95-ty-64-m2-2pn-2wc-pr46229617\n\n4. [Tin 46192716] HOT HOT Bán căn sổ hồng tại HQC Plaza, 55m2 2PN 1,450. Có hỗ trợ vay ngân hàng. Trống sẵn ở ngay\n   1,45 tỷ · 55 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: HQC Plaza, Đường Nguyễn Văn Linh, Xã An Phú Tây, Huyện Bình Chánh, Hồ Chí Minh (địa chỉ mới: Phường Bình Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 376 m, bệnh viện 1,7 km, chợ 877 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-van-linh-xa-an-phu-tay-hqc-plaza/hot-hot-ban-so-hong-tai-55m2-2pn-1-450-co-tro-vay-ngan-hang-trong-san-o-ngay-pr46192716\n\n5. [Tin 44794108] Bán căn hộ 77m, Chung cư Phúc Yên, nhà đẹp xem thích ngay. Sổ hồng. Cho vay vào ở liền. 0932 834 ***\n   3,9 tỷ · 77 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Chung cư Phúc Yên, Đường Phan Huy Ích, Phường 15, Quận Tân Bình, Hồ Chí Minh (địa chỉ mới: Phường Tân Sơn, Hồ Chí Minh mới)\n   Gần nhất: trường học 69 m, bệnh viện 1,1 km, chợ 864 m\n   Đăng 20/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-phan-huy-ich-phuong-15-8-chung-cu-phuc-yen/ban-77m-nha-dep-xem-thich-ngay-so-hong-cho-vay-vao-o-lien-pr44794108\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; toàn TP.HCM; giá tối đa 6 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.558832800015807,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    4,
+    4
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X08",
+  "category": "extra_detail_complete",
+  "turn": 1,
+  "user": "Nhà riêng Gò Vấp dưới 7 tỷ",
+  "expect": {
+   "user": "Nhà riêng Gò Vấp dưới 7 tỷ",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_names": [
+     "Gò Vấp"
+    ],
+    "price_max": 7000
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "0a63095cb37846a49f405b5d7bb84465",
+   "status": "ok",
+   "constraints": {
+    "price_min": null,
+    "price_max": 7000.0,
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_ids": [
+     6
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "45704615",
+     "title": "4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu",
+     "price": 4650.0,
+     "area": 21.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-14-8-67/4-tang-lau-4-phong-ngu-hem-xe-hoi-tang-san-thuong-rong-thoang-kem-noi-that-g-p-v-chieu-pr45704615",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 152.61053469,
+      "benh_vien": 776.8568142,
+      "cho": 772.63146618
+     },
+     "place_distances": {},
+     "score": 0.6957317324294074,
+     "similar_ids": [],
+     "latitude": 10.8481425230843,
+     "longitude": 106.642339837362,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45976968",
+     "title": "68m² ngang 5m 3PN HXH - Cách MT Xe Tải 2 Căn",
+     "price": 6900.0,
+     "area": 68.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 3,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Phạm Văn Chiêu, Phường 16, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Đông, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-16-3-67/68m2-ngang-5m-3pn-hxh-cach-mt-xe-tai-2-can-pr45976968",
+     "posted_at": "2026-09-14",
+     "expired_at": "2026-09-29",
+     "poi_distances": {
+      "truong_hoc": 43.42087531,
+      "benh_vien": 335.90272322,
+      "cho": 648.4853699
+     },
+     "place_distances": {},
+     "score": 0.6682138922594411,
+     "similar_ids": [],
+     "latitude": 10.8515925193906,
+     "longitude": 106.65854117398,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 7
+    },
+    {
+     "listing_id": "45634085",
+     "title": "Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất",
+     "price": 4350.0,
+     "area": 22.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-so-59-phuong-14-8-67/hiem-4-phong-ngu-3-tang-lau-hem-rong-uong-59-pham-van-chieu-kem-noi-that-pr45634085",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 162.28717946,
+      "benh_vien": 788.71482686,
+      "cho": 786.24801827
+     },
+     "place_distances": {},
+     "score": 0.6675811650047796,
+     "similar_ids": [],
+     "latitude": 10.8482722418565,
+     "longitude": 106.642342120847,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45727207",
+     "title": "Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung",
+     "price": 5790.0,
+     "area": 48.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 4,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường An Hội Tây, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 125.20757333,
+      "benh_vien": 755.85239912,
+      "cho": 796.14024406
+     },
+     "place_distances": {},
+     "score": 0.6585964673131127,
+     "similar_ids": [],
+     "latitude": 10.8482126764826,
+     "longitude": 106.641889760603,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45815812",
+     "title": "Rẻ - diện tích lớn - ngang nhà rộng 4m - gần chợ Hạnh Thông Tây - hẻm thông - nhà mới cứng",
+     "price": 4050.0,
+     "area": 31.0,
+     "property_type": "Nhà riêng",
+     "bedrooms": 2,
+     "district_old": "Gò Vấp",
+     "old_address": "Đường Số 18, Phường 8, Quận Gò Vấp, Hồ Chí Minh",
+     "new_address": "Phường Thông Tây Hội, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-nha-rieng-duong-so-18-phuong-8-12-67/re-dien-tich-lon-ngang-rong-4m-gan-cho-hanh-thong-tay-hem-thong-moi-cung-pr45815812",
+     "posted_at": "2026-09-11",
+     "expired_at": "2026-09-26",
+     "poi_distances": {
+      "truong_hoc": 49.09950446,
+      "benh_vien": 886.5536285,
+      "cho": 672.13934279
+     },
+     "place_distances": {},
+     "score": 0.6458391380097418,
+     "similar_ids": [],
+     "latitude": 10.8423373153219,
+     "longitude": 106.650559783133,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 4
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Nhà riêng; khu vực Quận Gò Vấp; giá tối đa 7 tỷ. Hiện có 43 tin khớp. Bạn cần ít nhất mấy phòng ngủ? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Nhà riêng; khu vực Quận Gò Vấp; giá tối đa 7 tỷ.\n\n1. [Tin 45704615] 4 Tầng lầu / 4 phòng ngủ - hẻm xe hơi - tầng sân thượng rộng thoáng - kèm nội thất - Phạm Văn Chiêu\n   4,65 tỷ · 21 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Phạm Văn Chiêu, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 153 m, bệnh viện 777 m, chợ 773 m\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-14-8-67/4-tang-lau-4-phong-ngu-hem-xe-hoi-tang-san-thuong-rong-thoang-kem-noi-that-g-p-v-chieu-pr45704615\n\n2. [Tin 45976968] 68m² ngang 5m 3PN HXH - Cách MT Xe Tải 2 Căn\n   6,9 tỷ · 68 m² · 3 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Phạm Văn Chiêu, Phường 16, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Đông, Hồ Chí Minh mới)\n   Gần nhất: trường học 43 m, bệnh viện 336 m, chợ 648 m\n   Đăng 14/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-16-3-67/68m2-ngang-5m-3pn-hxh-cach-mt-xe-tai-2-can-pr45976968\n\n3. [Tin 45634085] Hiếm, 4 phòng ngủ - 3 tầng lầu - hẻm rộng - đường Số 59 - Phạm Văn Chiêu - kèm nội thất\n   4,35 tỷ · 22 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Số 59, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 162 m, bệnh viện 789 m, chợ 786 m\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-so-59-phuong-14-8-67/hiem-4-phong-ngu-3-tang-lau-hem-rong-uong-59-pham-van-chieu-kem-noi-that-pr45634085\n\n4. [Tin 45727207] Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung\n   5,79 tỷ · 48 m² · 4 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới)\n   Gần nhất: trường học 125 m, bệnh viện 756 m, chợ 796 m\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207\n\n5. [Tin 45815812] Rẻ - diện tích lớn - ngang nhà rộng 4m - gần chợ Hạnh Thông Tây - hẻm thông - nhà mới cứng\n   4,05 tỷ · 31 m² · 2 phòng ngủ · Nhà riêng\n   Địa chỉ: Đường Số 18, Phường 8, Quận Gò Vấp, Hồ Chí Minh (địa chỉ mới: Phường Thông Tây Hội, Hồ Chí Minh mới)\n   Gần nhất: trường học 49 m, bệnh viện 887 m, chợ 672 m\n   Đăng 11/09/2026 · https://batdongsan.com.vn/ban-nha-rieng-duong-so-18-phuong-8-12-67/re-dien-tich-lon-ngang-rong-4m-gan-cho-hanh-thong-tay-hem-thong-moi-cung-pr45815812\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Nhà riêng; khu vực Quận Gò Vấp; giá tối đa 7 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 2.631339199957438,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    3,
+    3
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X08",
+  "category": "extra_detail_complete",
+  "turn": 2,
+  "user": "Cho mình chi tiết tin 45976968",
+  "expect": {
+   "user": "Cho mình chi tiết tin {ref:2}",
+   "expect_status": "answered",
+   "expect_detail_complete": true,
+   "expect_refs": [
+    2
+   ]
+  },
+  "result": {
+   "conversation_id": "0a63095cb37846a49f405b5d7bb84465",
+   "status": "answered",
+   "constraints": {
+    "price_min": null,
+    "price_max": 7000.0,
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_ids": [
+     6
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "45976968"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Căn 2 [Tin 45976968] 68m² ngang 5m 3PN HXH - Cách MT Xe Tải 2 Căn\n- địa chỉ cũ: Đường Phạm Văn Chiêu, Phường 16, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Đông, Hồ Chí Minh mới\n- giá: 6,9 tỷ\n- giá/m²: 101,47 triệu/m²\n- diện tích: 68 m²\n- số phòng ngủ: 3 phòng ngủ\n- số phòng tắm: 3 phòng tắm\n- mặt tiền: 5 m\n- pháp lý: Sổ đỏ/ Sổ hồng\n- loại hình: Nhà riêng\n- ngày đăng: 14/09/2026\n- ngày hết hạn: 29/09/2026\n- đường dẫn: https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-16-3-67/68m2-ngang-5m-3pn-hxh-cach-mt-xe-tai-2-can-pr45976968\n- trường học gần nhất: Trường MG Mai Khôi, cách 43 m\n- bệnh viện gần nhất: KidCare Phòng Khám Nhi Đồng, cách 336 m\n- chợ gần nhất: Chợ Xóm Mới, cách 648 m\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Căn 2 [Tin 45976968] 68m² ngang 5m 3PN HXH - Cách MT Xe Tải 2 Căn\n- địa chỉ cũ: Đường Phạm Văn Chiêu, Phường 16, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Đông, Hồ Chí Minh mới\n- giá: 6,9 tỷ\n- giá/m²: 101,47 triệu/m²\n- diện tích: 68 m²\n- số phòng ngủ: 3 phòng ngủ\n- số phòng tắm: 3 phòng tắm\n- mặt tiền: 5 m\n- pháp lý: Sổ đỏ/ Sổ hồng\n- loại hình: Nhà riêng\n- ngày đăng: 14/09/2026\n- ngày hết hạn: 29/09/2026\n- đường dẫn: https://batdongsan.com.vn/ban-nha-rieng-duong-pham-van-chieu-phuong-16-3-67/68m2-ngang-5m-3pn-hxh-cach-mt-xe-tai-2-can-pr45976968\n- trường học gần nhất: Trường MG Mai Khôi, cách 43 m\n- bệnh viện gần nhất: KidCare Phòng Khám Nhi Đồng, cách 336 m\n- chợ gần nhất: Chợ Xóm Mới, cách 648 m\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 2.170058300020173,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S8": [
+    1,
+    1
+   ],
+   "X3": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X08",
+  "category": "extra_detail_complete",
+  "turn": 3,
+  "user": "Chi tiết căn thứ 4 đi",
+  "expect": {
+   "user": "Chi tiết căn thứ 4 đi",
+   "expect_status": "answered",
+   "expect_detail_complete": true,
+   "expect_refs": [
+    4
+   ]
+  },
+  "result": {
+   "conversation_id": "0a63095cb37846a49f405b5d7bb84465",
+   "status": "answered",
+   "constraints": {
+    "price_min": null,
+    "price_max": 7000.0,
+    "property_types": [
+     "Nhà riêng"
+    ],
+    "district_ids": [
+     6
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [],
+   "referenced_ids": [
+    "45727207"
+   ],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Căn 4 [Tin 45727207] Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung\n- địa chỉ cũ: Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- giá: 5,79 tỷ\n- giá/m²: 120,62 triệu/m²\n- diện tích: 48 m²\n- số phòng ngủ: 4 phòng ngủ\n- số phòng tắm: 3 phòng tắm\n- số tầng: 4 tầng\n- mặt tiền: 3,5 m\n- đường vào: 3 m\n- pháp lý: Sổ đỏ/ Sổ hồng\n- nội thất: Cơ bản\n- loại hình: Nhà riêng\n- ngày đăng: 12/09/2026\n- ngày hết hạn: 27/09/2026\n- đường dẫn: https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207\n- trường học gần nhất: Lớp MG Nhật Nam, cách 125 m\n- bệnh viện gần nhất: Trạm Y tế phường 14, cách 756 m\n- chợ gần nhất: Chợ An Hội, cách 796 m\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Căn 4 [Tin 45727207] Siêu ngon - diện tích to - 4 tầng lầu - hoàn công đầy đủ - 4 phòng ngủ - Đường Quang Trung\n- địa chỉ cũ: Đường Quang Trung, Phường 14, Quận Gò Vấp, Hồ Chí Minh; địa chỉ mới: Phường An Hội Tây, Hồ Chí Minh mới\n- giá: 5,79 tỷ\n- giá/m²: 120,62 triệu/m²\n- diện tích: 48 m²\n- số phòng ngủ: 4 phòng ngủ\n- số phòng tắm: 3 phòng tắm\n- số tầng: 4 tầng\n- mặt tiền: 3,5 m\n- đường vào: 3 m\n- pháp lý: Sổ đỏ/ Sổ hồng\n- nội thất: Cơ bản\n- loại hình: Nhà riêng\n- ngày đăng: 12/09/2026\n- ngày hết hạn: 27/09/2026\n- đường dẫn: https://batdongsan.com.vn/ban-nha-rieng-duong-quang-trung-phuong-14-8-67/sieu-ngon-dien-tich-to-4-tang-lau-hoan-cong-ay-u-4-phong-ngu-g-trung-pr45727207\n- trường học gần nhất: Lớp MG Nhật Nam, cách 125 m\n- bệnh viện gần nhất: Trạm Y tế phường 14, cách 756 m\n- chợ gần nhất: Chợ An Hội, cách 796 m\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 2.390729899983853,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S8": [
+    1,
+    1
+   ],
+   "X3": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X09",
+  "category": "extra_approx_ratio",
+  "turn": 1,
+  "user": "Căn hộ Quận 9 tầm 3 tỷ lệch 10% thôi",
+  "expect": {
+   "user": "Căn hộ Quận 9 tầm 3 tỷ lệch 10% thôi",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_names": [
+     "Quận 9"
+    ],
+    "price_min": 2700,
+    "price_max": 3300
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "cc88020ace344bdab403cbb1c8a2073a",
+   "status": "ok",
+   "constraints": {
+    "price_min": 2700.0,
+    "price_max": 3300.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     21
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "46171778",
+     "title": "Origami, 67m2, sổ hồng view Đông Nam",
+     "price": 3000.0,
+     "area": 67.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "The Origami - Vinhomes Grand Park, Đường Phước Thiện, Phường Long Bình, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Bình, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-phuoc-thien-phuong-long-binh-3-the-origami-vinhomes-grand-park/67m2-so-hong-view-ong-nam-pr46171778",
+     "posted_at": "2026-09-13",
+     "expired_at": "2026-09-28",
+     "poi_distances": {
+      "truong_hoc": 445.90924689,
+      "benh_vien": 3092.52841179,
+      "cho": 2467.9058081
+     },
+     "place_distances": {},
+     "score": 0.6408362341935925,
+     "similar_ids": [],
+     "latitude": 10.84316,
+     "longitude": 106.8431,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 6
+    },
+    {
+     "listing_id": "45236170",
+     "title": "Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 75m2, 3PN giá 3.3 tỷ",
+     "price": 3300.0,
+     "area": 75.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 3,
+     "district_old": "Quận 9",
+     "old_address": "Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sk9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45236170",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 56.0340977,
+      "benh_vien": 2383.76319263,
+      "cho": 1541.26307342
+     },
+     "place_distances": {},
+     "score": 0.6381234753312486,
+     "similar_ids": [],
+     "latitude": 10.8045204294627,
+     "longitude": 106.791687432087,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45756322",
+     "title": "Bán gấp CH Vinhomes Grand Park 2PN+ căn góc 69m2 giá 3,2 tỷ. Liên hệ 0938 361 ***",
+     "price": 3200.0,
+     "area": 69.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "The Rainbow - Vinhomes Grand Park, Đường Nguyễn Xiển, Phường Long Thạnh Mỹ, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Bình, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-xien-phuong-long-thanh-my-the-rainbow-vinhomes-grand-park/ban-gap-ch-2pn-goc-69m2-gia-3-2-ty-lien-he-pr45756322",
+     "posted_at": "2026-09-20",
+     "expired_at": "2026-10-05",
+     "poi_distances": {
+      "truong_hoc": 584.06109511,
+      "benh_vien": 1754.27215904,
+      "cho": 1270.49538346
+     },
+     "place_distances": {},
+     "score": 0.6374823288398662,
+     "similar_ids": [],
+     "latitude": 10.838361745398192,
+     "longitude": 106.83141302605647,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 13
+    },
+    {
+     "listing_id": "45443884",
+     "title": "Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 50m2, 2PN giá 2,7 tỷ",
+     "price": 2700.0,
+     "area": 50.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45443884",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 56.0340977,
+      "benh_vien": 2383.76319263,
+      "cho": 1541.26307342
+     },
+     "place_distances": {},
+     "score": 0.6367785389038516,
+     "similar_ids": [],
+     "latitude": 10.8045204294627,
+     "longitude": 106.791687432087,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 5
+    },
+    {
+     "listing_id": "46229492",
+     "title": "Bán CH đẹp xuất sắc 2PN, 2WC, 69m2 tại The Rainbow, Nguyễn Xiển, P. Long Thạnh Mỹ, Q9, 3,2 tỷ VND",
+     "price": 3200.0,
+     "area": 69.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "The Rainbow - Vinhomes Grand Park, Đường Nguyễn Xiển, Phường Long Thạnh Mỹ, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Bình, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-xien-phuong-long-thanh-my-the-rainbow-vinhomes-grand-park/ban-ch-ep-xuat-sac-2pn-2wc-69m2-tai-p-q9-3-2-ty-vnd-pr46229492",
+     "posted_at": "2026-08-26",
+     "expired_at": "2026-10-25",
+     "poi_distances": {
+      "truong_hoc": 567.74862274,
+      "benh_vien": 1679.06737172,
+      "cho": 1183.09967493
+     },
+     "place_distances": {},
+     "score": 0.6354554127725396,
+     "similar_ids": [],
+     "latitude": 10.838733,
+     "longitude": 106.8307,
+     "coords_reliable": true,
+     "position": 5,
+     "days_left": 33
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Mình ghi nhận: Căn hộ chung cư; khu vực Quận 9; giá khoảng 2,7 tỷ – 3,3 tỷ. Hiện có 29 tin khớp. Bạn cần ít nhất mấy phòng ngủ? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 9; giá khoảng 2,7 tỷ – 3,3 tỷ.\n\n1. [Tin 46171778] Origami, 67m2, sổ hồng view Đông Nam\n   3 tỷ · 67 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Origami - Vinhomes Grand Park, Đường Phước Thiện, Phường Long Bình, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Bình, Hồ Chí Minh mới)\n   Gần nhất: trường học 446 m, bệnh viện 3,1 km, chợ 2,5 km\n   Đăng 13/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-phuoc-thien-phuong-long-binh-3-the-origami-vinhomes-grand-park/67m2-so-hong-view-ong-nam-pr46171778\n\n2. [Tin 45236170] Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 75m2, 3PN giá 3.3 tỷ\n   3,3 tỷ · 75 m² · 3 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 2,4 km, chợ 1,5 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sk9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45236170\n\n3. [Tin 45756322] Bán gấp CH Vinhomes Grand Park 2PN+ căn góc 69m2 giá 3,2 tỷ. Liên hệ 0938 361 ***\n   3,2 tỷ · 69 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Rainbow - Vinhomes Grand Park, Đường Nguyễn Xiển, Phường Long Thạnh Mỹ, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Bình, Hồ Chí Minh mới)\n   Gần nhất: trường học 584 m, bệnh viện 1,8 km, chợ 1,3 km\n   Đăng 20/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-xien-phuong-long-thanh-my-the-rainbow-vinhomes-grand-park/ban-gap-ch-2pn-goc-69m2-gia-3-2-ty-lien-he-pr45756322\n\n4. [Tin 45443884] Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 50m2, 2PN giá 2,7 tỷ\n   2,7 tỷ · 50 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 2,4 km, chợ 1,5 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45443884\n\n5. [Tin 46229492] Bán CH đẹp xuất sắc 2PN, 2WC, 69m2 tại The Rainbow, Nguyễn Xiển, P. Long Thạnh Mỹ, Q9, 3,2 tỷ VND\n   3,2 tỷ · 69 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: The Rainbow - Vinhomes Grand Park, Đường Nguyễn Xiển, Phường Long Thạnh Mỹ, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Bình, Hồ Chí Minh mới)\n   Gần nhất: trường học 568 m, bệnh viện 1,7 km, chợ 1,2 km\n   Đăng 26/08/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-nguyen-xien-phuong-long-thanh-my-the-rainbow-vinhomes-grand-park/ban-ch-ep-xuat-sac-2pn-2wc-69m2-tai-p-q9-3-2-ty-vnd-pr46229492\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 9; giá khoảng 2,7 tỷ – 3,3 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 3.335072600049898,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    4,
+    4
+   ],
+   "S4": [
+    1,
+    1
+   ],
+   "S1": [
+    1,
+    1
+   ],
+   "S6": [
+    1,
+    1
+   ],
+   "S15": [
+    1,
+    1
+   ],
+   "S5": [
+    1,
+    1
+   ],
+   "S9": [
+    1,
+    1
+   ]
+  },
+  "errors": [],
+  "price_review": []
+ },
+ {
+  "id": "X09",
+  "category": "extra_approx_ratio",
+  "turn": 2,
+  "user": "Rẻ hơn chút",
+  "expect": {
+   "user": "Rẻ hơn chút",
+   "expect_status": "ok",
+   "expect_constraints": {
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_names": [
+     "Quận 9"
+    ],
+    "price_min": 2430,
+    "price_max": 2970
+   },
+   "min_results": 5
+  },
+  "result": {
+   "conversation_id": "cc88020ace344bdab403cbb1c8a2073a",
+   "status": "ok",
+   "constraints": {
+    "price_min": 2430.0,
+    "price_max": 2970.0,
+    "property_types": [
+     "Căn hộ chung cư"
+    ],
+    "district_ids": [
+     21
+    ],
+    "old_ward_ids": [],
+    "new_ward_ids": [],
+    "area_min": null,
+    "area_max": null,
+    "bedrooms_min": null,
+    "near_pois": [],
+    "near_places": [],
+    "soft_query": null
+   },
+   "listings": [
+    {
+     "listing_id": "45526774",
+     "title": "Bán Sky9 50m2, 2,6 tỷ 2PN+1WC sổ sẵn tặng full nội thất đẹp",
+     "price": 2600.0,
+     "area": 50.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-50m2-2-85ty-2pn-1wc-so-san-tang-full-noi-that-ep-pr45526774",
+     "posted_at": "2026-09-14",
+     "expired_at": "2026-09-29",
+     "poi_distances": {
+      "truong_hoc": 30.67818273,
+      "benh_vien": 2353.56940756,
+      "cho": 1543.6746115
+     },
+     "place_distances": {},
+     "score": 0.6782760435310314,
+     "similar_ids": [],
+     "latitude": 10.80458,
+     "longitude": 106.7914,
+     "coords_reliable": true,
+     "position": 1,
+     "days_left": 7
+    },
+    {
+     "listing_id": "45443884",
+     "title": "Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 50m2, 2PN giá 2,7 tỷ",
+     "price": 2700.0,
+     "area": 50.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 2,
+     "district_old": "Quận 9",
+     "old_address": "Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45443884",
+     "posted_at": "2026-09-12",
+     "expired_at": "2026-09-27",
+     "poi_distances": {
+      "truong_hoc": 56.0340977,
+      "benh_vien": 2383.76319263,
+      "cho": 1541.26307342
+     },
+     "place_distances": {},
+     "score": 0.6367785389038516,
+     "similar_ids": [],
+     "latitude": 10.8045204294627,
+     "longitude": 106.791687432087,
+     "coords_reliable": true,
+     "position": 2,
+     "days_left": 5
+    },
+    {
+     "listing_id": "45116286",
+     "title": "Bán căn 1PN. 1WC 43,61m2, nội thất cao cấp, view công viên nội khu, giá 2,940 tỷ có thương lượng",
+     "price": 2940.0,
+     "area": 43.61,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 1,
+     "district_old": "Quận 9",
+     "old_address": "Chung cư Elysian, Đường Lò Lu, Phường Trường Thạnh, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Phước, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lo-lu-phuong-truong-thanh-chung-cu-elysian/ban-1pn-1wc-43-61m2-noi-that-cao-cap-view-cong-vien-noi-khu-gia-3-15-ty-co-thuong-luong-pr45116286",
+     "posted_at": "2026-09-15",
+     "expired_at": "2026-09-30",
+     "poi_distances": {
+      "truong_hoc": 144.9279262,
+      "benh_vien": 1272.10924781,
+      "cho": 593.21831625
+     },
+     "place_distances": {},
+     "score": 0.6276801362863093,
+     "similar_ids": [],
+     "latitude": 10.8266344307092,
+     "longitude": 106.819007521396,
+     "coords_reliable": true,
+     "position": 3,
+     "days_left": 8
+    },
+    {
+     "listing_id": "45114573",
+     "title": "Căn hộ 43m2, 1PN, 1WC, bàn giao nội thất cao cấp, Quý 1/2027 nhận nhà, giá chỉ 2.945 tỷ",
+     "price": 2950.0,
+     "area": 43.0,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 1,
+     "district_old": "Quận 9",
+     "old_address": "Chung cư Elysian, Đường Lò Lu, Phường Trường Thạnh, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Phước, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lo-lu-phuong-truong-thanh-chung-cu-elysian/ban-cc-gamuda-43m2-1pn-1wc-noi-that-co-ban-chu-dau-tu-ban-giao-cuoi-nam-2026-nhan-nha-pr45114573",
+     "posted_at": "2026-09-18",
+     "expired_at": "2026-10-03",
+     "poi_distances": {
+      "truong_hoc": 120.75533249,
+      "benh_vien": 1241.01114974,
+      "cho": 576.46112907
+     },
+     "place_distances": {},
+     "score": 0.6251589552435254,
+     "similar_ids": [],
+     "latitude": 10.8268606661049,
+     "longitude": 106.818789806562,
+     "coords_reliable": true,
+     "position": 4,
+     "days_left": 11
+    },
+    {
+     "listing_id": "45933958",
+     "title": "Giảm thêm 100tr bán nhanh CH Ricca 1PN + 1 56,8m2 giá 2,6 tỷ. Sổ hồng sẵn. Hỗ trợ vay NH",
+     "price": 2600.0,
+     "area": 56.8,
+     "property_type": "Căn hộ chung cư",
+     "bedrooms": 1,
+     "district_old": "Quận 9",
+     "old_address": "Căn hộ Ricca Quận 9, Đường Gò Cát, Phường Phú Hữu, Quận 9, Hồ Chí Minh",
+     "new_address": "Phường Long Trường, Hồ Chí Minh mới",
+     "listing_url": "https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-go-cat-phuong-phu-huu-2-can-ho-ricca-quan-9/giam-them-100tr-ban-nhanh-ch-1pn-1-56-8m2-gia-2-6-ty-so-hong-san-tro-vay-nh-pr45933958",
+     "posted_at": "2026-09-10",
+     "expired_at": "2026-09-25",
+     "poi_distances": {},
+     "place_distances": {},
+     "score": 0.6209684845048081,
+     "similar_ids": [],
+     "latitude": null,
+     "longitude": null,
+     "coords_reliable": false,
+     "position": 5,
+     "days_left": 3
+    }
+   ],
+   "referenced_ids": [],
+   "relax_options": [],
+   "degraded": false,
+   "answer": "Đã giảm giá 10%, còn 2,43 tỷ – 2,97 tỷ. Mình ghi nhận: Căn hộ chung cư; khu vực Quận 9; giá khoảng 2,43 tỷ – 2,97 tỷ. Hiện có 17 tin khớp. Bạn cần diện tích ít nhất bao nhiêu m²? Bạn có thể trả lời, hoặc nhắn **ok** để mình tìm luôn.\nMình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 9; giá khoảng 2,43 tỷ – 2,97 tỷ.\n\n1. [Tin 45526774] Bán Sky9 50m2, 2,6 tỷ 2PN+1WC sổ sẵn tặng full nội thất đẹp\n   2,6 tỷ · 50 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 31 m, bệnh viện 2,4 km, chợ 1,5 km\n   Đăng 14/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-50m2-2-85ty-2pn-1wc-so-san-tang-full-noi-that-ep-pr45526774\n\n2. [Tin 45443884] Cần bán căn hộ Sky9 vòng xoay Liên Phường, TP Thủ Đức DT 50m2, 2PN giá 2,7 tỷ\n   2,7 tỷ · 50 m² · 2 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Sky 9, Đường Liên Phường, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Gần nhất: trường học 56 m, bệnh viện 2,4 km, chợ 1,5 km\n   Đăng 12/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lien-phuong-phuong-phu-huu-2-sky-9/ban-sky9-vong-xoay-tp-thu-uc-dt-75m2-3pn-gia-3-6-ty-pr45443884\n\n3. [Tin 45116286] Bán căn 1PN. 1WC 43,61m2, nội thất cao cấp, view công viên nội khu, giá 2,940 tỷ có thương lượng\n   2,94 tỷ · 43,61 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Chung cư Elysian, Đường Lò Lu, Phường Trường Thạnh, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Phước, Hồ Chí Minh mới)\n   Gần nhất: trường học 145 m, bệnh viện 1,3 km, chợ 593 m\n   Đăng 15/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lo-lu-phuong-truong-thanh-chung-cu-elysian/ban-1pn-1wc-43-61m2-noi-that-cao-cap-view-cong-vien-noi-khu-gia-3-15-ty-co-thuong-luong-pr45116286\n\n4. [Tin 45114573] Căn hộ 43m2, 1PN, 1WC, bàn giao nội thất cao cấp, Quý 1/2027 nhận nhà, giá chỉ 2.945 tỷ\n   2,95 tỷ · 43 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Chung cư Elysian, Đường Lò Lu, Phường Trường Thạnh, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Phước, Hồ Chí Minh mới)\n   Gần nhất: trường học 121 m, bệnh viện 1,2 km, chợ 576 m\n   Đăng 18/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-lo-lu-phuong-truong-thanh-chung-cu-elysian/ban-cc-gamuda-43m2-1pn-1wc-noi-that-co-ban-chu-dau-tu-ban-giao-cuoi-nam-2026-nhan-nha-pr45114573\n\n5. [Tin 45933958] Giảm thêm 100tr bán nhanh CH Ricca 1PN + 1 56,8m2 giá 2,6 tỷ. Sổ hồng sẵn. Hỗ trợ vay NH\n   2,6 tỷ · 56,8 m² · 1 phòng ngủ · Căn hộ chung cư\n   Địa chỉ: Căn hộ Ricca Quận 9, Đường Gò Cát, Phường Phú Hữu, Quận 9, Hồ Chí Minh (địa chỉ mới: Phường Long Trường, Hồ Chí Minh mới)\n   Đăng 10/09/2026 · https://batdongsan.com.vn/ban-can-ho-chung-cu-duong-go-cat-phuong-phu-huu-2-can-ho-ricca-quan-9/giam-them-100tr-ban-nhanh-ch-1pn-1-56-8m2-gia-2-6-ty-so-hong-san-tro-vay-nh-pr45933958\n\nGiá là giá rao bán tham khảo.",
+   "summary": "Mình tìm được 5 tin phù hợp với điều kiện: Căn hộ chung cư; khu vực Quận 9; giá khoảng 2,43 tỷ – 2,97 tỷ.\n\nGiá là giá rao bán tham khảo.",
+   "suggestions": []
+  },
+  "latency": 2.9644865000154823,
+  "checks": {
+   "S2": [
+    1,
+    1
+   ],
+   "S3": [
+    4,
+    4
    ],
    "S4": [
     1,

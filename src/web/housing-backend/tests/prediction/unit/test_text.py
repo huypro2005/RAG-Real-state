@@ -23,9 +23,8 @@ def test_other_province_hints(message):
 
 
 def test_property_keywords_need_real_words_not_generic_house():
-    assert MessageRules.mentions_property("lô đất 100m2", "bán đất")
-    assert MessageRules.mentions_property("mua căn hộ", "căn hộ chung cư")
-    assert not MessageRules.mentions_property("tôi cần mua nhà", "nhà riêng")
+    assert MessageRules.property_types("lô đất 100m2") == ["bán đất"]
+    assert MessageRules.property_types("mua căn hộ") == ["căn hộ chung cư"]
     assert not MessageRules.mentions_property("tôi cần mua nhà")
 
 
@@ -80,8 +79,8 @@ def test_rent_auction_and_tax_are_out_of_domain():
 
 
 def test_english_property_words_ground_the_type():
-    assert MessageRules.mentions_property("apartment in district 7", "căn hộ chung cư")
-    assert MessageRules.mentions_property("a villa", "nhà biệt thự, liền kề")
+    assert MessageRules.property_types("apartment in district 7") == ["căn hộ chung cư"]
+    assert MessageRules.property_types("a villa") == ["nhà biệt thự, liền kề"]
 
 
 @pytest.mark.parametrize("address, cleaned", [

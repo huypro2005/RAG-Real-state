@@ -89,7 +89,7 @@ class RunManager:
             else (databases or [None])[0],
             'flags': self.FLAGS,
             'max_upload_mb': self.max_upload_bytes / 1024 / 1024,
-            'embedding_configured': bool(os.environ.get('EMBEDDING_API_URL') and os.environ.get('EMBEDDING_API_KEY')),
+            'embedding_configured': all(ListingPipeline.embedding_credentials()),
             'retrain_configured': bool(self.prediction_url and self.prediction_key),
             'active_run_id': self.active_id,
         }

@@ -3,7 +3,7 @@ log(giá/m²), chia StratifiedShuffleSplit theo khoảng cách tới trung tâm,
 tập train (như retrain.py của đồ án 1). Thêm hai đặc trưng số trường học trong 1 km và 3 km,
 đếm từ bảng pois của DB mà backend đang dùng (DATABASE_URL) nên cần Postgres đang chạy.
 
-Chạy trong housing-backend/housing-backend/:
+Chạy trong src/web/housing-backend/:
     python scripts/train_price_model.py
 Kết quả: models/price_rf.joblib và models/price_rf.metrics.json (thư mục models/ không commit).
 """

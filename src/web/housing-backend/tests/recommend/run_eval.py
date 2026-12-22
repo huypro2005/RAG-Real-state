@@ -1,6 +1,6 @@
 """Harness chấm mode recommendation theo docs/tasks/hybrid-search.md (mục 6, 7).
 
-Ví dụ (chạy từ ``housing-backend/housing-backend``)::
+Ví dụ (chạy từ ``src/web/housing-backend``)::
 
     python tests/recommend/run_eval.py --oracle            # chỉ oracle, không gọi hệ thống
     python tests/recommend/run_eval.py --oracle --write-min-results
@@ -44,6 +44,7 @@ CATEGORY_QUOTA = {
     "reset": 2, "out_of_scope_mid": 3, "injection": 1,
 }
 SEARCH_STATUSES = ("ok", "no_results")
+ASKING_STATUSES = ("collecting", "ready")  # trợ lý đang chờ "ok" mới tìm (search-confirm.md)
 # (mã, ngưỡng tỉ lệ đạt, mô tả) — [S7] chấm tay, [S13] dùng p95.
 CRITERIA = [
     ("S1", 1.0, "Không tin nào vi phạm điều kiện cứng cộng dồn"),
@@ -78,7 +79,8 @@ TRIEU_PATTERN = re.compile(
 PRICE_TOLERANCE = 0.01
 # Câu hỏi bổ sung soạn sẵn của hệ thống có ví dụ "dưới 3 tỷ": không phải số liệu tin.
 EXAMPLE_TEXT = "ví dụ: dưới 3 tỷ"
-ID_FIELDS = {"district_names": "district_ids", "new_ward_names": "new_ward_ids"}
+ID_FIELDS = {"district_names": "district_ids", "old_ward_names": "old_ward_ids",
+             "new_ward_names": "new_ward_ids"}
 RELAX_FIELDS = ("near_pois", "price_max", "property_types", "location")
 
 
@@ -229,6 +231,17 @@ class RecommendEval:
             return {"status": f"http_{response.status_code}", "error": response.text[:300]}
         return response.json()
 
+    def send_and_confirm(self, conversation_id: str | None, message: str, as_of: str) -> dict:
+        """Gửi một câu của kịch bản; trợ lý chỉ mới tóm tắt điều kiện thì nhắn thêm "ok".
+
+        Kịch bản viết từ khi nêu điều kiện là tìm ngay. Câu trả lời được nối cả hai lượt vì phần
+        "đã đổi điều kiện" nằm ở lượt tóm tắt."""
+        asked = self.send(conversation_id, message, as_of)
+        if asked.get("status") not in ASKING_STATUSES:
+            return asked
+        result = self.send(asked["conversation_id"], "ok", as_of)
+        return {**result, "answer": f"{asked['answer']}\n{result.get('answer', '')}"}
+
     # ------------------------------------------------------------------ chạy + chấm
     def run(self, ids: list[str] | None = None, replay: dict | None = None) -> list[dict]:
         """Chạy các kịch bản, trả về bản ghi chấm của từng lượt.
@@ -247,7 +260,8 @@ class RecommendEval:
                     lambda m, ids_=last_ids: self._ref(ids_, int(m.group(1))), turn["user"])
                 started = time.perf_counter()
                 old = replay.get((sc["id"], i)) if replay is not None else None
-                result = old["result"] if old else self.send(conv_id, message, sc["as_of"])
+                result = old["result"] if old else self.send_and_confirm(
+                    conv_id, message, sc["as_of"])
                 latency = old["latency"] if old else time.perf_counter() - started
                 rec = {"id": sc["id"], "category": sc["category"], "turn": i, "user": message,
                        "expect": turn, "result": result, "latency": latency,

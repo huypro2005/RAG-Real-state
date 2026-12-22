@@ -14,6 +14,8 @@ tools
 src/crawl
 src/notebook
 !src/notebook/predictionEDA/db_to_training
+!src/notebook/kaggle/embedding_server.ipynb
+!src/notebook/kaggle/start_embedding_server.py
 src/pipeline/input
 src/web/housing-frontend
 src/web/housing-backend/models

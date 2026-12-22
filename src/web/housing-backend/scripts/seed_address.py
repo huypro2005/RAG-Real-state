@@ -1,6 +1,6 @@
-"""Nạp 7 bảng địa chỉ + ward_mappings từ address_data/ (JSON batdongsan + ward_mappings.sql).
+"""Nạp 7 bảng địa chỉ + ward_mappings từ data/address_data/ (JSON batdongsan + ward_mappings.csv).
 
-Chạy từ thư mục housing-backend/housing-backend, sau `alembic upgrade head`:
+Chạy từ thư mục src/web/housing-backend, sau `alembic upgrade head`:
 
     DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5433/housing_dev \
         python scripts/seed_address.py
@@ -9,11 +9,13 @@ Upsert theo mã nguồn (UNIQUE) nên chạy lại nhiều lần kết quả kh�
 Không import `app` để chạy được bằng `python scripts/...` mà không cần cài package.
 """
 
+import csv
 import json
 import os
 import re
 import sys
 import unicodedata
+from collections import defaultdict
 from pathlib import Path
 from typing import ClassVar
 
@@ -23,8 +25,7 @@ import psycopg
 class AddressSeeder:
     """Đọc JSON, nối mapping phường cũ -> mới sang ID batdongsan, upsert vào DB."""
 
-    DATA_DIR = Path(__file__).resolve().parents[2] / "address_data"
-    HCM_OLD_PROVINCE = "Thành phố Hồ Chí Minh"  # giá trị old_province_name trong ward_mappings.sql
+    DATA_DIR = Path(__file__).resolve().parents[4] / "data" / "address_data"
     # Bảng -> (cột UNIQUE dùng cho upsert, các cột khác), theo thứ tự cha trước con để FK hợp lệ
     TABLES: ClassVar[dict[str, tuple[list[str], list[str]]]] = {
         "provinces_old": (["code"], ["name", "alias"]),
@@ -34,7 +35,7 @@ class AddressSeeder:
         "streets_old": (["source_id", "district_id"], ["name", "prefix", "alias"]),
         "wards_new": (["source_id"], ["province_id", "name", "prefix", "alias"]),
         "streets_new": (["source_id", "ward_id"], ["name", "prefix", "alias"]),
-        "ward_mappings": (["old_ward_id"], ["new_ward_id"]),
+        "ward_mappings": (["old_ward_id", "new_ward_id"], []),
     }
     # Cột khóa ngoài -> (khóa trong dòng nguồn, bảng cha, mã nguồn ở bảng cha). Dòng nguồn chỉ
     # có mã batdongsan nên khi ghi phải tra sang `id` của bảng cha bằng subquery.
@@ -72,8 +73,6 @@ class AddressSeeder:
                         {"source_id": "streetId", "name": "streetName", "prefix": "streetPrefix",
                          "alias": "streetAlias"}),
     }
-    INSERT_PATTERN = re.compile(r"^INSERT INTO `ward_mappings` \((.+?)\) VALUES \((.+)\);$")
-    VALUE_PATTERN = re.compile(r"'((?:[^'\\]|\\.)*)'|(NULL)|(-?\d+)")
 
     def __init__(self, database_url: str):
         # Cùng biến DATABASE_URL với app (driver asyncpg) -> bỏ phần +driver cho psycopg
@@ -81,11 +80,7 @@ class AddressSeeder:
 
     def run(self) -> None:
         rows = self.load_json()
-        rows["ward_mappings"], unmatched = self.match_ward_mappings(rows)
-        (self.DATA_DIR / "ward_mappings_unmatched.json").write_text(
-            json.dumps(unmatched, ensure_ascii=False, indent=4), encoding="utf-8"
-        )
-        print(f"ward_mappings: khớp {len(rows['ward_mappings'])}, không khớp {len(unmatched)}")
+        rows["ward_mappings"] = self.match_ward_mappings(rows)
         self.save(rows)
 
     def read(self, file_name: str):
@@ -105,80 +100,38 @@ class AddressSeeder:
                            for parent, item in records]
         return rows
 
-    def match_ward_mappings(self, rows: dict[str, list[dict]]) -> tuple[list[dict], list[dict]]:
-        """Nối từng dòng TP.HCM của ward_mappings.sql sang ID batdongsan bằng tên đầy đủ.
+    def match_ward_mappings(self, rows: dict[str, list[dict]]) -> list[dict]:
+        """Nối từng cặp trong ward_mappings.csv sang ID batdongsan bằng tên đầy đủ.
 
-        Chỉ bỏ dấu cách thừa + không phân biệt hoa/thường + chuẩn hóa Unicode NFC; không bỏ
-        dấu, không fuzzy. NFC vì file .sql lưu một số tên dạng tổ hợp (NFD), batdongsan dạng
-        dựng sẵn: cùng chữ, khác byte (tương đương chuẩn Unicode).
-        Tên đầy đủ batdongsan = prefix + ' ' + name (prefix rỗng thì chỉ name, vd. 'Quận 1').
+        'Thành phố Thủ Đức' trong CSV nối vào quận 71 của batdongsan (34 phường, lặp lại 22 phường
+        của Quận 2 và Quận 9 với ID khác); AddressBook của backend gộp các bản lặp này.
 
-        'Thành phố Thủ Đức' trong file mapping khớp chính xác quận 71 'Thành phố Thủ Đức' của
-        batdongsan (34 phường). Không tìm thêm trong Quận 2, Quận 9 như spec dự kiến: quận 71
-        lặp lại 22 phường của Quận 2 (9) và Quận 9 (13) với ID khác, tìm cả 3 quận sẽ ra 2 kết
-        quả cho 22 phường đó.
+        Raises:
+            ValueError: một tên không khớp đúng một dòng (không đoán gần đúng, không bỏ qua).
         """
         key = self.name_key
-        district_ids, old_wards, new_wards = {}, {}, {}
-        for d in rows["districts_old"]:
-            district_ids.setdefault(key(d["prefix"], d["name"]), []).append(d["source_id"])
+        districts = {d["source_id"]: key(d["prefix"], d["name"]) for d in rows["districts_old"]}
+        old_wards, new_wards = defaultdict(list), defaultdict(list)
         for w in rows["wards_old"]:
-            ward_key = (w["district_id"], key(w["prefix"], w["name"]))
-            old_wards.setdefault(ward_key, []).append(w["source_id"])
+            old_wards[districts[w["district_id"]], key(w["prefix"], w["name"])].append(
+                w["source_id"])
         for w in rows["wards_new"]:
-            new_wards.setdefault(key(w["prefix"], w["name"]), []).append(w["source_id"])
+            new_wards[key(w["prefix"], w["name"])].append(w["source_id"])
 
-        matched, unmatched = [], []
-        for record in self.read_ward_mappings_sql():
-            if record["old_province_name"] != self.HCM_OLD_PROVINCE:
-                continue
-            districts = district_ids.get(key("", record["old_district_name"]), [])
-            old_ids = []
-            if len(districts) == 1:
-                old_ids = old_wards.get((districts[0], key("", record["old_ward_name"])), [])
-            new_ids = new_wards.get(key("", record["new_ward_name"]), [])
-            if reason := self.mismatch_reason(districts, old_ids, new_ids):
-                unmatched.append({**record, "reason": reason})
-            else:
-                matched.append({"old_ward_id": old_ids[0], "new_ward_id": new_ids[0]})
-        return matched, unmatched
+        pairs = []
+        with open(self.DATA_DIR / "ward_mappings.csv", encoding="utf-8", newline="") as csv_file:
+            for row in csv.DictReader(csv_file):
+                old_ids = old_wards[key("", row["old_district"]), key("", row["old_ward"])]
+                new_ids = new_wards[key("", row["new_ward"])]
+                if len(old_ids) != 1 or len(new_ids) != 1:
+                    raise ValueError(f"ward_mappings.csv: không khớp đúng một phường: {row}")
+                pairs.append({"old_ward_id": old_ids[0], "new_ward_id": new_ids[0]})
+        return pairs
 
     @staticmethod
     def name_key(prefix: str, name: str) -> str:
         """Khóa so khớp tên: gộp khoảng trắng, NFC, chữ thường."""
         return unicodedata.normalize("NFC", " ".join(f"{prefix} {name}".split())).lower()
-
-    @staticmethod
-    def mismatch_reason(districts: list, old_ids: list, new_ids: list) -> str | None:
-        """Lý do không nối được (mỗi cấp phải khớp đúng 1 ID batdongsan); None nếu khớp cả ba."""
-        if len(districts) != 1:
-            return f"quận cũ khớp {len(districts)} quận batdongsan"
-        if len(old_ids) != 1:
-            return f"phường cũ khớp {len(old_ids)} phường batdongsan"
-        if len(new_ids) != 1:
-            return f"phường mới khớp {len(new_ids)} phường batdongsan"
-        return None
-
-    def read_ward_mappings_sql(self) -> list[dict]:
-        """Đọc từng dòng INSERT của dump MySQL (không cần MySQL, không sửa file gốc)."""
-        records = []
-        with open(self.DATA_DIR / "ward_mappings.sql", encoding="utf-8") as sql_file:
-            for line in sql_file:
-                match = self.INSERT_PATTERN.match(line.strip())
-                if not match:
-                    continue
-                columns = [c.strip(" `") for c in match.group(1).split(",")]
-                # Mỗi giá trị là chuỗi '...' (bỏ ký tự thoát \), NULL hoặc số
-                values = []
-                for text, null, number in self.VALUE_PATTERN.findall(match.group(2)):
-                    if null:
-                        values.append(None)
-                    elif number:
-                        values.append(int(number))
-                    else:
-                        values.append(re.sub(r"\\(.)", r"\1", text))
-                records.append(dict(zip(columns, values, strict=True)))
-        return records
 
     def save(self, rows: dict[str, list[dict]]) -> None:
         """Upsert từng bảng trong một transaction rồi in số dòng DB so với số bản ghi nguồn."""
@@ -191,11 +144,12 @@ class AddressSeeder:
                     if c in references else f"%({c})s"
                     for c in columns
                 ]
+                updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in others)
                 cur.executemany(
                     f"INSERT INTO {table} ({', '.join(columns)}) "
                     f"VALUES ({', '.join(values)}) "
-                    f"ON CONFLICT ({', '.join(unique)}) DO UPDATE SET "
-                    + ", ".join(f"{c} = EXCLUDED.{c}" for c in others),
+                    f"ON CONFLICT ({', '.join(unique)}) DO "
+                    + (f"UPDATE SET {updates}" if updates else "NOTHING"),
                     rows[table],
                 )
             conn.commit()

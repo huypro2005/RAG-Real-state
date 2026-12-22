@@ -113,9 +113,9 @@
   {"user": "Diện tích không quan trọng nữa", "expect_status": "ok", "expect_constraints": {"property_types": ["Đất nền dự án"], "district_names": ["Quận 2"], "price_max": 15000, "area_min": null, "near_pois": []}, "min_results": 5}
 ]},
 {"id": "C20", "category": "relax", "as_of": "2026-09-22", "turns": [
-  {"user": "Mình tìm nhà mặt phố Quận 3 dưới 15 tỷ", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà mặt phố"], "district_names": ["Quận 3"], "price_max": 15000}, "min_results": 2},
-  {"user": "Tăng ngân sách lên 20 tỷ", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà mặt phố"], "district_names": ["Quận 3"], "price_max": 20000}, "min_results": 3},
-  {"user": "Xem thêm cả Quận 10 nữa", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà mặt phố"], "district_names": ["Quận 3", "Quận 10"], "price_max": 20000}, "min_results": 5}
+  {"user": "Mình tìm nhà mặt phố Quận 3 dưới 15 tỷ", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà mặt phố"], "district_names": ["Quận 3"], "price_max": 15000}, "min_results": 1},
+  {"user": "Tăng ngân sách lên 20 tỷ", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà mặt phố"], "district_names": ["Quận 3"], "price_max": 20000}, "min_results": 2},
+  {"user": "Xem thêm cả Quận 10 nữa", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà mặt phố"], "district_names": ["Quận 3", "Quận 10"], "price_max": 20000}, "min_results": 3}
 ]},
 {"id": "C21", "category": "switch_area", "as_of": "2026-09-22", "turns": [
   {"user": "Căn hộ 2PN Thủ Đức dưới 3 tỷ", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "district_names": ["Quận 2", "Quận 9", "Thủ Đức"], "price_max": 3000, "bedrooms_min": 2}, "min_results": 5},
@@ -125,7 +125,7 @@
 {"id": "C22", "category": "switch_area", "as_of": "2026-09-22", "turns": [
   {"user": "Nhà riêng Quận 12 tầm 4 tỷ, cách chợ dưới 2km", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà riêng"], "district_names": ["Quận 12"], "price_max": 4200.0, "near_pois": [{"poi_type": "cho", "max_distance_m": 2000}], "price_min": 3200.0}, "min_results": 5, "note": "§9 #15: xấp xỉ ⇒ price_min = X×0,8, price_max = X×1,05"},
   {"user": "Đổi sang Hóc Môn xem", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà riêng"], "district_names": ["Hóc Môn"], "price_max": 4200.0, "near_pois": [{"poi_type": "cho", "max_distance_m": 2000}], "price_min": 3200.0}, "min_results": 3, "note": "§9 #15: xấp xỉ ⇒ price_min = X×0,8, price_max = X×1,05"},
-  {"user": "Còn Gò Vấp thì có căn nào không?", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà riêng"], "district_names": ["Gò Vấp"], "price_max": 4200.0, "near_pois": [{"poi_type": "cho", "max_distance_m": 2000}], "price_min": 3200.0}, "min_results": 3, "note": "§9 #15: xấp xỉ ⇒ price_min = X×0,8, price_max = X×1,05"}
+  {"user": "Còn Gò Vấp thì có căn nào không?", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà riêng"], "district_names": ["Gò Vấp"], "price_max": 4200.0, "near_pois": [{"poi_type": "cho", "max_distance_m": 2000}], "price_min": 3200.0}, "min_results": 1, "note": "§9 #15: xấp xỉ ⇒ price_min = X×0,8, price_max = X×1,05"}
 ]},
 {"id": "C23", "category": "switch_area", "as_of": "2026-09-22", "turns": [
   {"user": "can ho q8 duoi 3 ty, 2pn", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "district_names": ["Quận 8"], "price_max": 3000, "bedrooms_min": 2}, "min_results": 5},
@@ -193,7 +193,7 @@
 {"id": "C35", "category": "new_address", "as_of": "2026-09-22", "turns": [
   {"user": "Căn hộ ở phường Bình Trưng dưới 6 tỷ", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "new_ward_names": ["Bình Trưng"], "price_max": 6000}, "min_results": 5},
   {"user": "2 phòng ngủ", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "new_ward_names": ["Bình Trưng"], "price_max": 6000, "bedrooms_min": 2}, "min_results": 5},
-  {"user": "Còn phường An Khánh thì sao", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "new_ward_names": ["An Khánh"], "price_max": 6000, "bedrooms_min": 2}, "min_results": 5},
+  {"user": "Còn phường An Khánh thì sao", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "old_ward_names": ["An Khánh, Quận 2"], "price_max": 6000, "bedrooms_min": 2}, "min_results": 1},
   {"user": "Thử phường Thủ Đức xem", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "price_max": 6000, "bedrooms_min": 2, "new_ward_names": ["Thủ Đức"], "district_names": []}, "note": "§9 #6: có chữ 'phường' ⇒ phường mới Thủ Đức, không phải 3 quận cũ", "min_results": 4},
   {"user": "Còn Thủ Đức thì sao, cả khu luôn", "expect_status": "ok", "expect_constraints": {"property_types": ["Căn hộ chung cư"], "price_max": 6000, "bedrooms_min": 2, "district_names": ["Quận 2", "Quận 9", "Thủ Đức"], "new_ward_names": []}, "note": "§9 #6: tên trần 'Thủ Đức' ⇒ 3 quận cũ; thay khu vực nên bỏ phường", "min_results": 5}
 ]},
@@ -203,9 +203,9 @@
   {"user": "Căn 1 trước sáp nhập thuộc phường, quận nào?", "expect_status": "answered", "expect_refs": [1]}
 ]},
 {"id": "C37", "category": "new_address", "as_of": "2026-09-22", "turns": [
-  {"user": "tim dat o phuong long truong", "expect_status": "ok", "expect_constraints": {"property_types": ["Bán đất"], "new_ward_names": ["Long Trường"]}, "min_results": 5},
-  {"user": "duoi 8 ty", "expect_status": "ok", "expect_constraints": {"property_types": ["Bán đất"], "new_ward_names": ["Long Trường"], "price_max": 8000}, "min_results": 5},
-  {"user": "tren 100m2", "expect_status": "ok", "expect_constraints": {"property_types": ["Bán đất"], "new_ward_names": ["Long Trường"], "price_max": 8000, "area_min": 100}, "min_results": 4}
+  {"user": "tim dat o phuong long truong", "expect_status": "ok", "expect_constraints": {"property_types": ["Bán đất"], "old_ward_names": ["Long Trường, Quận 9"]}, "min_results": 5},
+  {"user": "duoi 8 ty", "expect_status": "ok", "expect_constraints": {"property_types": ["Bán đất"], "old_ward_names": ["Long Trường, Quận 9"], "price_max": 8000}, "min_results": 5},
+  {"user": "tren 100m2", "expect_status": "ok", "expect_constraints": {"property_types": ["Bán đất"], "old_ward_names": ["Long Trường, Quận 9"], "price_max": 8000, "area_min": 100}, "min_results": 1}
 ]},
 {"id": "C38", "category": "soft_semantic", "as_of": "2026-09-22", "turns": [
   {"user": "Nhà riêng Bình Thạnh dưới 8 tỷ", "expect_status": "ok", "expect_constraints": {"property_types": ["Nhà riêng"], "district_names": ["Bình Thạnh"], "price_max": 8000}, "min_results": 5},

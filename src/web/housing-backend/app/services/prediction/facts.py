@@ -3,13 +3,9 @@
 LLM chỉ gán chủ đề; số liệu lấy từ PriceEstimate, metrics.json và state, không suy diễn thêm.
 """
 
+from app.services.address import DISTRICT_NAMES
 from app.services.assistant_text import PREDICTION_TOPICS
-from app.services.prediction.constants import (
-    DISTRICT_NAMES,
-    FIELD_LABELS,
-    PROPERTY_PHRASES,
-    SOURCE_NOTES,
-)
+from app.services.prediction.constants import FIELD_LABELS, PROPERTY_PHRASES, SOURCE_NOTES
 from app.services.prediction.predictor import (
     FEATURES,
     TREE_PERCENTILES,

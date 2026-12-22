@@ -6,7 +6,8 @@ Lọc cứng luôn chạy trong SQL trước khi sắp xếp, nên điều kiệ
 
 import logging
 import math
-import re
+from collections import defaultdict
+from collections.abc import Sequence
 from datetime import date
 from typing import Any
 
@@ -14,9 +15,10 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.services.embedding import EmbeddingClient
-from app.services.formatting import format_price
+from app.services.formatting import format_price, round_price
 from app.services.places import PlaceResolver
 from app.services.recommendation.schemas import (
+    AREA_FIELDS,
     POI_NAMES,
     ListingHit,
     RelaxOption,
@@ -31,13 +33,10 @@ CANDIDATE_LIMIT = 50          # lấy dư để còn đủ 5 tin sau khi gộp t
 RERANK_TOP_N = 20
 RERANK_SNIPPET_CHARS = 500
 EARTH_RADIUS_M = 6_371_000     # bán kính Trái Đất để đổi độ lệch tọa độ ra mét
+REPOST_KEY = ("property_type", "price", "area", "bedrooms")
 REPOST_DISTANCE_M = 30        # hai tin cùng khóa, cách nhau < 30 m coi là một tin đăng lại
 RELAX_BUDGET_FACTOR = 1.2     # phương án nới: tăng ngân sách 20%
 LEXICAL_BOOST = 0.10          # mỗi cụm sở thích có trong tiêu đề/mô tả cộng vào điểm (spec 9 #20)
-# "Thủ Đức" là TP Thủ Đức = 3 quận cũ của batdongsan (theo alias, không phụ thuộc ID).
-# Chỉ mở rộng khi người dùng nói "Thủ Đức"; nói "Quận 2"/"Quận 9" thì chỉ quận đó.
-THU_DUC_ALIAS = "thu-duc"
-THU_DUC_ALIASES = ("quan-2", "quan-9", "thu-duc")
 POI_DISTANCE_COLUMNS = {  # poi_type -> cột khoảng cách tới POI gần nhất
     "truong_hoc": "nearest_school_m", "benh_vien": "nearest_hospital_m",
     "cho": "nearest_market_m",
@@ -57,17 +56,14 @@ DETAIL_COLUMNS = """
     f.nearest_school_name, f.nearest_school_m, f.nearest_hospital_name, f.nearest_hospital_m,
     f.nearest_market_name, f.nearest_market_m
 """
-FULL_NAME_SQL = "concat_ws(' ', nullif(prefix, ''), name)"  # "Quận 7", "Phường Tân Phong"
-AREA_MATCH_SQL = f"""
-    SELECT id, alias FROM {{table}}
-     WHERE province_id = (SELECT id FROM {{provinces}} WHERE code = 'SG')
-       AND (lower(unaccent(name)) = lower(unaccent(:name))
-            OR lower(unaccent({FULL_NAME_SQL})) = lower(unaccent(:name)))
-"""
 
 
-def _to_hit(row: dict, position: int, as_of: date, constraints: SearchConstraints) -> ListingHit:
-    """Dòng SQL -> ListingHit (khoảng cách tới POI gần nhất mỗi loại, vị trí, ngày còn lại)."""
+def _to_hit(
+    row: dict, position: int, as_of: date, constraints: SearchConstraints, check_expiry: bool = True
+) -> ListingHit:
+    """Dòng SQL -> ListingHit (khoảng cách tới POI gần nhất mỗi loại, vị trí, ngày còn lại).
+
+    Tắt kiểm tra hết hạn thì days_left = None: giao diện không gắn nhãn hết hạn."""
     distances = {poi_type: row[column] for poi_type, column in POI_DISTANCE_COLUMNS.items()
                  if row[column] is not None}
     fields = {k: row[k] for k in ListingHit.model_fields if k in row}
@@ -77,7 +73,7 @@ def _to_hit(row: dict, position: int, as_of: date, constraints: SearchConstraint
     return ListingHit(
         **fields, poi_distances=distances, position=position, coords_reliable=reliable,
         place_distances={p.name: row[f"place_{i}"] for i, p in enumerate(constraints.near_places)},
-        days_left=(expired - as_of).days if expired else None,
+        days_left=(expired - as_of).days if expired and check_expiry else None,
     )
 
 
@@ -96,9 +92,15 @@ def boost_lexical(candidates: list[dict], soft_query: str | None) -> list[dict]:
     return sorted(candidates, key=adjusted_score, reverse=True)
 
 
-def _filters(constraints: SearchConstraints, as_of: date) -> tuple[str, dict]:
-    """WHERE cho điều kiện cứng + tin còn hiệu lực tại as_of; mọi giá trị qua placeholder."""
-    clauses = ["l.expired_at >= :as_of", "l.posted_at <= :as_of"]
+def _filters(
+    constraints: SearchConstraints, as_of: date, check_expiry: bool = True
+) -> tuple[str, dict]:
+    """WHERE cho điều kiện cứng + tin còn hiệu lực tại as_of; mọi giá trị qua placeholder.
+
+    check_expiry=False: không loại tin đã hết hạn (dữ liệu crawl cũ, chưa cào tin mới)."""
+    clauses = ["l.posted_at <= :as_of"]
+    if check_expiry:
+        clauses.insert(0, "l.expired_at >= :as_of")
     params: dict[str, Any] = {"as_of": as_of}
     for column, operator, key in (
         ("price", ">=", "price_min"), ("price", "<=", "price_max"),
@@ -112,10 +114,14 @@ def _filters(constraints: SearchConstraints, as_of: date) -> tuple[str, dict]:
     if constraints.property_types:
         clauses.append("l.property_type = ANY(:property_types)")
         params["property_types"] = constraints.property_types
+    old_areas = []  # quận cũ HOẶC phường cũ: "phường 14 quận 10 và quận 3"
+    for field, column in (("district_ids", "old_district_id"), ("old_ward_ids", "old_ward_id")):
+        if values := getattr(constraints, field):
+            old_areas.append(f"l.{column} = ANY(:{field})")
+            params[field] = values
+    if old_areas:
+        clauses.append(f"({' OR '.join(old_areas)})")
     # Có cả quận cũ và phường mới thì tin phải thỏa cả hai (AND, spec 9.6)
-    if constraints.district_ids:
-        clauses.append("l.old_district_id = ANY(:district_ids)")
-        params["district_ids"] = constraints.district_ids
     if constraints.new_ward_ids:
         clauses.append("l.new_ward_id = ANY(:new_ward_ids)")
         params["new_ward_ids"] = constraints.new_ward_ids
@@ -136,69 +142,19 @@ class HybridSearch:
     """Mọi truy vấn DB của mode recommendation. Giá trị người dùng luôn qua placeholder."""
 
     def __init__(
-        self, session: AsyncSession, client: EmbeddingClient, rerank_enabled: bool = False
+        self, session: AsyncSession, client: EmbeddingClient, rerank_enabled: bool = False,
+        check_expiry: bool = True,
     ):
         self.session = session
         self.client = client
         self.rerank_enabled = rerank_enabled
-
-    async def resolve_areas(
-        self, district_names: list[str], new_ward_names: list[str]
-    ) -> tuple[list[int], list[int], list[str]]:
-        """Tên khu vực -> (district_ids, new_ward_ids, tên không tra được); bỏ qua hoa/thường."""
-        district_ids, ward_ids, unknown = [], [], []
-        for names, table, ids in (
-            (district_names, "districts_old", district_ids),
-            (new_ward_names, "wards_new", ward_ids),
-        ):
-            for raw_name in names:
-                # "Q7", "q.7", "quận 7" -> "Quận 7"; "TP Thủ Đức" -> "Thủ Đức"
-                name = re.sub(
-                    r"^(?:q\.?|quận)\s*(\d+)$", r"Quận \1", raw_name.strip(), flags=re.IGNORECASE
-                )
-                name = re.sub(r"^(?:tp\.?|thành phố)\s+", "", name, flags=re.IGNORECASE)
-                rows = (await self.session.execute(
-                    text(AREA_MATCH_SQL.format(
-                        table=table, provinces="provinces_" + table.rsplit("_", 1)[1]
-                    )), {"name": name}
-                )).all()
-                if not rows:
-                    unknown.append(raw_name)
-                elif table == "districts_old" and rows[0].alias == THU_DUC_ALIAS:
-                    ids.extend((await self.session.execute(
-                        text("SELECT id FROM districts_old WHERE alias = ANY(:aliases)"),
-                        {"aliases": list(THU_DUC_ALIASES)},
-                    )).scalars())
-                else:
-                    ids.extend(row.id for row in rows)
-        return sorted(set(district_ids)), sorted(set(ward_ids)), unknown
-
-    async def known_areas(self) -> tuple[list[str], list[str]]:
-        """(tên phường/xã mới, tên đầy đủ quận/huyện cũ) của TP.HCM, để code tìm tên trong câu."""
-        wards = await self.session.execute(
-            text("SELECT name FROM wards_new WHERE province_id ="
-                 " (SELECT id FROM provinces_new WHERE code = 'SG')"))
-        districts = await self.session.execute(text(
-            f"SELECT {FULL_NAME_SQL} FROM districts_old"
-            " WHERE province_id = (SELECT id FROM provinces_old WHERE code = 'SG')"))
-        return list(wards.scalars()), list(districts.scalars())
-
-    async def area_names(self, constraints: SearchConstraints) -> list[str]:
-        """Tên đầy đủ các khu vực đang chọn (để LLM và câu trả lời hiển thị, không phải ID)."""
-        rows = await self.session.execute(
-            text(
-                f"SELECT {FULL_NAME_SQL} FROM districts_old WHERE id = ANY(:district_ids)"
-                f" UNION ALL SELECT {FULL_NAME_SQL} FROM wards_new WHERE id = ANY(:ward_ids)"
-            ),
-            {"district_ids": constraints.district_ids, "ward_ids": constraints.new_ward_ids},
-        )
-        return list(rows.scalars())
+        self.check_expiry = check_expiry
 
     async def search(
-        self, constraints: SearchConstraints, as_of: date
+        self, constraints: SearchConstraints, as_of: date, areas: Sequence[str] = ()
     ) -> tuple[list[ListingHit], bool]:
-        """Top 5 tin thỏa điều kiện cứng; trả (tin, degraded)."""
-        query = await self._query_text(constraints)
+        """Top 5 tin thỏa điều kiện cứng; trả (tin, degraded). `areas`: tên khu vực để embed."""
+        query = self._query_text(constraints, areas)
         vector = await self._embed_or_none(query)
         rows = await self._rank_sql(constraints, as_of, vector)
         candidates = boost_lexical(rows, constraints.soft_query)
@@ -207,7 +163,8 @@ class HybridSearch:
             candidates, reranked = await self._rerank(query, candidates)
             degraded = not reranked
         top = group_reposts(candidates)[:TOP_K]
-        return [_to_hit(r, i, as_of, constraints) for i, r in enumerate(top, 1)], degraded
+        hits = [_to_hit(r, i, as_of, constraints, self.check_expiry) for i, r in enumerate(top, 1)]
+        return hits, degraded
 
     async def relax_options(
         self, constraints: SearchConstraints, as_of: date
@@ -215,21 +172,25 @@ class HybridSearch:
         """Số tin (sau khi gộp tin đăng lại) khi nới ĐÚNG MỘT điều kiện; chỉ phương án có tin."""
         result = []
         for field, description, relaxed in relaxed_variants(constraints):
-            where, params = _filters(relaxed, as_of)
-            rows = (await self.session.execute(
-                text(
-                    "SELECT l.listing_id, l.property_type, l.price, l.area, l.bedrooms,"
-                    " l.latitude, l.longitude, l.posted_at FROM listings l"
-                    f" WHERE {where} ORDER BY l.posted_at DESC, l.listing_id"
-                ),
-                params,
-            )).mappings().all()
-            if count := len(group_reposts([dict(row) for row in rows])):
+            if count := await self.count(relaxed, as_of):
                 result.append(
                     RelaxOption(field=field, description=description, result_count=count,
-                                message=description)
+                                message=f"{description}, tìm luôn")  # bấm là tìm ngay
                 )
         return result
+
+    async def count(self, constraints: SearchConstraints, as_of: date) -> int:
+        """Số tin thỏa điều kiện cứng (đã gộp tin đăng lại), không cần embedding."""
+        where, params = _filters(constraints, as_of, self.check_expiry)
+        rows = (await self.session.execute(
+            text(
+                "SELECT l.listing_id, l.property_type, l.price, l.area, l.bedrooms,"
+                " l.latitude, l.longitude, l.posted_at FROM listings l"
+                f" WHERE {where} ORDER BY l.posted_at DESC, l.listing_id"
+            ),
+            params,
+        )).mappings().all()
+        return len(group_reposts([dict(row) for row in rows]))
 
     async def fetch_details(self, listing_ids: list[str]) -> list[dict]:
         """Dữ liệu đầy đủ của các tin (cho ask_detail/compare), giữ đúng thứ tự listing_ids."""
@@ -256,7 +217,7 @@ class HybridSearch:
         self, constraints: SearchConstraints, as_of: date, vector: list[float] | None
     ) -> list[dict]:
         """Lọc cứng trong SQL rồi sắp theo khoảng cách vector (hoặc ngày đăng khi không có)."""
-        where, params = _filters(constraints, as_of)
+        where, params = _filters(constraints, as_of, self.check_expiry)
         if vector is None:
             score, order = "NULL::float AS score", "l.posted_at DESC, l.listing_id"
         else:
@@ -291,13 +252,14 @@ class HybridSearch:
         ranked = sorted(zip(scores, range(len(head)), head, strict=True), reverse=True)
         return [c for _, _, c in ranked] + tail, True
 
-    async def _query_text(self, constraints: SearchConstraints) -> str:
+    @staticmethod
+    def _query_text(constraints: SearchConstraints, areas: Sequence[str]) -> str:
         """Câu đem embed: sở thích mềm, không có thì tóm tắt điều kiện."""
         if constraints.soft_query:
             return constraints.soft_query
         parts = [", ".join(constraints.property_types) or "Nhà đất"]
-        if names := await self.area_names(constraints):
-            parts.append("tại " + ", ".join(names))
+        if areas:
+            parts.append("tại " + ", ".join(areas))
         return " ".join(parts)
 
 
@@ -313,22 +275,23 @@ def relaxed_variants(
     variants += [("near_places", text, constraints.model_copy(update={"near_places": places}))
                  for text, places in PlaceResolver.relaxed(constraints.near_places)]
     if constraints.price_max is not None:
-        budget = constraints.price_max * RELAX_BUDGET_FACTOR  # không làm tròn (spec 9.5)
-        variants.append(("price_max", f"tăng ngân sách lên {format_price(budget)}",
-                         constraints.model_copy(update={"price_max": budget})))
+        # Đúng số hiện ra, để bấm vào thì nhận đúng số tin đã hứa
+        budget = {"price_max": round_price(constraints.price_max * RELAX_BUDGET_FACTOR)}
+        if constraints.price_min_derived:  # cận dưới dựng quanh giá cũ: bỏ như merge_constraints
+            budget |= {"price_min": None, "price_min_derived": False}
+        variants.append(("price_max", f"tăng ngân sách lên {format_price(budget['price_max'])}",
+                         constraints.model_copy(update=budget)))
     if constraints.property_types:
         variants.append(("property_types", "bỏ điều kiện loại nhà đất",
                          constraints.model_copy(update={"property_types": []})))
-    if constraints.district_ids or constraints.new_ward_ids:
+    if any(constraints.area_ids):
         variants.append(("location", "mở rộng ra toàn TP.HCM", constraints.model_copy(
-            update={"district_ids": [], "new_ward_ids": []})))
+            update={field: [] for field in AREA_FIELDS})))
     return variants
 
 
 def _is_repost(row: dict, first: dict) -> bool:
-    """Cùng loại/giá/diện tích/phòng ngủ và cách nhau < REPOST_DISTANCE_M."""
-    if any(row[key] != first[key] for key in ("property_type", "price", "area", "bedrooms")):
-        return False
+    """Hai tin cùng khóa (REPOST_KEY) cách nhau < REPOST_DISTANCE_M."""
     if None in (row["latitude"], row["longitude"], first["latitude"], first["longitude"]):
         return False
     # Xấp xỉ phẳng: đủ chính xác ở khoảng cách vài chục mét
@@ -342,10 +305,13 @@ def _is_repost(row: dict, first: dict) -> bool:
 def group_reposts(candidates: list[dict]) -> list[dict]:
     """Gộp tin đăng lại (xem _is_repost) vào tin mới nhất của nhóm."""
     groups: list[list[dict]] = []
+    by_key: dict[tuple, list[list[dict]]] = defaultdict(list)  # đếm cả nghìn tin nên tra theo khóa
     for row in candidates:
-        group = next((g for g in groups if _is_repost(row, g[0])), None)
+        same_key = by_key[tuple(row[key] for key in REPOST_KEY)]
+        group = next((g for g in same_key if _is_repost(row, g[0])), None)
         if group is None:
             groups.append([row])
+            same_key.append(groups[-1])
         else:
             group.append(row)
     result = []

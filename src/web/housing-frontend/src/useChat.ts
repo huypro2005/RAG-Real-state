@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { fetchMap, resetConversation, resetPrediction, sendChat, sendPrediction } from "./api";
-import type { ChatTurnResult, ListingHit, MapFeature, Mode, PredictionTurn } from "./api";
+import type { AddressMode, ChatTurnResult, ListingHit, MapFeature, Mode, PredictionTurn } from "./api";
 
 export interface ChatMessage {
   id: number;
@@ -39,7 +39,7 @@ function saveConversationId(mode: Mode, id: string | null): void {
  * Tin được chọn định danh bằng `listing_id` (không phải `position`): các lượt khác nhau
  * đều có tin số 1–5, chọn thẻ của lượt cũ thì bản đồ chuyển về đúng bộ tin của lượt đó.
  */
-export function useChat(mode: Mode) {
+export function useChat(mode: Mode, addressMode: AddressMode) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(() => loadConversationId(mode));
   const [loading, setLoading] = useState(false);
@@ -96,13 +96,13 @@ export function useChat(mode: Mode) {
       setLoading(true);
       try {
         if (mode === "prediction") {
-          const turn = await sendPrediction(text, conversationId);
+          const turn = await sendPrediction(text, conversationId, addressMode);
           if (generation.current !== current) return;
           remember(turn.conversation_id);
           // answer chứa câu hỏi/hướng dẫn tiếp theo; summary chỉ là dòng tóm tắt trường đã biết
           append({ role: "assistant", text: turn.answer, prediction: turn });
         } else {
-          const result = await sendChat(text, conversationId);
+          const result = await sendChat(text, conversationId, addressMode);
           if (generation.current !== current) return;
           remember(result.conversation_id);
           append({ role: "assistant", text: result.summary, result });
@@ -119,7 +119,7 @@ export function useChat(mode: Mode) {
         if (generation.current === current) setLoading(false);
       }
     },
-    [append, conversationId, mode, remember, showOnMap],
+    [addressMode, append, conversationId, mode, remember, showOnMap],
   );
 
   const reset = useCallback(async () => {

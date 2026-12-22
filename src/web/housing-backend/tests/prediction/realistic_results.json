@@ -10,10 +10,12 @@
    "pn",
    "địa chỉ khu"
   ],
-  "pass": true,
-  "status": "PASS",
-  "goong_unconfirmed": true,
-  "issues": [],
+  "pass": false,
+  "status": "FAIL",
+  "goong_unconfirmed": false,
+  "issues": [
+   "[lần 1] lượt 4 ('ok'): NGOÀI [P10,P90]: GIÁ/M² 104.2 so với [P10,P90] = [47.9, 98.4] (median 72.2, n=296, DB cùng quận+loại+diện tích 0,6-1,6x)"
+  ],
   "warnings": [],
   "runs": [
    {
@@ -21,14 +23,15 @@
      {
       "user": "chào, mình đang tính mua căn hộ ở khu Phú Mỹ Hưng q7, không biết giá khoảng bao nhiêu",
       "reply": {
-       "conversation_id": "1fce7b3d751349d38c154e7ea08968cc",
+       "conversation_id": "8319458cf9b04e8db109249b78b5a3fd",
        "mode": "prediction",
        "status": "collecting",
-       "answer": "Diện tích bao nhiêu m² (từ 10 đến 2.000 m²)?",
+       "answer": "Diện tích bao nhiêu m² (từ 10 đến 2.000 m², vd. 60 hoặc 4x15)?",
        "summary": "căn hộ chung cư · Quận 7",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 7",
+        "ward": null,
         "address": "Phú Mỹ Hưng",
         "area": null,
         "bedrooms": null,
@@ -38,22 +41,24 @@
        "missing": [
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": []
       },
-      "seconds": 3.43,
+      "seconds": 8.0,
       "price_check": null
      },
      {
       "user": "tầm 70 mét vuông",
       "reply": {
-       "conversation_id": "1fce7b3d751349d38c154e7ea08968cc",
+       "conversation_id": "8319458cf9b04e8db109249b78b5a3fd",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "căn hộ chung cư · Quận 7 · 70 m²",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 7",
+        "ward": null,
         "address": "Phú Mỹ Hưng",
         "area": 70.0,
         "bedrooms": null,
@@ -61,15 +66,19 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.19,
+      "seconds": 2.03,
       "price_check": null
      },
      {
       "user": "2pn",
       "reply": {
-       "conversation_id": "1fce7b3d751349d38c154e7ea08968cc",
+       "conversation_id": "8319458cf9b04e8db109249b78b5a3fd",
        "mode": "prediction",
        "status": "ready",
        "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
@@ -77,6 +86,7 @@
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 7",
+        "ward": null,
         "address": "Phú Mỹ Hưng",
         "area": 70.0,
         "bedrooms": 2,
@@ -84,22 +94,26 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.73,
+      "seconds": 1.88,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "1fce7b3d751349d38c154e7ea08968cc",
+       "conversation_id": "8319458cf9b04e8db109249b78b5a3fd",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 70 m² tại Quận 7:\n- Giá/m²: 89.36 triệu VND/m²\n- Tổng giá: 6255.2 triệu VND (khoảng 6.26 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 61.20–103.16 triệu/m², tức 4284.0–7221.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 5.5 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Quận 7 trong dữ liệu huấn luyện (77.8 triệu/m²): cao hơn median 15%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho căn hộ chung cư 70 m² tại Quận 7:\n- Giá/m²: 104.16 triệu VND/m²\n- Tổng giá: 7291.2 triệu VND (khoảng 7.29 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 74.53–135.80 triệu/m², tức 5217.1–9506.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 6.6 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median căn hộ chung cư tại Quận 7 trong dữ liệu huấn luyện (76.5 triệu/m²): cao hơn median 36%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "căn hộ chung cư · Quận 7 · 70 m² · 2 phòng ngủ",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 7",
+        "ward": null,
         "address": "Phú Mỹ Hưng",
         "area": 70.0,
         "bedrooms": 2,
@@ -108,34 +122,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 89.36,
-        "total_price": 6255.2,
-        "price_per_m2_low": 61.2,
-        "price_per_m2_high": 103.16,
-        "distance_to_center_km": 5.5,
-        "district_median_per_m2": 77.78,
+        "price_per_m2": 104.16,
+        "total_price": 7291.2,
+        "price_per_m2_low": 74.53,
+        "price_per_m2_high": 135.8,
+        "schools_1km": 27,
+        "schools_3km": 171,
+        "distance_to_center_km": 6.6,
+        "district_median_per_m2": 76.5,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 2.18,
+      "seconds": 0.72,
       "price_check": {
        "key": [
         "Quận 7",
         "căn hộ chung cư",
         70.0
        ],
-       "price": 89.36,
-       "total": 6255.2,
-       "verdict": "IN",
+       "price": 104.16,
+       "total": 7291.2,
+       "verdict": "OUT",
        "iqr": "False",
        "ref": {
-        "n": 225,
-        "p10": 49.736000000000004,
-        "p25": 57.33,
-        "median": 70.76,
-        "p75": 79.09,
-        "p90": 90.342,
+        "n": 296,
+        "p10": 47.92,
+        "p25": 56.415,
+        "median": 72.19,
+        "p75": 82.0,
+        "p90": 98.41999999999999,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -149,14 +170,16 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 5.5
+       "source": "Goong",
+       "distance": 6.6
       }
      }
     ],
-    "issues": [],
+    "issues": [
+     "lượt 4 ('ok'): NGOÀI [P10,P90]: GIÁ/M² 104.2 so với [P10,P90] = [47.9, 98.4] (median 72.2, n=296, DB cùng quận+loại+diện tích 0,6-1,6x)"
+    ],
     "warnings": [],
-    "conversation_id": "1fce7b3d751349d38c154e7ea08968cc"
+    "conversation_id": "8319458cf9b04e8db109249b78b5a3fd"
    }
   ]
  },
@@ -173,7 +196,7 @@
   ],
   "pass": true,
   "status": "PASS",
-  "goong_unconfirmed": true,
+  "goong_unconfirmed": false,
   "issues": [],
   "warnings": [],
   "runs": [
@@ -182,14 +205,15 @@
      {
       "user": "nhà riêng ở Nguyễn Trãi Q5 khoảng 60m2, ngang 4m, 3 tầng",
       "reply": {
-       "conversation_id": "fb7418eb5e6b4525a6e7d04d6bd95976",
+       "conversation_id": "1173067f63c24a0faf5c10186489536f",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Quận 5 · 60 m² · mặt tiền 4 m · 3 tầng",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 5",
+        "ward": null,
         "address": "Nguyễn Trãi",
         "area": 60.0,
         "bedrooms": null,
@@ -197,22 +221,27 @@
         "floors": 3
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.96,
+      "seconds": 1.87,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "fb7418eb5e6b4525a6e7d04d6bd95976",
+       "conversation_id": "1173067f63c24a0faf5c10186489536f",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 60 m² tại Quận 5:\n- Giá/m²: 129.91 triệu VND/m²\n- Tổng giá: 7794.6 triệu VND (khoảng 7.79 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 44.00–216.67 triệu/m², tức 2640.0–13000.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 4.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Quận 5 trong dữ liệu huấn luyện (188.5 triệu/m²): thấp hơn median 31%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà riêng 60 m² tại Quận 5:\n- Giá/m²: 186.91 triệu VND/m²\n- Tổng giá: 11214.6 triệu VND (khoảng 11.21 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 141.61–213.33 triệu/m², tức 8496.6–12799.8 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 3.1 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà riêng tại Quận 5 trong dữ liệu huấn luyện (202.6 triệu/m²): thấp hơn median 8%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà riêng · Quận 5 · 60 m² · mặt tiền 4 m · 3 tầng",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 5",
+        "ward": null,
         "address": "Nguyễn Trãi",
         "area": 60.0,
         "bedrooms": null,
@@ -221,36 +250,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 129.91,
-        "total_price": 7794.6,
-        "price_per_m2_low": 44.0,
-        "price_per_m2_high": 216.67,
-        "distance_to_center_km": 4.3,
-        "district_median_per_m2": 188.49,
+        "price_per_m2": 186.91,
+        "total_price": 11214.6,
+        "price_per_m2_low": 141.61,
+        "price_per_m2_high": 213.33,
+        "schools_1km": 43,
+        "schools_3km": 428,
+        "distance_to_center_km": 3.1,
+        "district_median_per_m2": 202.59,
         "median_by_type": true,
-        "warnings": [
-         "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
-        ]
-       }
+        "warnings": []
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 1.29,
+      "seconds": 0.5,
       "price_check": {
        "key": [
         "Quận 5",
         "nhà riêng",
         60.0
        ],
-       "price": 129.91,
-       "total": 7794.6,
+       "price": 186.91,
+       "total": 11214.6,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 11,
-        "p10": 95.16,
-        "p25": 124.63,
-        "median": 161.9,
-        "p75": 203.29500000000002,
-        "p90": 244.32,
+        "n": 42,
+        "p10": 126.706,
+        "p25": 149.3775,
+        "median": 187.41000000000003,
+        "p75": 227.7775,
+        "p90": 259.946,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -264,21 +298,22 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 4.3
+       "source": "Goong",
+       "distance": 3.1
       }
      },
      {
       "user": "sao giá này cao vậy",
       "reply": {
-       "conversation_id": "fb7418eb5e6b4525a6e7d04d6bd95976",
+       "conversation_id": "1173067f63c24a0faf5c10186489536f",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 60 m² tại Quận 5:\n- Giá/m²: 129.91 triệu VND/m²\n- Tổng giá: 7794.6 triệu VND (khoảng 7.79 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 44.00–216.67 triệu/m², tức 2640.0–13000.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 4.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Quận 5 trong dữ liệu huấn luyện (188.5 triệu/m²): thấp hơn median 31%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Mô hình cho 186.91 triệu/m² từ 11 đặc trưng; nó không tách riêng phần đóng góp của từng yếu tố, các số liệu liên quan là:\n- Cách trung tâm (Nhà thờ Đức Bà): 3.1 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà riêng tại Quận 5 trong dữ liệu huấn luyện (202.6 triệu/m²): thấp hơn median 8%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.",
        "summary": "nhà riêng · Quận 5 · 60 m² · mặt tiền 4 m · 3 tầng",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 5",
+        "ward": null,
         "address": "Nguyễn Trãi",
         "area": 60.0,
         "bedrooms": null,
@@ -287,57 +322,30 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 129.91,
-        "total_price": 7794.6,
-        "price_per_m2_low": 44.0,
-        "price_per_m2_high": 216.67,
-        "distance_to_center_km": 4.3,
-        "district_median_per_m2": 188.49,
+        "price_per_m2": 186.91,
+        "total_price": 11214.6,
+        "price_per_m2_low": 141.61,
+        "price_per_m2_high": 213.33,
+        "schools_1km": 43,
+        "schools_3km": 428,
+        "distance_to_center_km": 3.1,
+        "district_median_per_m2": 202.59,
         "median_by_type": true,
-        "warnings": [
-         "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
-        ]
-       }
-      },
-      "seconds": 2.05,
-      "price_check": {
-       "key": [
-        "Quận 5",
-        "nhà riêng",
-        60.0
-       ],
-       "price": 129.91,
-       "total": 7794.6,
-       "verdict": "IN",
-       "iqr": "True",
-       "ref": {
-        "n": 11,
-        "p10": 95.16,
-        "p25": 124.63,
-        "median": 161.9,
-        "p75": 203.29500000000002,
-        "p90": 244.32,
-        "source": "DB",
-        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
-        "csv": {
-         "n": 42,
-         "p10": 68.56300000000002,
-         "p25": 151.96,
-         "median": 221.62,
-         "p75": 237.5,
-         "p90": 271.6,
-         "source": "csv",
-         "note": "csv cùng diện tích"
-        }
+        "warnings": []
        },
-       "source": "tâm quận",
-       "distance": 4.3
-      }
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
+      },
+      "seconds": 1.92,
+      "price_check": null
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "fb7418eb5e6b4525a6e7d04d6bd95976"
+    "conversation_id": "1173067f63c24a0faf5c10186489536f"
    }
   ]
  },
@@ -352,7 +360,7 @@
   ],
   "pass": true,
   "status": "PASS",
-  "goong_unconfirmed": true,
+  "goong_unconfirmed": false,
   "issues": [],
   "warnings": [],
   "runs": [
@@ -361,61 +369,72 @@
      {
       "user": "toi can dinh gia biet thu thao dien quan 2 dien tich 250 met vuong",
       "reply": {
-       "conversation_id": "21744aa64945489998b82eda6a09ff1f",
+       "conversation_id": "466583ec645049588c2df02f1337012d",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà biệt thự, liền kề · Quận 2 · 250 m²",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Quận 2",
-        "address": "Thảo Điền",
+        "ward": "Phường Thảo Điền",
+        "address": "Quận 2",
         "area": 250.0,
         "bedrooms": null,
         "frontage": null,
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.53,
+      "seconds": 1.99,
       "price_check": null
      },
      {
       "user": "4 tang, 5 phong ngu",
       "reply": {
-       "conversation_id": "21744aa64945489998b82eda6a09ff1f",
+       "conversation_id": "466583ec645049588c2df02f1337012d",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
+       "answer": "Mặt tiền rộng bao nhiêu mét? (mô hình dùng mặt tiền để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà biệt thự, liền kề · Quận 2 · 250 m² · 5 phòng ngủ · 4 tầng",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Quận 2",
-        "address": "Thảo Điền",
+        "ward": "Phường Thảo Điền",
+        "address": "Quận 2",
         "area": 250.0,
         "bedrooms": 5,
         "frontage": null,
         "floors": 4
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.38,
+      "seconds": 1.87,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "21744aa64945489998b82eda6a09ff1f",
+       "conversation_id": "466583ec645049588c2df02f1337012d",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà biệt thự/liền kề 250 m² tại Quận 2:\n- Giá/m²: 254.39 triệu VND/m²\n- Tổng giá: 63597.5 triệu VND (khoảng 63.60 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 135.26–430.00 triệu/m², tức 33815.0–107500.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 5.8 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà biệt thự/liền kề tại Quận 2 trong dữ liệu huấn luyện (234.4 triệu/m²): cao hơn median 9%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà biệt thự/liền kề 250 m² tại Quận 2:\n- Giá/m²: 205.46 triệu VND/m²\n- Tổng giá: 51365.0 triệu VND (khoảng 51.37 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 183.17–257.37 triệu/m², tức 45792.5–64342.5 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 4.7 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà biệt thự/liền kề tại Quận 2 trong dữ liệu huấn luyện (239.3 triệu/m²): thấp hơn median 14%\n- Chưa có mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà biệt thự, liền kề · Quận 2 · 250 m² · 5 phòng ngủ · 4 tầng",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Quận 2",
-        "address": "Thảo Điền",
+        "ward": "Phường Thảo Điền",
+        "address": "Quận 2",
         "area": 250.0,
         "bedrooms": 5,
         "frontage": null,
@@ -423,36 +442,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 254.39,
-        "total_price": 63597.5,
-        "price_per_m2_low": 135.26,
-        "price_per_m2_high": 430.0,
-        "distance_to_center_km": 5.8,
-        "district_median_per_m2": 234.42,
+        "price_per_m2": 205.46,
+        "total_price": 51365.0,
+        "price_per_m2_low": 183.17,
+        "price_per_m2_high": 257.37,
+        "schools_1km": 31,
+        "schools_3km": 192,
+        "distance_to_center_km": 4.7,
+        "district_median_per_m2": 239.26,
         "median_by_type": true,
-        "warnings": [
-         "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
-        ]
-       }
+        "warnings": []
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 1.12,
+      "seconds": 0.41,
       "price_check": {
        "key": [
         "Quận 2",
         "nhà biệt thự, liền kề",
         250.0
        ],
-       "price": 254.39,
-       "total": 63597.5,
+       "price": 205.46,
+       "total": 51365.0,
        "verdict": "IN",
-       "iqr": "True",
+       "iqr": "False",
        "ref": {
-        "n": 52,
-        "p10": 165.84799999999998,
-        "p25": 226.8225,
-        "median": 264.78999999999996,
-        "p75": 335.3375,
-        "p90": 378.29,
+        "n": 118,
+        "p10": 163.637,
+        "p25": 207.26,
+        "median": 257.63,
+        "p75": 352.8425,
+        "p90": 420.78799999999995,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -466,14 +490,14 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 5.8
+       "source": "Goong",
+       "distance": 4.7
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "21744aa64945489998b82eda6a09ff1f"
+    "conversation_id": "466583ec645049588c2df02f1337012d"
    }
   ]
  },
@@ -497,15 +521,16 @@
      {
       "user": "e có cái nhà mặt tiền đường 3/2 q10 ngang 5m dài 20m, định bán",
       "reply": {
-       "conversation_id": "c0bac1d1ecee47c28afc70a338379efb",
+       "conversation_id": "4e43ac92b00e42d88bed924d2f155303",
        "mode": "prediction",
        "status": "collecting",
-       "answer": "Diện tích bao nhiêu m² (từ 10 đến 2.000 m²)?",
+       "answer": "Diện tích bao nhiêu m² (từ 10 đến 2.000 m², vd. 60 hoặc 4x15)?",
        "summary": "nhà mặt phố · Quận 10 · mặt tiền 5 m",
        "fields": {
         "property_type": "nhà mặt phố",
         "district": "Quận 10",
-        "address": "3/2",
+        "ward": null,
+        "address": "đường 3/2",
         "area": null,
         "bedrooms": null,
         "frontage": 5.0,
@@ -514,46 +539,53 @@
        "missing": [
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": []
       },
-      "seconds": 1.52,
+      "seconds": 1.75,
       "price_check": null
      },
      {
       "user": "diện tích 100m2",
       "reply": {
-       "conversation_id": "c0bac1d1ecee47c28afc70a338379efb",
+       "conversation_id": "4e43ac92b00e42d88bed924d2f155303",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà mặt phố · Quận 10 · 100 m² · mặt tiền 5 m",
        "fields": {
         "property_type": "nhà mặt phố",
         "district": "Quận 10",
-        "address": "3/2",
+        "ward": null,
+        "address": "đường 3/2",
         "area": 100.0,
         "bedrooms": null,
         "frontage": 5.0,
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.39,
+      "seconds": 1.91,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "c0bac1d1ecee47c28afc70a338379efb",
+       "conversation_id": "4e43ac92b00e42d88bed924d2f155303",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà mặt phố 100 m² tại Quận 10:\n- Giá/m²: 283.91 triệu VND/m²\n- Tổng giá: 28391.0 triệu VND (khoảng 28.39 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 207.50–367.35 triệu/m², tức 20750.0–36735.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 3.4 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà mặt phố tại Quận 10 trong dữ liệu huấn luyện (309.5 triệu/m²): thấp hơn median 8%\n- Chưa có phòng ngủ, số tầng nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà mặt phố 100 m² tại Quận 10:\n- Giá/m²: 331.32 triệu VND/m²\n- Tổng giá: 33132.0 triệu VND (khoảng 33.13 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 216.98–490.65 triệu/m², tức 21698.0–49065.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 2.2 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà mặt phố tại Quận 10 trong dữ liệu huấn luyện (322.1 triệu/m²): xấp xỉ median\n- Chưa có số tầng, phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà mặt phố · Quận 10 · 100 m² · mặt tiền 5 m",
        "fields": {
         "property_type": "nhà mặt phố",
         "district": "Quận 10",
-        "address": "3/2",
+        "ward": null,
+        "address": "đường 3/2",
         "area": 100.0,
         "bedrooms": null,
         "frontage": 5.0,
@@ -561,34 +593,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 283.91,
-        "total_price": 28391.0,
-        "price_per_m2_low": 207.5,
-        "price_per_m2_high": 367.35,
-        "distance_to_center_km": 3.4,
-        "district_median_per_m2": 309.54,
+        "price_per_m2": 331.32,
+        "total_price": 33132.0,
+        "price_per_m2_low": 216.98,
+        "price_per_m2_high": 490.65,
+        "schools_1km": 68,
+        "schools_3km": 495,
+        "distance_to_center_km": 2.2,
+        "district_median_per_m2": 322.05,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 1.4,
+      "seconds": 0.7,
       "price_check": {
        "key": [
         "Quận 10",
         "nhà mặt phố",
         100.0
        ],
-       "price": 283.91,
-       "total": 28391.0,
+       "price": 331.32,
+       "total": 33132.0,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 38,
-        "p10": 230.58700000000002,
-        "p25": 281.78499999999997,
-        "median": 347.06,
-        "p75": 454.54,
-        "p90": 486.59000000000003,
+        "n": 114,
+        "p10": 206.92700000000002,
+        "p25": 254.72750000000002,
+        "median": 328.055,
+        "p75": 416.84749999999997,
+        "p90": 488.91,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -602,14 +641,14 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 3.4
+       "source": "Goong",
+       "distance": 2.2
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "c0bac1d1ecee47c28afc70a338379efb"
+    "conversation_id": "4e43ac92b00e42d88bed924d2f155303"
    }
   ]
  },
@@ -634,14 +673,15 @@
      {
       "user": "dat nen cu chi 500m2",
       "reply": {
-       "conversation_id": "077408de475240158e46ffc05c706822",
+       "conversation_id": "d966fc75b51147889f6431bc9ca8d441",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm mặt tiền để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Mặt tiền rộng bao nhiêu mét? (mô hình dùng mặt tiền để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "bán đất · Củ Chi · 500 m²",
        "fields": {
         "property_type": "bán đất",
         "district": "Củ Chi",
+        "ward": null,
         "address": "Củ Chi",
         "area": 500.0,
         "bedrooms": null,
@@ -649,22 +689,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.62,
+      "seconds": 1.88,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "077408de475240158e46ffc05c706822",
+       "conversation_id": "d966fc75b51147889f6431bc9ca8d441",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho lô đất 500 m² tại Củ Chi:\n- Giá/m²: 6.67 triệu VND/m²\n- Tổng giá: 3335.0 triệu VND (khoảng 3.33 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 3.41–12.50 triệu/m², tức 1705.0–6250.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 31.7 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median lô đất tại Củ Chi trong dữ liệu huấn luyện (9.6 triệu/m²): thấp hơn median 31%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho lô đất 500 m² tại Củ Chi:\n- Giá/m²: 3.34 triệu VND/m²\n- Tổng giá: 1670.0 triệu VND (khoảng 1.67 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 2.18–8.38 triệu/m², tức 1090.0–4190.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 31.4 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median lô đất tại Củ Chi trong dữ liệu huấn luyện (11.6 triệu/m²): thấp hơn median 71%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "bán đất · Củ Chi · 500 m²",
        "fields": {
         "property_type": "bán đất",
         "district": "Củ Chi",
+        "ward": null,
         "address": "Củ Chi",
         "area": 500.0,
         "bedrooms": null,
@@ -673,36 +718,43 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 6.67,
-        "total_price": 3335.0,
-        "price_per_m2_low": 3.41,
-        "price_per_m2_high": 12.5,
-        "distance_to_center_km": 31.7,
-        "district_median_per_m2": 9.62,
+        "price_per_m2": 3.34,
+        "total_price": 1670.0,
+        "price_per_m2_low": 2.18,
+        "price_per_m2_high": 8.38,
+        "schools_1km": 3,
+        "schools_3km": 27,
+        "distance_to_center_km": 31.4,
+        "district_median_per_m2": 11.57,
         "median_by_type": true,
         "warnings": [
          "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
         ]
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.02,
+      "seconds": 0.15,
       "price_check": {
        "key": [
         "Củ Chi",
         "bán đất",
         500.0
        ],
-       "price": 6.67,
-       "total": 3335.0,
+       "price": 3.34,
+       "total": 1670.0,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 28,
-        "p10": 2.726,
-        "p25": 4.1125,
-        "median": 6.965,
-        "p75": 8.997499999999999,
-        "p90": 13.828000000000001,
+        "n": 85,
+        "p10": 1.926,
+        "p25": 3.04,
+        "median": 6.82,
+        "p75": 9.81,
+        "p90": 15.104000000000008,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -717,145 +769,97 @@
         }
        },
        "source": "tâm quận",
-       "distance": 31.7
+       "distance": 31.4
       }
      },
      {
       "user": "neu mat tien 10m thi gia sao",
       "reply": {
-       "conversation_id": "077408de475240158e46ffc05c706822",
+       "conversation_id": "d966fc75b51147889f6431bc9ca8d441",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Bạn vừa đổi mặt tiền chưa có → 10. Giá/m² trước → sau: 6.67 → 6.65 triệu; tổng giá: 3335.0 → 3325.0 triệu VND.\nƯớc tính cho lô đất 500 m² tại Củ Chi:\n- Giá/m²: 6.65 triệu VND/m²\n- Tổng giá: 3325.0 triệu VND (khoảng 3.33 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 3.41–12.50 triệu/m², tức 1705.0–6250.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 31.7 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median lô đất tại Củ Chi trong dữ liệu huấn luyện (9.6 triệu/m²): thấp hơn median 31%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
-       "summary": "bán đất · Củ Chi · 500 m² · mặt tiền 10 m",
+       "answer": "Nếu bạn đổi mặt tiền chưa có → 10. Giá/m² trước → sau: 3.34 → 3.40 triệu; tổng giá: 1670.0 → 1700.0 triệu VND.\nĐây chỉ là giả định, mình chưa lưu thay đổi. Muốn áp dụng thay đổi này, bạn nói \"đổi …\" (vd. \"đổi diện tích 100m2\").",
+       "summary": "bán đất · Củ Chi · 500 m²",
        "fields": {
         "property_type": "bán đất",
         "district": "Củ Chi",
+        "ward": null,
         "address": "Củ Chi",
         "area": 500.0,
         "bedrooms": null,
-        "frontage": 10.0,
+        "frontage": null,
         "floors": null
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 6.65,
-        "total_price": 3325.0,
-        "price_per_m2_low": 3.41,
-        "price_per_m2_high": 12.5,
-        "distance_to_center_km": 31.7,
-        "district_median_per_m2": 9.62,
+        "price_per_m2": 3.34,
+        "total_price": 1670.0,
+        "price_per_m2_low": 2.18,
+        "price_per_m2_high": 8.38,
+        "schools_1km": 3,
+        "schools_3km": 27,
+        "distance_to_center_km": 31.4,
+        "district_median_per_m2": 11.57,
         "median_by_type": true,
         "warnings": [
          "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
         ]
-       }
-      },
-      "seconds": 1.44,
-      "price_check": {
-       "key": [
-        "Củ Chi",
-        "bán đất",
-        500.0
-       ],
-       "price": 6.65,
-       "total": 3325.0,
-       "verdict": "IN",
-       "iqr": "True",
-       "ref": {
-        "n": 28,
-        "p10": 2.726,
-        "p25": 4.1125,
-        "median": 6.965,
-        "p75": 8.997499999999999,
-        "p90": 13.828000000000001,
-        "source": "DB",
-        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
-        "csv": {
-         "n": 64,
-         "p10": 2.6130000000000004,
-         "p25": 7.0125,
-         "median": 10.31,
-         "p75": 15.1575,
-         "p90": 17.44,
-         "source": "csv",
-         "note": "csv cùng diện tích"
-        }
        },
-       "source": "tâm quận",
-       "distance": 31.7
-      }
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
+      },
+      "seconds": 1.97,
+      "price_check": null
      },
      {
       "user": "còn nếu 1000m2 thì sao",
       "reply": {
-       "conversation_id": "077408de475240158e46ffc05c706822",
+       "conversation_id": "d966fc75b51147889f6431bc9ca8d441",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Bạn vừa đổi diện tích 500 → 1000. Giá/m² trước → sau: 6.65 → 6.65 triệu; tổng giá: 3325.0 → 6650.0 triệu VND.\nƯớc tính cho lô đất 1000 m² tại Củ Chi:\n- Giá/m²: 6.65 triệu VND/m²\n- Tổng giá: 6650.0 triệu VND (khoảng 6.65 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 3.41–12.50 triệu/m², tức 3410.0–12500.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 31.7 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median lô đất tại Củ Chi trong dữ liệu huấn luyện (9.6 triệu/m²): thấp hơn median 31%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
-       "summary": "bán đất · Củ Chi · 1000 m² · mặt tiền 10 m",
+       "answer": "Nếu bạn đổi diện tích 500 → 1000. Giá/m² trước → sau: 3.34 → 3.34 triệu; tổng giá: 1670.0 → 3340.0 triệu VND.\nĐây chỉ là giả định, mình chưa lưu thay đổi. Muốn áp dụng thay đổi này, bạn nói \"đổi …\" (vd. \"đổi diện tích 100m2\").",
+       "summary": "bán đất · Củ Chi · 500 m²",
        "fields": {
         "property_type": "bán đất",
         "district": "Củ Chi",
+        "ward": null,
         "address": "Củ Chi",
-        "area": 1000.0,
+        "area": 500.0,
         "bedrooms": null,
-        "frontage": 10.0,
+        "frontage": null,
         "floors": null
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 6.65,
-        "total_price": 6650.0,
-        "price_per_m2_low": 3.41,
-        "price_per_m2_high": 12.5,
-        "distance_to_center_km": 31.7,
-        "district_median_per_m2": 9.62,
+        "price_per_m2": 3.34,
+        "total_price": 1670.0,
+        "price_per_m2_low": 2.18,
+        "price_per_m2_high": 8.38,
+        "schools_1km": 3,
+        "schools_3km": 27,
+        "distance_to_center_km": 31.4,
+        "district_median_per_m2": 11.57,
         "median_by_type": true,
         "warnings": [
          "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
         ]
-       }
-      },
-      "seconds": 1.78,
-      "price_check": {
-       "key": [
-        "Củ Chi",
-        "bán đất",
-        1000.0
-       ],
-       "price": 6.65,
-       "total": 6650.0,
-       "verdict": "IN",
-       "iqr": "True",
-       "ref": {
-        "n": 16,
-        "p10": 2.31,
-        "p25": 3.0425,
-        "median": 6.635,
-        "p75": 8.87,
-        "p90": 10.59,
-        "source": "DB",
-        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
-        "csv": {
-         "n": 42,
-         "p10": 2.31,
-         "p25": 3.66,
-         "median": 8.17,
-         "p75": 13.84,
-         "p90": 15.0,
-         "source": "csv",
-         "note": "csv cùng diện tích"
-        }
        },
-       "source": "tâm quận",
-       "distance": 31.7
-      }
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
+      },
+      "seconds": 1.89,
+      "price_check": null
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "077408de475240158e46ffc05c706822"
+    "conversation_id": "d966fc75b51147889f6431bc9ca8d441"
    }
   ]
  },
@@ -880,14 +884,15 @@
      {
       "user": "nhà trong hẻm Q7 80m2 hai tầng",
       "reply": {
-       "conversation_id": "dde39221a25c4f92927b2ffd5ea8a363",
+       "conversation_id": "d48cf09a6d6e4ca597ec9f24214f46af",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Quận 7 · 80 m² · 2 tầng",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 7",
+        "ward": null,
         "address": "Quận 7",
         "area": 80.0,
         "bedrooms": null,
@@ -895,22 +900,27 @@
         "floors": 2
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.29,
+      "seconds": 1.79,
       "price_check": null
      },
      {
       "user": "à thôi, mình định mua bên Nhà Bè",
       "reply": {
-       "conversation_id": "dde39221a25c4f92927b2ffd5ea8a363",
+       "conversation_id": "d48cf09a6d6e4ca597ec9f24214f46af",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
+       "answer": "Mặt tiền rộng bao nhiêu mét? (mô hình dùng mặt tiền để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Nhà Bè · 80 m² · 2 tầng",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Nhà Bè",
+        "ward": null,
         "address": "Nhà Bè",
         "area": 80.0,
         "bedrooms": null,
@@ -918,22 +928,27 @@
         "floors": 2
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.41,
+      "seconds": 1.87,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "dde39221a25c4f92927b2ffd5ea8a363",
+       "conversation_id": "d48cf09a6d6e4ca597ec9f24214f46af",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 80 m² tại Nhà Bè:\n- Giá/m²: 74.11 triệu VND/m²\n- Tổng giá: 5928.8 triệu VND (khoảng 5.93 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 55.88–113.16 triệu/m², tức 4470.4–9052.8 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 9.6 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Nhà Bè trong dữ liệu huấn luyện (94.0 triệu/m²): thấp hơn median 21%\n- Chưa có phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà riêng 80 m² tại Nhà Bè:\n- Giá/m²: 69.26 triệu VND/m²\n- Tổng giá: 5540.8 triệu VND (khoảng 5.54 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 50.59–102.03 triệu/m², tức 4047.2–8162.4 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 9.5 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Nhà Bè trong dữ liệu huấn luyện (81.3 triệu/m²): thấp hơn median 15%\n- Chưa có phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà riêng · Nhà Bè · 80 m² · 2 tầng",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Nhà Bè",
+        "ward": null,
         "address": "Nhà Bè",
         "area": 80.0,
         "bedrooms": null,
@@ -942,34 +957,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 74.11,
-        "total_price": 5928.8,
-        "price_per_m2_low": 55.88,
-        "price_per_m2_high": 113.16,
-        "distance_to_center_km": 9.6,
-        "district_median_per_m2": 94.04,
+        "price_per_m2": 69.26,
+        "total_price": 5540.8,
+        "price_per_m2_low": 50.59,
+        "price_per_m2_high": 102.03,
+        "schools_1km": 3,
+        "schools_3km": 103,
+        "distance_to_center_km": 9.5,
+        "district_median_per_m2": 81.29,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.02,
+      "seconds": 0.16,
       "price_check": {
        "key": [
         "Nhà Bè",
         "nhà riêng",
         80.0
        ],
-       "price": 74.11,
-       "total": 5928.8,
+       "price": 69.26,
+       "total": 5540.8,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 66,
-        "p10": 41.25,
-        "p25": 62.2675,
-        "median": 81.845,
-        "p75": 104.5675,
-        "p90": 121.055,
+        "n": 175,
+        "p10": 44.352000000000004,
+        "p25": 65.42,
+        "median": 86.17,
+        "p75": 111.25,
+        "p90": 133.66799999999998,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -984,13 +1006,13 @@
         }
        },
        "source": "tâm quận",
-       "distance": 9.6
+       "distance": 9.5
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "dde39221a25c4f92927b2ffd5ea8a363"
+    "conversation_id": "d48cf09a6d6e4ca597ec9f24214f46af"
    }
   ]
  },
@@ -1005,26 +1027,25 @@
    "pn"
   ],
   "pass": true,
-  "status": "PASS-biên",
+  "status": "PASS",
   "goong_unconfirmed": false,
   "issues": [],
-  "warnings": [
-   "lượt 3 ('nếu ở quận 7 thì giá bao nhiêu'): PASS (biên, dung sai 3%): GIÁ/M² 89.9 so với [P10,P90] = [49.7, 89.8] (median 70.1, n=215, DB cùng quận+loại+diện tích 0,6-1,6x)"
-  ],
+  "warnings": [],
   "runs": [
    {
     "turns": [
      {
       "user": "chung cư bình tân 65m2 2pn",
       "reply": {
-       "conversation_id": "8f0bd421c3ab488d8531e36afda550a0",
+       "conversation_id": "1c1bb4c5c5ae4f458061c28b3394c1da",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
+       "answer": "Bạn cho mình tên đường hoặc dự án cụ thể được không? (giúp tính khoảng cách tới trung tâm chính xác hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "căn hộ chung cư · Bình Tân · 65 m² · 2 phòng ngủ",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Bình Tân",
+        "ward": null,
         "address": "Bình Tân",
         "area": 65.0,
         "bedrooms": 2,
@@ -1032,22 +1053,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.13,
+      "seconds": 1.65,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "8f0bd421c3ab488d8531e36afda550a0",
+       "conversation_id": "1c1bb4c5c5ae4f458061c28b3394c1da",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 65 m² tại Bình Tân:\n- Giá/m²: 49.53 triệu VND/m²\n- Tổng giá: 3219.5 triệu VND (khoảng 3.22 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 36.29–66.42 triệu/m², tức 2358.8–4317.3 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 10.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Bình Tân trong dữ liệu huấn luyện (57.0 triệu/m²): thấp hơn median 13%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho căn hộ chung cư 65 m² tại Bình Tân:\n- Giá/m²: 45.02 triệu VND/m²\n- Tổng giá: 2926.3 triệu VND (khoảng 2.93 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 40.51–59.00 triệu/m², tức 2633.2–3835.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 10.4 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Bình Tân trong dữ liệu huấn luyện (47.4 triệu/m²): thấp hơn median 5%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "căn hộ chung cư · Bình Tân · 65 m² · 2 phòng ngủ",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Bình Tân",
+        "ward": null,
         "address": "Bình Tân",
         "area": 65.0,
         "bedrooms": 2,
@@ -1056,34 +1082,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 49.53,
-        "total_price": 3219.5,
-        "price_per_m2_low": 36.29,
-        "price_per_m2_high": 66.42,
-        "distance_to_center_km": 10.3,
-        "district_median_per_m2": 57.0,
+        "price_per_m2": 45.02,
+        "total_price": 2926.3,
+        "price_per_m2_low": 40.51,
+        "price_per_m2_high": 59.0,
+        "schools_1km": 38,
+        "schools_3km": 308,
+        "distance_to_center_km": 10.4,
+        "district_median_per_m2": 47.42,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.02,
+      "seconds": 0.17,
       "price_check": {
        "key": [
         "Bình Tân",
         "căn hộ chung cư",
         65.0
        ],
-       "price": 49.53,
-       "total": 3219.5,
+       "price": 45.02,
+       "total": 2926.3,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 70,
-        "p10": 40.692,
-        "p25": 42.162499999999994,
-        "median": 51.114999999999995,
-        "p75": 59.485,
-        "p90": 62.562,
+        "n": 126,
+        "p10": 37.705,
+        "p25": 41.82,
+        "median": 46.94,
+        "p75": 52.875,
+        "p90": 60.66,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -1098,21 +1131,22 @@
         }
        },
        "source": "tâm quận",
-       "distance": 10.3
+       "distance": 10.4
       }
      },
      {
       "user": "nếu ở quận 7 thì giá bao nhiêu",
       "reply": {
-       "conversation_id": "8f0bd421c3ab488d8531e36afda550a0",
+       "conversation_id": "1c1bb4c5c5ae4f458061c28b3394c1da",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Bạn vừa đổi quận Bình Tân → Quận 7. Giá/m² trước → sau: 49.53 → 89.86 triệu; tổng giá: 3219.5 → 5840.9 triệu VND.\nƯớc tính cho căn hộ chung cư 65 m² tại Quận 7:\n- Giá/m²: 89.86 triệu VND/m²\n- Tổng giá: 5840.9 triệu VND (khoảng 5.84 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 63.04–103.16 triệu/m², tức 4097.6–6705.4 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 5.5 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Quận 7 trong dữ liệu huấn luyện (77.8 triệu/m²): cao hơn median 16%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
-       "summary": "căn hộ chung cư · Quận 7 · 65 m² · 2 phòng ngủ",
+       "answer": "Nếu bạn đổi quận Bình Tân → Quận 7. Giá/m² trước → sau: 45.02 → 82.67 triệu; tổng giá: 2926.3 → 5373.6 triệu VND.\nĐây chỉ là giả định, mình chưa lưu thay đổi. Muốn áp dụng thay đổi này, bạn nói \"đổi …\" (vd. \"đổi diện tích 100m2\").",
+       "summary": "căn hộ chung cư · Bình Tân · 65 m² · 2 phòng ngủ",
        "fields": {
         "property_type": "căn hộ chung cư",
-        "district": "Quận 7",
-        "address": "Quận 7",
+        "district": "Bình Tân",
+        "ward": null,
+        "address": "Bình Tân",
         "area": 65.0,
         "bedrooms": 2,
         "frontage": null,
@@ -1120,57 +1154,30 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 89.86,
-        "total_price": 5840.9,
-        "price_per_m2_low": 63.04,
-        "price_per_m2_high": 103.16,
-        "distance_to_center_km": 5.5,
-        "district_median_per_m2": 77.78,
+        "price_per_m2": 45.02,
+        "total_price": 2926.3,
+        "price_per_m2_low": 40.51,
+        "price_per_m2_high": 59.0,
+        "schools_1km": 38,
+        "schools_3km": 308,
+        "distance_to_center_km": 10.4,
+        "district_median_per_m2": 47.42,
         "median_by_type": true,
         "warnings": []
-       }
-      },
-      "seconds": 1.35,
-      "price_check": {
-       "key": [
-        "Quận 7",
-        "căn hộ chung cư",
-        65.0
-       ],
-       "price": 89.86,
-       "total": 5840.9,
-       "verdict": "EDGE",
-       "iqr": "False",
-       "ref": {
-        "n": 215,
-        "p10": 49.736000000000004,
-        "p25": 57.235,
-        "median": 70.1,
-        "p75": 78.95,
-        "p90": 89.788,
-        "source": "DB",
-        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
-        "csv": {
-         "n": 744,
-         "p10": 45.923,
-         "p25": 54.8,
-         "median": 68.58500000000001,
-         "p75": 84.0,
-         "p90": 96.37600000000002,
-         "source": "csv",
-         "note": "csv cùng diện tích"
-        }
        },
-       "source": "tâm quận",
-       "distance": 5.5
-      }
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
+      },
+      "seconds": 2.15,
+      "price_check": null
      }
     ],
     "issues": [],
-    "warnings": [
-     "lượt 3 ('nếu ở quận 7 thì giá bao nhiêu'): PASS (biên, dung sai 3%): GIÁ/M² 89.9 so với [P10,P90] = [49.7, 89.8] (median 70.1, n=215, DB cùng quận+loại+diện tích 0,6-1,6x)"
-    ],
-    "conversation_id": "8f0bd421c3ab488d8531e36afda550a0"
+    "warnings": [],
+    "conversation_id": "1c1bb4c5c5ae4f458061c28b3394c1da"
    }
   ]
  },
@@ -1194,7 +1201,7 @@
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "3b1aff7800ac41b981303a75cf8ef394",
+       "conversation_id": "a057fd59527449b6a4239e51588ba726",
        "mode": "prediction",
        "status": "collecting",
        "answer": "Mình chưa dự đoán được vì còn thiếu thông tin bắt buộc. Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
@@ -1202,6 +1209,7 @@
        "fields": {
         "property_type": null,
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -1213,22 +1221,29 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
-      "seconds": 0.0,
+      "seconds": 0.01,
       "price_check": null
      },
      {
       "user": "căn hộ",
       "reply": {
-       "conversation_id": "3b1aff7800ac41b981303a75cf8ef394",
+       "conversation_id": "a057fd59527449b6a4239e51588ba726",
        "mode": "prediction",
        "status": "collecting",
-       "answer": "Bất động sản nằm ở quận/huyện nào của TP.HCM? (có thể kèm tên đường, vd. \"Nguyễn Trãi, Quận 5\")",
+       "answer": "Bất động sản nằm ở quận/huyện hoặc phường/xã nào của TP.HCM? (có thể kèm tên đường, vd. \"Nguyễn Trãi, Quận 5\")",
        "summary": "căn hộ chung cư",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -1239,22 +1254,24 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": []
       },
-      "seconds": 1.26,
+      "seconds": 1.7,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "3b1aff7800ac41b981303a75cf8ef394",
+       "conversation_id": "a057fd59527449b6a4239e51588ba726",
        "mode": "prediction",
        "status": "collecting",
-       "answer": "Mình chưa dự đoán được vì còn thiếu thông tin bắt buộc. Bất động sản nằm ở quận/huyện nào của TP.HCM? (có thể kèm tên đường, vd. \"Nguyễn Trãi, Quận 5\")",
+       "answer": "Mình chưa dự đoán được vì còn thiếu thông tin bắt buộc. Bất động sản nằm ở quận/huyện hoặc phường/xã nào của TP.HCM? (có thể kèm tên đường, vd. \"Nguyễn Trãi, Quận 5\")",
        "summary": "căn hộ chung cư",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -1265,22 +1282,24 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": []
       },
-      "seconds": 0.0,
+      "seconds": 0.01,
       "price_check": null
      },
      {
       "user": "bình thạnh, 80m2",
       "reply": {
-       "conversation_id": "3b1aff7800ac41b981303a75cf8ef394",
+       "conversation_id": "a057fd59527449b6a4239e51588ba726",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "căn hộ chung cư · Bình Thạnh · 80 m²",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Bình Thạnh",
+        "ward": null,
         "address": "Bình Thạnh",
         "area": 80.0,
         "bedrooms": null,
@@ -1288,22 +1307,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.54,
+      "seconds": 1.69,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "3b1aff7800ac41b981303a75cf8ef394",
+       "conversation_id": "a057fd59527449b6a4239e51588ba726",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 80 m² tại Bình Thạnh:\n- Giá/m²: 58.16 triệu VND/m²\n- Tổng giá: 4652.8 triệu VND (khoảng 4.65 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 32.80–109.24 triệu/m², tức 2624.0–8739.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 3.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Bình Thạnh trong dữ liệu huấn luyện (101.6 triệu/m²): thấp hơn median 43%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho căn hộ chung cư 80 m² tại Bình Thạnh:\n- Giá/m²: 58.44 triệu VND/m²\n- Tổng giá: 4675.2 triệu VND (khoảng 4.68 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 46.91–69.33 triệu/m², tức 3752.8–5546.4 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 3.4 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Bình Thạnh trong dữ liệu huấn luyện (93.0 triệu/m²): thấp hơn median 37%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "căn hộ chung cư · Bình Thạnh · 80 m²",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Bình Thạnh",
+        "ward": null,
         "address": "Bình Thạnh",
         "area": 80.0,
         "bedrooms": null,
@@ -1312,36 +1336,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 58.16,
-        "total_price": 4652.8,
-        "price_per_m2_low": 32.8,
-        "price_per_m2_high": 109.24,
-        "distance_to_center_km": 3.3,
-        "district_median_per_m2": 101.56,
+        "price_per_m2": 58.44,
+        "total_price": 4675.2,
+        "price_per_m2_low": 46.91,
+        "price_per_m2_high": 69.33,
+        "schools_1km": 47,
+        "schools_3km": 356,
+        "distance_to_center_km": 3.4,
+        "district_median_per_m2": 93.02,
         "median_by_type": true,
-        "warnings": [
-         "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
-        ]
-       }
+        "warnings": []
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.04,
+      "seconds": 0.11,
       "price_check": {
        "key": [
         "Bình Thạnh",
         "căn hộ chung cư",
         80.0
        ],
-       "price": 58.16,
-       "total": 4652.8,
+       "price": 58.44,
+       "total": 4675.2,
        "verdict": "IN",
-       "iqr": "False",
+       "iqr": "True",
        "ref": {
-        "n": 120,
-        "p10": 49.572,
-        "p25": 61.3375,
-        "median": 106.125,
-        "p75": 137.5,
-        "p90": 162.546,
+        "n": 282,
+        "p10": 42.795,
+        "p25": 54.862500000000004,
+        "median": 75.195,
+        "p75": 120.3425,
+        "p90": 146.224,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -1356,13 +1385,13 @@
         }
        },
        "source": "tâm quận",
-       "distance": 3.3
+       "distance": 3.4
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "3b1aff7800ac41b981303a75cf8ef394"
+    "conversation_id": "a057fd59527449b6a4239e51588ba726"
    }
   ]
  },
@@ -1385,14 +1414,15 @@
      {
       "user": "mình muốn thuê căn hộ q2, giá thuê bao nhiêu một tháng",
       "reply": {
-       "conversation_id": "29ed01fe5fcc485f9912674f11c98b45",
+       "conversation_id": "a5cda79498cf4c18897e28d8cf2707d8",
        "mode": "prediction",
        "status": "out_of_scope",
-       "answer": "Mình chỉ hỗ trợ định giá nhà đất để bán ở 24 quận/huyện TP.HCM (địa giới cũ). Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
+       "answer": "Mình chỉ hỗ trợ định giá nhà đất để bán ở 24 quận/huyện cũ của TP.HCM. Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
        "summary": "",
        "fields": {
         "property_type": null,
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -1404,7 +1434,13 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
       "seconds": 1.72,
       "price_check": null
@@ -1412,14 +1448,15 @@
      {
       "user": "vậy cho mình hỏi giá mua căn hộ q2 diện tích 90m2",
       "reply": {
-       "conversation_id": "29ed01fe5fcc485f9912674f11c98b45",
+       "conversation_id": "a5cda79498cf4c18897e28d8cf2707d8",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "căn hộ chung cư · Quận 2 · 90 m²",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 2",
+        "ward": null,
         "address": "Quận 2",
         "area": 90.0,
         "bedrooms": null,
@@ -1427,22 +1464,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.75,
+      "seconds": 1.8,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "29ed01fe5fcc485f9912674f11c98b45",
+       "conversation_id": "a5cda79498cf4c18897e28d8cf2707d8",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 90 m² tại Quận 2:\n- Giá/m²: 93.89 triệu VND/m²\n- Tổng giá: 8450.1 triệu VND (khoảng 8.45 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 91.11–97.37 triệu/m², tức 8199.9–8763.3 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 5.8 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Quận 2 trong dữ liệu huấn luyện (103.9 triệu/m²): thấp hơn median 10%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho căn hộ chung cư 90 m² tại Quận 2:\n- Giá/m²: 93.35 triệu VND/m²\n- Tổng giá: 8401.5 triệu VND (khoảng 8.40 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 63.30–150.49 triệu/m², tức 5697.0–13544.1 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 5.8 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Quận 2 trong dữ liệu huấn luyện (105.9 triệu/m²): thấp hơn median 12%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "căn hộ chung cư · Quận 2 · 90 m²",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 2",
+        "ward": null,
         "address": "Quận 2",
         "area": 90.0,
         "bedrooms": null,
@@ -1451,34 +1493,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 93.89,
-        "total_price": 8450.1,
-        "price_per_m2_low": 91.11,
-        "price_per_m2_high": 97.37,
+        "price_per_m2": 93.35,
+        "total_price": 8401.5,
+        "price_per_m2_low": 63.3,
+        "price_per_m2_high": 150.49,
+        "schools_1km": 21,
+        "schools_3km": 170,
         "distance_to_center_km": 5.8,
-        "district_median_per_m2": 103.9,
+        "district_median_per_m2": 105.88,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.03,
+      "seconds": 0.12,
       "price_check": {
        "key": [
         "Quận 2",
         "căn hộ chung cư",
         90.0
        ],
-       "price": 93.89,
-       "total": 8450.1,
+       "price": 93.35,
+       "total": 8401.5,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 456,
-        "p10": 66.67,
-        "p25": 90.3975,
-        "median": 113.0,
-        "p75": 143.4375,
-        "p90": 187.97,
+        "n": 657,
+        "p10": 67.012,
+        "p25": 90.28,
+        "median": 111.08,
+        "p75": 141.18,
+        "p90": 175.362,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -1499,7 +1548,7 @@
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "29ed01fe5fcc485f9912674f11c98b45"
+    "conversation_id": "a5cda79498cf4c18897e28d8cf2707d8"
    }
   ]
  },
@@ -1522,14 +1571,15 @@
      {
       "user": "nhà riêng 100m2 ở Đà Nẵng bao nhiêu",
       "reply": {
-       "conversation_id": "209d1a5a0ff54ee28b28b2157aa671d6",
+       "conversation_id": "5316b50522eb4617b06676fe8864331c",
        "mode": "prediction",
        "status": "out_of_scope",
-       "answer": "Mình chỉ hỗ trợ định giá nhà đất để bán ở 24 quận/huyện TP.HCM (địa giới cũ). Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
+       "answer": "Mình chỉ hỗ trợ định giá nhà đất để bán ở 24 quận/huyện cũ của TP.HCM. Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
        "summary": "",
        "fields": {
         "property_type": null,
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -1541,22 +1591,29 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
-      "seconds": 1.13,
+      "seconds": 2.48,
       "price_check": null
      },
      {
       "user": "thôi vậy hỏi nhà riêng ở Gò Vấp 100m2",
       "reply": {
-       "conversation_id": "209d1a5a0ff54ee28b28b2157aa671d6",
+       "conversation_id": "5316b50522eb4617b06676fe8864331c",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Gò Vấp · 100 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Gò Vấp",
+        "ward": null,
         "address": "Gò Vấp",
         "area": 100.0,
         "bedrooms": null,
@@ -1564,22 +1621,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.21,
+      "seconds": 1.78,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "209d1a5a0ff54ee28b28b2157aa671d6",
+       "conversation_id": "5316b50522eb4617b06676fe8864331c",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 100 m² tại Gò Vấp:\n- Giá/m²: 117.52 triệu VND/m²\n- Tổng giá: 11752.0 triệu VND (khoảng 11.75 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 93.75–139.29 triệu/m², tức 9375.0–13929.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 7.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Gò Vấp trong dữ liệu huấn luyện (120.0 triệu/m²): xấp xỉ median\n- Chưa có phòng ngủ, mặt tiền, số tầng nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà riêng 100 m² tại Gò Vấp:\n- Giá/m²: 95.57 triệu VND/m²\n- Tổng giá: 9557.0 triệu VND (khoảng 9.56 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 64.66–132.39 triệu/m², tức 6466.0–13239.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 7.5 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Gò Vấp trong dữ liệu huấn luyện (120.0 triệu/m²): thấp hơn median 20%\n- Chưa có số tầng, phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà riêng · Gò Vấp · 100 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Gò Vấp",
+        "ward": null,
         "address": "Gò Vấp",
         "area": 100.0,
         "bedrooms": null,
@@ -1588,34 +1650,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 117.52,
-        "total_price": 11752.0,
-        "price_per_m2_low": 93.75,
-        "price_per_m2_high": 139.29,
-        "distance_to_center_km": 7.3,
+        "price_per_m2": 95.57,
+        "total_price": 9557.0,
+        "price_per_m2_low": 64.66,
+        "price_per_m2_high": 132.39,
+        "schools_1km": 45,
+        "schools_3km": 232,
+        "distance_to_center_km": 7.5,
         "district_median_per_m2": 120.0,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.02,
+      "seconds": 0.1,
       "price_check": {
        "key": [
         "Gò Vấp",
         "nhà riêng",
         100.0
        ],
-       "price": 117.52,
-       "total": 11752.0,
+       "price": 95.57,
+       "total": 9557.0,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 142,
-        "p10": 80.33,
-        "p25": 95.5425,
-        "median": 116.42500000000001,
-        "p75": 142.6175,
-        "p90": 164.59199999999998,
+        "n": 389,
+        "p10": 77.892,
+        "p25": 89.48,
+        "median": 111.8,
+        "p75": 134.38,
+        "p90": 159.504,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -1630,13 +1699,13 @@
         }
        },
        "source": "tâm quận",
-       "distance": 7.3
+       "distance": 7.5
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "209d1a5a0ff54ee28b28b2157aa671d6"
+    "conversation_id": "5316b50522eb4617b06676fe8864331c"
    }
   ]
  },
@@ -1662,14 +1731,15 @@
      {
       "user": "ban dat hoc mon 200m2 mat tien 8m",
       "reply": {
-       "conversation_id": "54c596c4920247cbafdb9d2d4559b306",
+       "conversation_id": "a966435db55742588ea2666697a1611d",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
+       "answer": "Bạn cho mình tên đường hoặc dự án cụ thể được không? (giúp tính khoảng cách tới trung tâm chính xác hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "bán đất · Hóc Môn · 200 m² · mặt tiền 8 m",
        "fields": {
         "property_type": "bán đất",
         "district": "Hóc Môn",
+        "ward": null,
         "address": "Hóc Môn",
         "area": 200.0,
         "bedrooms": null,
@@ -1677,22 +1747,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.18,
+      "seconds": 2.02,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "54c596c4920247cbafdb9d2d4559b306",
+       "conversation_id": "a966435db55742588ea2666697a1611d",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho lô đất 200 m² tại Hóc Môn:\n- Giá/m²: 33.27 triệu VND/m²\n- Tổng giá: 6654.0 triệu VND (khoảng 6.65 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 24.46–41.00 triệu/m², tức 4892.0–8200.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 16.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median lô đất tại Hóc Môn trong dữ liệu huấn luyện (34.4 triệu/m²): xấp xỉ median\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho lô đất 200 m² tại Hóc Môn:\n- Giá/m²: 25.47 triệu VND/m²\n- Tổng giá: 5094.0 triệu VND (khoảng 5.09 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 17.33–34.00 triệu/m², tức 3466.0–6800.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 16.4 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median lô đất tại Hóc Môn trong dữ liệu huấn luyện (31.0 triệu/m²): thấp hơn median 18%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "bán đất · Hóc Môn · 200 m² · mặt tiền 8 m",
        "fields": {
         "property_type": "bán đất",
         "district": "Hóc Môn",
+        "ward": null,
         "address": "Hóc Môn",
         "area": 200.0,
         "bedrooms": null,
@@ -1701,34 +1776,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 33.27,
-        "total_price": 6654.0,
-        "price_per_m2_low": 24.46,
-        "price_per_m2_high": 41.0,
-        "distance_to_center_km": 16.3,
-        "district_median_per_m2": 34.43,
+        "price_per_m2": 25.47,
+        "total_price": 5094.0,
+        "price_per_m2_low": 17.33,
+        "price_per_m2_high": 34.0,
+        "schools_1km": 17,
+        "schools_3km": 168,
+        "distance_to_center_km": 16.4,
+        "district_median_per_m2": 30.96,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.03,
+      "seconds": 0.15,
       "price_check": {
        "key": [
         "Hóc Môn",
         "bán đất",
         200.0
        ],
-       "price": 33.27,
-       "total": 6654.0,
+       "price": 25.47,
+       "total": 5094.0,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 20,
-        "p10": 21.781,
-        "p25": 25.5575,
-        "median": 31.17,
-        "p75": 38.5725,
-        "p90": 56.717,
+        "n": 51,
+        "p10": 19.83,
+        "p25": 23.299999999999997,
+        "median": 28.1,
+        "p75": 36.864999999999995,
+        "p90": 43.08,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -1743,79 +1825,53 @@
         }
        },
        "source": "tâm quận",
-       "distance": 16.3
+       "distance": 16.4
       }
      },
      {
       "user": "nếu xây nhà riêng 3 tầng trên đó thì sao",
       "reply": {
-       "conversation_id": "54c596c4920247cbafdb9d2d4559b306",
+       "conversation_id": "a966435db55742588ea2666697a1611d",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Bạn vừa đổi loại nhà bán đất → nhà riêng, số tầng chưa có → 3. Giá/m² trước → sau: 33.27 → 38.58 triệu; tổng giá: 6654.0 → 7716.0 triệu VND.\nƯớc tính cho nhà riêng 200 m² tại Hóc Môn:\n- Giá/m²: 38.58 triệu VND/m²\n- Tổng giá: 7716.0 triệu VND (khoảng 7.72 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 21.09–71.43 triệu/m², tức 4218.0–14286.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 16.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Hóc Môn trong dữ liệu huấn luyện (43.4 triệu/m²): thấp hơn median 11%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
-       "summary": "nhà riêng · Hóc Môn · 200 m² · mặt tiền 8 m · 3 tầng",
+       "answer": "Nếu bạn đổi loại nhà bán đất → nhà riêng, số tầng chưa có → 3. Giá/m² trước → sau: 25.47 → 41.08 triệu; tổng giá: 5094.0 → 8216.0 triệu VND.\nĐây chỉ là giả định, mình chưa lưu thay đổi. Muốn áp dụng thay đổi này, bạn nói \"đổi …\" (vd. \"đổi diện tích 100m2\").",
+       "summary": "bán đất · Hóc Môn · 200 m² · mặt tiền 8 m",
        "fields": {
-        "property_type": "nhà riêng",
+        "property_type": "bán đất",
         "district": "Hóc Môn",
+        "ward": null,
         "address": "Hóc Môn",
         "area": 200.0,
         "bedrooms": null,
         "frontage": 8.0,
-        "floors": 3
+        "floors": null
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 38.58,
-        "total_price": 7716.0,
-        "price_per_m2_low": 21.09,
-        "price_per_m2_high": 71.43,
-        "distance_to_center_km": 16.3,
-        "district_median_per_m2": 43.36,
+        "price_per_m2": 25.47,
+        "total_price": 5094.0,
+        "price_per_m2_low": 17.33,
+        "price_per_m2_high": 34.0,
+        "schools_1km": 17,
+        "schools_3km": 168,
+        "distance_to_center_km": 16.4,
+        "district_median_per_m2": 30.96,
         "median_by_type": true,
-        "warnings": [
-         "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
-        ]
-       }
-      },
-      "seconds": 1.46,
-      "price_check": {
-       "key": [
-        "Hóc Môn",
-        "nhà riêng",
-        200.0
-       ],
-       "price": 38.58,
-       "total": 7716.0,
-       "verdict": "IN",
-       "iqr": "True",
-       "ref": {
-        "n": 18,
-        "p10": 29.42,
-        "p25": 33.825,
-        "median": 38.475,
-        "p75": 50.167500000000004,
-        "p90": 55.38,
-        "source": "DB",
-        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
-        "csv": {
-         "n": 16,
-         "p10": 12.13,
-         "p25": 20.8925,
-         "median": 31.155,
-         "p75": 38.18,
-         "p90": 51.629999999999995,
-         "source": "csv",
-         "note": "csv cùng diện tích"
-        }
+        "warnings": []
        },
-       "source": "tâm quận",
-       "distance": 16.3
-      }
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
+      },
+      "seconds": 2.23,
+      "price_check": null
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "54c596c4920247cbafdb9d2d4559b306"
+    "conversation_id": "a966435db55742588ea2666697a1611d"
    }
   ]
  },
@@ -1829,27 +1885,25 @@
    "dữ liệu thưa"
   ],
   "pass": true,
-  "status": "KNOWN-LIMIT",
+  "status": "PASS",
   "goong_unconfirmed": false,
   "issues": [],
-  "warnings": [
-   "lượt 2 ('ok'): KNOWN-LIMIT (FAIL giá / PASS cảnh báo): GIÁ/M² 48.9 so với [P10,P90] = [102.6, 168.0] (median 150.0, n=35, THƯA: nới ra mọi diện tích của quận+loại (DB))",
-   "lượt 2 ('ok'): nhóm so sánh thưa (THƯA: nới ra mọi diện tích của quận+loại (DB), n=35)"
-  ],
+  "warnings": [],
   "runs": [
    {
     "turns": [
      {
       "user": "cần giờ có cái biệt thự nghỉ dưỡng 400m2, bán khoảng bao nhiêu",
       "reply": {
-       "conversation_id": "f20d51766f24442d934f9f22c006eba6",
+       "conversation_id": "d231aa6870ab4c2bb7f4b7a337366a7b",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà biệt thự, liền kề · Cần Giờ · 400 m²",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Cần Giờ",
+        "ward": null,
         "address": "Cần Giờ",
         "area": 400.0,
         "bedrooms": null,
@@ -1857,22 +1911,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.21,
+      "seconds": 2.17,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "f20d51766f24442d934f9f22c006eba6",
+       "conversation_id": "d231aa6870ab4c2bb7f4b7a337366a7b",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà biệt thự/liền kề 400 m² tại Cần Giờ:\n- Giá/m²: 48.92 triệu VND/m²\n- Tổng giá: 19568.0 triệu VND (khoảng 19.57 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 6.00–172.00 triệu/m², tức 2400.0–68800.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 45.4 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median cả quận Cần Giờ trong dữ liệu huấn luyện (38.5 triệu/m²): cao hơn median 27%\n- Lưu ý: Dữ liệu huấn luyện ở khu vực/loại này rất ít, giá có thể lệch nhiều.\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có phòng ngủ, mặt tiền, số tầng nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà biệt thự/liền kề 400 m² tại Cần Giờ:\n- Giá/m²: 175.85 triệu VND/m²\n- Tổng giá: 70340.0 triệu VND (khoảng 70.34 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 170.61–268.14 triệu/m², tức 68244.0–107256.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 44.2 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median cả quận Cần Giờ trong dữ liệu huấn luyện (48.1 triệu/m²): cao hơn median 265%\n- Lưu ý: Dữ liệu huấn luyện ở khu vực/loại này rất ít, giá có thể lệch nhiều.\n- Chưa có số tầng, phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà biệt thự, liền kề · Cần Giờ · 400 m²",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Cần Giờ",
+        "ward": null,
         "address": "Cần Giờ",
         "area": 400.0,
         "bedrooms": null,
@@ -1881,39 +1940,45 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 48.92,
-        "total_price": 19568.0,
-        "price_per_m2_low": 6.0,
-        "price_per_m2_high": 172.0,
-        "distance_to_center_km": 45.4,
-        "district_median_per_m2": 38.46,
+        "price_per_m2": 175.85,
+        "total_price": 70340.0,
+        "price_per_m2_low": 170.61,
+        "price_per_m2_high": 268.14,
+        "schools_1km": 0,
+        "schools_3km": 0,
+        "distance_to_center_km": 44.2,
+        "district_median_per_m2": 48.13,
         "median_by_type": false,
         "warnings": [
-         "Dữ liệu huấn luyện ở khu vực/loại này rất ít, giá có thể lệch nhiều.",
-         "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
+         "Dữ liệu huấn luyện ở khu vực/loại này rất ít, giá có thể lệch nhiều."
         ]
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.02,
+      "seconds": 0.12,
       "price_check": {
        "key": [
         "Cần Giờ",
         "nhà biệt thự, liền kề",
         400.0
        ],
-       "price": 48.92,
-       "total": 19568.0,
-       "verdict": "LIMIT",
+       "price": 175.85,
+       "total": 70340.0,
+       "verdict": "IN",
        "iqr": "False",
        "ref": {
-        "n": 35,
-        "p10": 102.564,
-        "p25": 110.62,
-        "median": 150.0,
-        "p75": 162.845,
-        "p90": 168.0,
+        "n": 20,
+        "p10": 76.69500000000001,
+        "p25": 88.8875,
+        "median": 111.87,
+        "p75": 156.29250000000002,
+        "p90": 269.659,
         "source": "DB",
-        "note": "THƯA: nới ra mọi diện tích của quận+loại (DB)",
+        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
          "n": 8,
          "p10": 106.435,
@@ -1926,16 +1991,13 @@
         }
        },
        "source": "tâm quận",
-       "distance": 45.4
+       "distance": 44.2
       }
      }
     ],
     "issues": [],
-    "warnings": [
-     "lượt 2 ('ok'): KNOWN-LIMIT (FAIL giá / PASS cảnh báo): GIÁ/M² 48.9 so với [P10,P90] = [102.6, 168.0] (median 150.0, n=35, THƯA: nới ra mọi diện tích của quận+loại (DB))",
-     "lượt 2 ('ok'): nhóm so sánh thưa (THƯA: nới ra mọi diện tích của quận+loại (DB), n=35)"
-    ],
-    "conversation_id": "f20d51766f24442d934f9f22c006eba6"
+    "warnings": [],
+    "conversation_id": "d231aa6870ab4c2bb7f4b7a337366a7b"
    }
   ]
  },
@@ -1951,7 +2013,7 @@
   ],
   "pass": true,
   "status": "PASS",
-  "goong_unconfirmed": true,
+  "goong_unconfirmed": false,
   "issues": [],
   "warnings": [],
   "runs": [
@@ -1960,14 +2022,15 @@
      {
       "user": "nhà mặt phố Nguyễn Huệ quận 1, 5 tầng, ngang 6m, 120m2",
       "reply": {
-       "conversation_id": "00fcfc81df7046f5ba1998ff041c201c",
+       "conversation_id": "1978ea6da9254d24a19795fe92078de8",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà mặt phố · Quận 1 · 120 m² · mặt tiền 6 m · 5 tầng",
        "fields": {
         "property_type": "nhà mặt phố",
         "district": "Quận 1",
+        "ward": null,
         "address": "Nguyễn Huệ",
         "area": 120.0,
         "bedrooms": null,
@@ -1975,22 +2038,27 @@
         "floors": 5
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.25,
+      "seconds": 2.12,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "00fcfc81df7046f5ba1998ff041c201c",
+       "conversation_id": "1978ea6da9254d24a19795fe92078de8",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà mặt phố 120 m² tại Quận 1:\n- Giá/m²: 362.38 triệu VND/m²\n- Tổng giá: 43485.6 triệu VND (khoảng 43.49 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 260.00–488.37 triệu/m², tức 31200.0–58604.4 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 0.6 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà mặt phố tại Quận 1 trong dữ liệu huấn luyện (347.2 triệu/m²): xấp xỉ median\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà mặt phố 120 m² tại Quận 1:\n- Giá/m²: 327.10 triệu VND/m²\n- Tổng giá: 39252.0 triệu VND (khoảng 39.25 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 163.75–466.67 triệu/m², tức 19650.0–56000.4 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 0.5 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà mặt phố tại Quận 1 trong dữ liệu huấn luyện (373.2 triệu/m²): thấp hơn median 12%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà mặt phố · Quận 1 · 120 m² · mặt tiền 6 m · 5 tầng",
        "fields": {
         "property_type": "nhà mặt phố",
         "district": "Quận 1",
+        "ward": null,
         "address": "Nguyễn Huệ",
         "area": 120.0,
         "bedrooms": null,
@@ -1999,34 +2067,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 362.38,
-        "total_price": 43485.6,
-        "price_per_m2_low": 260.0,
-        "price_per_m2_high": 488.37,
-        "distance_to_center_km": 0.6,
-        "district_median_per_m2": 347.22,
+        "price_per_m2": 327.1,
+        "total_price": 39252.0,
+        "price_per_m2_low": 163.75,
+        "price_per_m2_high": 466.67,
+        "schools_1km": 26,
+        "schools_3km": 343,
+        "distance_to_center_km": 0.5,
+        "district_median_per_m2": 373.23,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.88,
+      "seconds": 0.43,
       "price_check": {
        "key": [
         "Quận 1",
         "nhà mặt phố",
         120.0
        ],
-       "price": 362.38,
-       "total": 43485.6,
+       "price": 327.1,
+       "total": 39252.0,
        "verdict": "IN",
-       "iqr": "True",
+       "iqr": "False",
        "ref": {
-        "n": 55,
-        "p10": 312.5,
-        "p25": 353.915,
-        "median": 459.77,
-        "p75": 589.2850000000001,
-        "p90": 907.4820000000001,
+        "n": 198,
+        "p10": 274.419,
+        "p25": 350.0,
+        "median": 487.83500000000004,
+        "p75": 696.12,
+        "p90": 921.0210000000001,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -2040,21 +2115,22 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 0.6
+       "source": "Goong",
+       "distance": 0.5
       }
      },
      {
       "user": "sao giá này cao vậy",
       "reply": {
-       "conversation_id": "00fcfc81df7046f5ba1998ff041c201c",
+       "conversation_id": "1978ea6da9254d24a19795fe92078de8",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà mặt phố 120 m² tại Quận 1:\n- Giá/m²: 362.38 triệu VND/m²\n- Tổng giá: 43485.6 triệu VND (khoảng 43.49 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 260.00–488.37 triệu/m², tức 31200.0–58604.4 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 0.6 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà mặt phố tại Quận 1 trong dữ liệu huấn luyện (347.2 triệu/m²): xấp xỉ median\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Mô hình cho 327.10 triệu/m² từ 11 đặc trưng; nó không tách riêng phần đóng góp của từng yếu tố, các số liệu liên quan là:\n- Cách trung tâm (Nhà thờ Đức Bà): 0.5 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà mặt phố tại Quận 1 trong dữ liệu huấn luyện (373.2 triệu/m²): thấp hơn median 12%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.",
        "summary": "nhà mặt phố · Quận 1 · 120 m² · mặt tiền 6 m · 5 tầng",
        "fields": {
         "property_type": "nhà mặt phố",
         "district": "Quận 1",
+        "ward": null,
         "address": "Nguyễn Huệ",
         "area": 120.0,
         "bedrooms": null,
@@ -2063,55 +2139,30 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 362.38,
-        "total_price": 43485.6,
-        "price_per_m2_low": 260.0,
-        "price_per_m2_high": 488.37,
-        "distance_to_center_km": 0.6,
-        "district_median_per_m2": 347.22,
+        "price_per_m2": 327.1,
+        "total_price": 39252.0,
+        "price_per_m2_low": 163.75,
+        "price_per_m2_high": 466.67,
+        "schools_1km": 26,
+        "schools_3km": 343,
+        "distance_to_center_km": 0.5,
+        "district_median_per_m2": 373.23,
         "median_by_type": true,
         "warnings": []
-       }
-      },
-      "seconds": 1.26,
-      "price_check": {
-       "key": [
-        "Quận 1",
-        "nhà mặt phố",
-        120.0
-       ],
-       "price": 362.38,
-       "total": 43485.6,
-       "verdict": "IN",
-       "iqr": "True",
-       "ref": {
-        "n": 55,
-        "p10": 312.5,
-        "p25": 353.915,
-        "median": 459.77,
-        "p75": 589.2850000000001,
-        "p90": 907.4820000000001,
-        "source": "DB",
-        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
-        "csv": {
-         "n": 436,
-         "p10": 274.865,
-         "p25": 312.5,
-         "median": 410.96,
-         "p75": 582.87,
-         "p90": 799.44,
-         "source": "csv",
-         "note": "csv cùng diện tích"
-        }
        },
-       "source": "tâm quận",
-       "distance": 0.6
-      }
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
+      },
+      "seconds": 1.73,
+      "price_check": null
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "00fcfc81df7046f5ba1998ff041c201c"
+    "conversation_id": "1978ea6da9254d24a19795fe92078de8"
    }
   ]
  },
@@ -2137,14 +2188,15 @@
      {
       "user": "cần định giá nhà hẻm xe hơi q3 dt khoảng 48m2",
       "reply": {
-       "conversation_id": "fc023a09a4d140b4a541a553857dd01a",
+       "conversation_id": "33b6344b344d49d8a119f21f22ff87f0",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Quận 3 · 48 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 3",
+        "ward": null,
         "address": "Quận 3",
         "area": 48.0,
         "bedrooms": null,
@@ -2152,22 +2204,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.14,
+      "seconds": 1.67,
       "price_check": null
      },
      {
       "user": "à nhầm, 52m2 chứ",
       "reply": {
-       "conversation_id": "fc023a09a4d140b4a541a553857dd01a",
+       "conversation_id": "33b6344b344d49d8a119f21f22ff87f0",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Quận 3 · 52 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 3",
+        "ward": null,
         "address": "Quận 3",
         "area": 52.0,
         "bedrooms": null,
@@ -2175,22 +2232,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.32,
+      "seconds": 1.55,
       "price_check": null
      },
      {
       "user": "2 lầu 3pn, ok luôn",
       "reply": {
-       "conversation_id": "fc023a09a4d140b4a541a553857dd01a",
+       "conversation_id": "33b6344b344d49d8a119f21f22ff87f0",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 52 m² tại Quận 3:\n- Giá/m²: 141.28 triệu VND/m²\n- Tổng giá: 7346.6 triệu VND (khoảng 7.35 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 58.26–241.08 triệu/m², tức 3029.5–12536.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 2.0 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Quận 3 trong dữ liệu huấn luyện (208.7 triệu/m²): thấp hơn median 32%\n- Lưu ý: Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch.\n- Chưa có mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà riêng 52 m² tại Quận 3:\n- Giá/m²: 161.64 triệu VND/m²\n- Tổng giá: 8405.3 triệu VND (khoảng 8.41 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 145.46–183.33 triệu/m², tức 7563.9–9533.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 2.1 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Quận 3 trong dữ liệu huấn luyện (211.3 triệu/m²): thấp hơn median 24%\n- Chưa có mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà riêng · Quận 3 · 52 m² · 3 phòng ngủ · 2 tầng",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 3",
+        "ward": null,
         "address": "Quận 3",
         "area": 52.0,
         "bedrooms": 3,
@@ -2199,36 +2261,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 141.28,
-        "total_price": 7346.6,
-        "price_per_m2_low": 58.26,
-        "price_per_m2_high": 241.08,
-        "distance_to_center_km": 2.0,
-        "district_median_per_m2": 208.67,
+        "price_per_m2": 161.64,
+        "total_price": 8405.3,
+        "price_per_m2_low": 145.46,
+        "price_per_m2_high": 183.33,
+        "schools_1km": 70,
+        "schools_3km": 510,
+        "distance_to_center_km": 2.1,
+        "district_median_per_m2": 211.3,
         "median_by_type": true,
-        "warnings": [
-         "Các cây trong mô hình bất đồng nhiều (khoảng tham khảo rất rộng), giá có thể lệch."
-        ]
-       }
+        "warnings": []
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 1.18,
+      "seconds": 2.08,
       "price_check": {
        "key": [
         "Quận 3",
         "nhà riêng",
         52.0
        ],
-       "price": 141.28,
-       "total": 7346.6,
+       "price": 161.64,
+       "total": 8405.3,
        "verdict": "IN",
-       "iqr": "False",
+       "iqr": "True",
        "ref": {
-        "n": 55,
-        "p10": 134.39,
-        "p25": 162.425,
-        "median": 214.29,
-        "p75": 251.865,
-        "p90": 278.74399999999997,
+        "n": 162,
+        "p10": 136.936,
+        "p25": 161.555,
+        "median": 205.92000000000002,
+        "p75": 249.5375,
+        "p90": 284.46200000000005,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -2243,13 +2310,13 @@
         }
        },
        "source": "tâm quận",
-       "distance": 2.0
+       "distance": 2.1
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "fc023a09a4d140b4a541a553857dd01a"
+    "conversation_id": "33b6344b344d49d8a119f21f22ff87f0"
    }
   ]
  },
@@ -2266,7 +2333,7 @@
   ],
   "pass": true,
   "status": "PASS",
-  "goong_unconfirmed": true,
+  "goong_unconfirmed": false,
   "issues": [],
   "warnings": [],
   "runs": [
@@ -2275,7 +2342,7 @@
      {
       "user": "nhà đường Tên Lửa bình tân, 64 m vuông, 1 trệt 2 lầu",
       "reply": {
-       "conversation_id": "f596c797cc224de4b59918e8a864eb01",
+       "conversation_id": "12bc262889ed4c4fbb5a5d51ca6f32f1",
        "mode": "prediction",
        "status": "collecting",
        "answer": "Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
@@ -2283,6 +2350,7 @@
        "fields": {
         "property_type": null,
         "district": "Bình Tân",
+        "ward": null,
         "address": "Tên Lửa",
         "area": 64.0,
         "bedrooms": null,
@@ -2292,22 +2360,29 @@
        "missing": [
         "property_type"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
-      "seconds": 1.29,
+      "seconds": 1.79,
       "price_check": null
      },
      {
       "user": "nhà riêng trong hẻm",
       "reply": {
-       "conversation_id": "f596c797cc224de4b59918e8a864eb01",
+       "conversation_id": "12bc262889ed4c4fbb5a5d51ca6f32f1",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Bình Tân · 64 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Bình Tân",
+        "ward": null,
         "address": "Tên Lửa",
         "area": 64.0,
         "bedrooms": null,
@@ -2315,22 +2390,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.61,
+      "seconds": 1.78,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "f596c797cc224de4b59918e8a864eb01",
+       "conversation_id": "12bc262889ed4c4fbb5a5d51ca6f32f1",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 64 m² tại Bình Tân:\n- Giá/m²: 95.89 triệu VND/m²\n- Tổng giá: 6137.0 triệu VND (khoảng 6.14 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 77.39–121.25 triệu/m², tức 4953.0–7760.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 10.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Bình Tân trong dữ liệu huấn luyện (99.8 triệu/m²): xấp xỉ median\n- Chưa có phòng ngủ, mặt tiền, số tầng nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà riêng 64 m² tại Bình Tân:\n- Giá/m²: 111.38 triệu VND/m²\n- Tổng giá: 7128.3 triệu VND (khoảng 7.13 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 86.60–130.20 triệu/m², tức 5542.4–8332.8 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 10.6 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà riêng tại Bình Tân trong dữ liệu huấn luyện (98.8 triệu/m²): cao hơn median 13%\n- Chưa có số tầng, phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà riêng · Bình Tân · 64 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Bình Tân",
+        "ward": null,
         "address": "Tên Lửa",
         "area": 64.0,
         "bedrooms": null,
@@ -2339,34 +2419,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 95.89,
-        "total_price": 6137.0,
-        "price_per_m2_low": 77.39,
-        "price_per_m2_high": 121.25,
-        "distance_to_center_km": 10.3,
-        "district_median_per_m2": 99.75,
+        "price_per_m2": 111.38,
+        "total_price": 7128.3,
+        "price_per_m2_low": 86.6,
+        "price_per_m2_high": 130.2,
+        "schools_1km": 37,
+        "schools_3km": 269,
+        "distance_to_center_km": 10.6,
+        "district_median_per_m2": 98.75,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.85,
+      "seconds": 0.48,
       "price_check": {
        "key": [
         "Bình Tân",
         "nhà riêng",
         64.0
        ],
-       "price": 95.89,
-       "total": 6137.0,
+       "price": 111.38,
+       "total": 7128.3,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 183,
-        "p10": 67.684,
-        "p25": 81.46000000000001,
-        "median": 97.53,
-        "p75": 113.485,
-        "p90": 131.85000000000002,
+        "n": 586,
+        "p10": 68.16499999999999,
+        "p25": 82.675,
+        "median": 98.67500000000001,
+        "p75": 115.6275,
+        "p90": 131.725,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -2380,14 +2467,14 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 10.3
+       "source": "Goong",
+       "distance": 10.6
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "f596c797cc224de4b59918e8a864eb01"
+    "conversation_id": "12bc262889ed4c4fbb5a5d51ca6f32f1"
    }
   ]
  },
@@ -2403,7 +2490,7 @@
   ],
   "pass": true,
   "status": "PASS",
-  "goong_unconfirmed": true,
+  "goong_unconfirmed": false,
   "issues": [],
   "warnings": [],
   "runs": [
@@ -2412,7 +2499,7 @@
      {
       "user": "can ho Botanica Premier, Tan Binh, 3pn, 95m2, chu dang chao 5 ty 2 co hop ly khong",
       "reply": {
-       "conversation_id": "200cd22633914c348f3505199d627dbd",
+       "conversation_id": "584a44781cbe4ad8b0da832a376a5776",
        "mode": "prediction",
        "status": "ready",
        "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
@@ -2420,6 +2507,7 @@
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Tân Bình",
+        "ward": null,
         "address": "Botanica Premier",
         "area": 95.0,
         "bedrooms": 3,
@@ -2427,22 +2515,26 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.18,
+      "seconds": 2.02,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "200cd22633914c348f3505199d627dbd",
+       "conversation_id": "584a44781cbe4ad8b0da832a376a5776",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 95 m² tại Tân Bình:\n- Giá/m²: 60.75 triệu VND/m²\n- Tổng giá: 5771.2 triệu VND (khoảng 5.77 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 44.97–84.21 triệu/m², tức 4272.1–7999.9 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 6.1 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Tân Bình trong dữ liệu huấn luyện (55.2 triệu/m²): cao hơn median 10%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho căn hộ chung cư 95 m² tại Tân Bình:\n- Giá/m²: 71.58 triệu VND/m²\n- Tổng giá: 6800.1 triệu VND (khoảng 6.80 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 52.50–100.00 triệu/m², tức 4987.5–9500.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 5.1 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median căn hộ chung cư tại Tân Bình trong dữ liệu huấn luyện (53.8 triệu/m²): cao hơn median 33%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "căn hộ chung cư · Tân Bình · 95 m² · 3 phòng ngủ",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Tân Bình",
+        "ward": null,
         "address": "Botanica Premier",
         "area": 95.0,
         "bedrooms": 3,
@@ -2451,34 +2543,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 60.75,
-        "total_price": 5771.2,
-        "price_per_m2_low": 44.97,
-        "price_per_m2_high": 84.21,
-        "distance_to_center_km": 6.1,
-        "district_median_per_m2": 55.2,
+        "price_per_m2": 71.58,
+        "total_price": 6800.1,
+        "price_per_m2_low": 52.5,
+        "price_per_m2_high": 100.0,
+        "schools_1km": 34,
+        "schools_3km": 363,
+        "distance_to_center_km": 5.1,
+        "district_median_per_m2": 53.8,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.66,
+      "seconds": 0.33,
       "price_check": {
        "key": [
         "Tân Bình",
         "căn hộ chung cư",
         95.0
        ],
-       "price": 60.75,
-       "total": 5771.2,
+       "price": 71.58,
+       "total": 6800.1,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 48,
-        "p10": 46.760999999999996,
-        "p25": 52.05,
-        "median": 71.55000000000001,
-        "p75": 78.47749999999999,
-        "p90": 82.61,
+        "n": 62,
+        "p10": 47.753,
+        "p25": 53.037499999999994,
+        "median": 66.985,
+        "p75": 77.505,
+        "p90": 81.039,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -2492,21 +2591,22 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 6.1
+       "source": "Goong",
+       "distance": 5.1
       }
      },
      {
       "user": "vậy 5 tỷ 2 có hợp lý không",
       "reply": {
-       "conversation_id": "200cd22633914c348f3505199d627dbd",
+       "conversation_id": "584a44781cbe4ad8b0da832a376a5776",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 95 m² tại Tân Bình:\n- Giá/m²: 60.75 triệu VND/m²\n- Tổng giá: 5771.2 triệu VND (khoảng 5.77 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 44.97–84.21 triệu/m², tức 4272.1–7999.9 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 6.1 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Tân Bình trong dữ liệu huấn luyện (55.2 triệu/m²): cao hơn median 10%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Mô hình cho 71.58 triệu/m² từ 11 đặc trưng; nó không tách riêng phần đóng góp của từng yếu tố, các số liệu liên quan là:\n- Cách trung tâm (Nhà thờ Đức Bà): 5.1 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median căn hộ chung cư tại Tân Bình trong dữ liệu huấn luyện (53.8 triệu/m²): cao hơn median 33%",
        "summary": "căn hộ chung cư · Tân Bình · 95 m² · 3 phòng ngủ",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Tân Bình",
+        "ward": null,
         "address": "Botanica Premier",
         "area": 95.0,
         "bedrooms": 3,
@@ -2515,55 +2615,30 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 60.75,
-        "total_price": 5771.2,
-        "price_per_m2_low": 44.97,
-        "price_per_m2_high": 84.21,
-        "distance_to_center_km": 6.1,
-        "district_median_per_m2": 55.2,
+        "price_per_m2": 71.58,
+        "total_price": 6800.1,
+        "price_per_m2_low": 52.5,
+        "price_per_m2_high": 100.0,
+        "schools_1km": 34,
+        "schools_3km": 363,
+        "distance_to_center_km": 5.1,
+        "district_median_per_m2": 53.8,
         "median_by_type": true,
         "warnings": []
-       }
-      },
-      "seconds": 1.25,
-      "price_check": {
-       "key": [
-        "Tân Bình",
-        "căn hộ chung cư",
-        95.0
-       ],
-       "price": 60.75,
-       "total": 5771.2,
-       "verdict": "IN",
-       "iqr": "True",
-       "ref": {
-        "n": 48,
-        "p10": 46.760999999999996,
-        "p25": 52.05,
-        "median": 71.55000000000001,
-        "p75": 78.47749999999999,
-        "p90": 82.61,
-        "source": "DB",
-        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
-        "csv": {
-         "n": 110,
-         "p10": 41.55,
-         "p25": 51.565,
-         "median": 65.495,
-         "p75": 80.94749999999999,
-         "p90": 83.418,
-         "source": "csv",
-         "note": "csv cùng diện tích"
-        }
        },
-       "source": "tâm quận",
-       "distance": 6.1
-      }
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
+      },
+      "seconds": 2.04,
+      "price_check": null
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "200cd22633914c348f3505199d627dbd"
+    "conversation_id": "584a44781cbe4ad8b0da832a376a5776"
    }
   ]
  },
@@ -2578,17 +2653,19 @@
    "ngoại suy"
   ],
   "pass": true,
-  "status": "PASS",
-  "goong_unconfirmed": true,
+  "status": "PASS-biên",
+  "goong_unconfirmed": false,
   "issues": [],
-  "warnings": [],
+  "warnings": [
+   "lượt 3 ('ok'): PASS (biên, dung sai 3%): GIÁ/M² 43.6 so với [P10,P90] = [44.7, 73.6] (median 57.4, n=380, DB cùng quận+loại+diện tích 0,6-1,6x)"
+  ],
   "runs": [
    {
     "turns": [
      {
       "user": "vinhomes grand park q9 căn 2pn 59m2",
       "reply": {
-       "conversation_id": "da936a22f24d49b2a443c287c2ecc50e",
+       "conversation_id": "3bbcaccafcf84baf9df82b2282ccc50b",
        "mode": "prediction",
        "status": "collecting",
        "answer": "Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
@@ -2596,6 +2673,7 @@
        "fields": {
         "property_type": null,
         "district": "Quận 9",
+        "ward": null,
         "address": "vinhomes grand park",
         "area": 59.0,
         "bedrooms": 2,
@@ -2605,15 +2683,21 @@
        "missing": [
         "property_type"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
-      "seconds": 1.18,
+      "seconds": 2.04,
       "price_check": null
      },
      {
       "user": "chung cư",
       "reply": {
-       "conversation_id": "da936a22f24d49b2a443c287c2ecc50e",
+       "conversation_id": "3bbcaccafcf84baf9df82b2282ccc50b",
        "mode": "prediction",
        "status": "ready",
        "answer": "Gõ ok để mình dự đoán giá, hoặc bổ sung thêm thông tin nếu bạn muốn.",
@@ -2621,6 +2705,7 @@
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 9",
+        "ward": null,
         "address": "vinhomes grand park",
         "area": 59.0,
         "bedrooms": 2,
@@ -2628,22 +2713,26 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.57,
+      "seconds": 2.34,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "da936a22f24d49b2a443c287c2ecc50e",
+       "conversation_id": "3bbcaccafcf84baf9df82b2282ccc50b",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 59 m² tại Quận 9:\n- Giá/m²: 46.41 triệu VND/m²\n- Tổng giá: 2738.2 triệu VND (khoảng 2.74 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 39.57–56.36 triệu/m², tức 2334.6–3325.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 12.9 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Quận 9 trong dữ liệu huấn luyện (52.5 triệu/m²): thấp hơn median 12%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho căn hộ chung cư 59 m² tại Quận 9:\n- Giá/m²: 43.56 triệu VND/m²\n- Tổng giá: 2570.0 triệu VND (khoảng 2.57 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 41.93–48.39 triệu/m², tức 2473.9–2855.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 15.7 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median căn hộ chung cư tại Quận 9 trong dữ liệu huấn luyện (54.3 triệu/m²): thấp hơn median 20%\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "căn hộ chung cư · Quận 9 · 59 m² · 2 phòng ngủ",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 9",
+        "ward": null,
         "address": "vinhomes grand park",
         "area": 59.0,
         "bedrooms": 2,
@@ -2652,34 +2741,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 46.41,
-        "total_price": 2738.2,
-        "price_per_m2_low": 39.57,
-        "price_per_m2_high": 56.36,
-        "distance_to_center_km": 12.9,
-        "district_median_per_m2": 52.54,
+        "price_per_m2": 43.56,
+        "total_price": 2570.0,
+        "price_per_m2_low": 41.93,
+        "price_per_m2_high": 48.39,
+        "schools_1km": 12,
+        "schools_3km": 56,
+        "distance_to_center_km": 15.7,
+        "district_median_per_m2": 54.26,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.81,
+      "seconds": 0.47,
       "price_check": {
        "key": [
         "Quận 9",
         "căn hộ chung cư",
         59.0
        ],
-       "price": 46.41,
-       "total": 2738.2,
-       "verdict": "IN",
+       "price": 43.56,
+       "total": 2570.0,
+       "verdict": "EDGE",
        "iqr": "False",
        "ref": {
-        "n": 217,
-        "p10": 44.263999999999996,
-        "p25": 50.35,
-        "median": 58.21,
-        "p75": 65.67,
-        "p90": 70.406,
+        "n": 380,
+        "p10": 44.676,
+        "p25": 50.0,
+        "median": 57.379999999999995,
+        "p75": 65.71,
+        "p90": 73.587,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -2693,14 +2789,16 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 12.9
+       "source": "Goong",
+       "distance": 15.7
       }
      }
     ],
     "issues": [],
-    "warnings": [],
-    "conversation_id": "da936a22f24d49b2a443c287c2ecc50e"
+    "warnings": [
+     "lượt 3 ('ok'): PASS (biên, dung sai 3%): GIÁ/M² 43.6 so với [P10,P90] = [44.7, 73.6] (median 57.4, n=380, DB cùng quận+loại+diện tích 0,6-1,6x)"
+    ],
+    "conversation_id": "3bbcaccafcf84baf9df82b2282ccc50b"
    }
   ]
  },
@@ -2716,26 +2814,24 @@
   ],
   "pass": true,
   "status": "PASS",
-  "goong_unconfirmed": true,
+  "goong_unconfirmed": false,
   "issues": [],
-  "warnings": [
-   "lượt 2 ('ok'): nhóm so sánh thưa (THƯA: nới ra mọi diện tích của quận+loại (DB), n=18)",
-   "lượt 3 ('còn nếu là 120m2'): nhóm so sánh thưa (THƯA: nới ra mọi diện tích của quận+loại (DB), n=18)"
-  ],
+  "warnings": [],
   "runs": [
    {
     "turns": [
      {
       "user": "liền kề Vạn Phúc City thủ đức 100m2 5 tầng",
       "reply": {
-       "conversation_id": "0b856242501d404f915d11af7bc02696",
+       "conversation_id": "784c685fe17e4750b6bcb61d28394c0b",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà biệt thự, liền kề · Thủ Đức · 100 m² · 5 tầng",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Thủ Đức",
+        "ward": null,
         "address": "Vạn Phúc City",
         "area": 100.0,
         "bedrooms": null,
@@ -2743,22 +2839,27 @@
         "floors": 5
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.3,
+      "seconds": 1.72,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "0b856242501d404f915d11af7bc02696",
+       "conversation_id": "784c685fe17e4750b6bcb61d28394c0b",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà biệt thự/liền kề 100 m² tại Thủ Đức:\n- Giá/m²: 172.50 triệu VND/m²\n- Tổng giá: 17250.0 triệu VND (khoảng 17.25 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 116.28–280.00 triệu/m², tức 11628.0–28000.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 9.0 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà biệt thự/liền kề tại Thủ Đức trong dữ liệu huấn luyện (190.8 triệu/m²): thấp hơn median 10%\n- Chưa có phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà biệt thự/liền kề 100 m² tại Thủ Đức:\n- Giá/m²: 200.25 triệu VND/m²\n- Tổng giá: 20025.0 triệu VND (khoảng 20.02 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 126.09–300.00 triệu/m², tức 12609.0–30000.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 7.5 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà biệt thự/liền kề tại Thủ Đức trong dữ liệu huấn luyện (125.0 triệu/m²): cao hơn median 60%\n- Chưa có phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà biệt thự, liền kề · Thủ Đức · 100 m² · 5 tầng",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Thủ Đức",
+        "ward": null,
         "address": "Vạn Phúc City",
         "area": 100.0,
         "bedrooms": null,
@@ -2767,36 +2868,43 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 172.5,
-        "total_price": 17250.0,
-        "price_per_m2_low": 116.28,
-        "price_per_m2_high": 280.0,
-        "distance_to_center_km": 9.0,
-        "district_median_per_m2": 190.78,
+        "price_per_m2": 200.25,
+        "total_price": 20025.0,
+        "price_per_m2_low": 126.09,
+        "price_per_m2_high": 300.0,
+        "schools_1km": 27,
+        "schools_3km": 150,
+        "distance_to_center_km": 7.5,
+        "district_median_per_m2": 125.0,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.77,
+      "seconds": 0.38,
       "price_check": {
        "key": [
         "Thủ Đức",
         "nhà biệt thự, liền kề",
         100.0
        ],
-       "price": 172.5,
-       "total": 17250.0,
+       "price": 200.25,
+       "total": 20025.0,
        "verdict": "IN",
-       "iqr": "True",
+       "iqr": "False",
        "ref": {
-        "n": 18,
-        "p10": 105.298,
-        "p25": 126.875,
-        "median": 191.505,
-        "p75": 223.4275,
-        "p90": 261.882,
+        "n": 22,
+        "p10": 115.594,
+        "p25": 120.74,
+        "median": 183.92000000000002,
+        "p75": 199.10750000000002,
+        "p90": 264.7320000000001,
         "source": "DB",
-        "note": "THƯA: nới ra mọi diện tích của quận+loại (DB)",
+        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
          "n": 127,
          "p10": 132.81,
@@ -2808,21 +2916,22 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 9.0
+       "source": "Goong",
+       "distance": 7.5
       }
      },
      {
       "user": "còn nếu là 120m2",
       "reply": {
-       "conversation_id": "0b856242501d404f915d11af7bc02696",
+       "conversation_id": "784c685fe17e4750b6bcb61d28394c0b",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Bạn vừa đổi diện tích 100 → 120. Giá/m² trước → sau: 172.50 → 173.39 triệu; tổng giá: 17250.0 → 20806.8 triệu VND.\nƯớc tính cho nhà biệt thự/liền kề 120 m² tại Thủ Đức:\n- Giá/m²: 173.39 triệu VND/m²\n- Tổng giá: 20806.8 triệu VND (khoảng 20.81 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 116.28–280.00 triệu/m², tức 13953.6–33600.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 9.0 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà biệt thự/liền kề tại Thủ Đức trong dữ liệu huấn luyện (190.8 triệu/m²): thấp hơn median 9%\n- Chưa có phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Bạn vừa đổi diện tích 100 → 120. Giá/m² trước → sau: 200.25 → 201.00 triệu; tổng giá: 20025.0 → 24120.0 triệu VND.\nƯớc tính cho nhà biệt thự/liền kề 120 m² tại Thủ Đức:\n- Giá/m²: 201.00 triệu VND/m²\n- Tổng giá: 24120.0 triệu VND (khoảng 24.12 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 126.47–300.00 triệu/m², tức 15176.4–36000.0 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 7.5 km (tọa độ lấy từ địa chỉ qua Goong)\n- So với median nhà biệt thự/liền kề tại Thủ Đức trong dữ liệu huấn luyện (125.0 triệu/m²): cao hơn median 61%\n- Chưa có phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà biệt thự, liền kề · Thủ Đức · 120 m² · 5 tầng",
        "fields": {
         "property_type": "nhà biệt thự, liền kề",
         "district": "Thủ Đức",
+        "ward": null,
         "address": "Vạn Phúc City",
         "area": 120.0,
         "bedrooms": null,
@@ -2831,36 +2940,43 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 173.39,
-        "total_price": 20806.8,
-        "price_per_m2_low": 116.28,
-        "price_per_m2_high": 280.0,
-        "distance_to_center_km": 9.0,
-        "district_median_per_m2": 190.78,
+        "price_per_m2": 201.0,
+        "total_price": 24120.0,
+        "price_per_m2_low": 126.47,
+        "price_per_m2_high": 300.0,
+        "schools_1km": 27,
+        "schools_3km": 150,
+        "distance_to_center_km": 7.5,
+        "district_median_per_m2": 125.0,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 1.24,
+      "seconds": 2.11,
       "price_check": {
        "key": [
         "Thủ Đức",
         "nhà biệt thự, liền kề",
         120.0
        ],
-       "price": 173.39,
-       "total": 20806.8,
+       "price": 201.0,
+       "total": 24120.0,
        "verdict": "IN",
-       "iqr": "True",
+       "iqr": "False",
        "ref": {
-        "n": 18,
-        "p10": 105.298,
-        "p25": 126.875,
-        "median": 191.505,
-        "p75": 223.4275,
-        "p90": 261.882,
+        "n": 25,
+        "p10": 119.122,
+        "p25": 132.5,
+        "median": 185.23,
+        "p75": 200.0,
+        "p90": 269.854,
         "source": "DB",
-        "note": "THƯA: nới ra mọi diện tích của quận+loại (DB)",
+        "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
          "n": 136,
          "p10": 133.23000000000002,
@@ -2872,17 +2988,14 @@
          "note": "csv cùng diện tích"
         }
        },
-       "source": "tâm quận",
-       "distance": 9.0
+       "source": "Goong",
+       "distance": 7.5
       }
      }
     ],
     "issues": [],
-    "warnings": [
-     "lượt 2 ('ok'): nhóm so sánh thưa (THƯA: nới ra mọi diện tích của quận+loại (DB), n=18)",
-     "lượt 3 ('còn nếu là 120m2'): nhóm so sánh thưa (THƯA: nới ra mọi diện tích của quận+loại (DB), n=18)"
-    ],
-    "conversation_id": "0b856242501d404f915d11af7bc02696"
+    "warnings": [],
+    "conversation_id": "784c685fe17e4750b6bcb61d28394c0b"
    }
   ]
  },
@@ -2907,14 +3020,15 @@
      {
       "user": "nhà riêng quận 12 80m2",
       "reply": {
-       "conversation_id": "839549f9ae15462a85c4e55c1b1f9f63",
+       "conversation_id": "61d1a066ec1849e39a8649675fb89323",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Quận 12 · 80 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 12",
+        "ward": null,
         "address": "Quận 12",
         "area": 80.0,
         "bedrooms": null,
@@ -2922,22 +3036,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.3,
+      "seconds": 1.91,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "839549f9ae15462a85c4e55c1b1f9f63",
+       "conversation_id": "61d1a066ec1849e39a8649675fb89323",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 80 m² tại Quận 12:\n- Giá/m²: 81.48 triệu VND/m²\n- Tổng giá: 6518.4 triệu VND (khoảng 6.52 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 69.50–98.76 triệu/m², tức 5560.0–7900.8 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 10.9 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Quận 12 trong dữ liệu huấn luyện (91.4 triệu/m²): thấp hơn median 11%\n- Chưa có phòng ngủ, mặt tiền, số tầng nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà riêng 80 m² tại Quận 12:\n- Giá/m²: 68.96 triệu VND/m²\n- Tổng giá: 5516.8 triệu VND (khoảng 5.52 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 52.08–97.39 triệu/m², tức 4166.4–7791.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 10.9 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Quận 12 trong dữ liệu huấn luyện (87.1 triệu/m²): thấp hơn median 21%\n- Chưa có số tầng, phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà riêng · Quận 12 · 80 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Quận 12",
+        "ward": null,
         "address": "Quận 12",
         "area": 80.0,
         "bedrooms": null,
@@ -2946,34 +3065,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 81.48,
-        "total_price": 6518.4,
-        "price_per_m2_low": 69.5,
-        "price_per_m2_high": 98.76,
+        "price_per_m2": 68.96,
+        "total_price": 5516.8,
+        "price_per_m2_low": 52.08,
+        "price_per_m2_high": 97.39,
+        "schools_1km": 19,
+        "schools_3km": 278,
         "distance_to_center_km": 10.9,
-        "district_median_per_m2": 91.43,
+        "district_median_per_m2": 87.1,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.03,
+      "seconds": 0.13,
       "price_check": {
        "key": [
         "Quận 12",
         "nhà riêng",
         80.0
        ],
-       "price": 81.48,
-       "total": 6518.4,
+       "price": 68.96,
+       "total": 5516.8,
        "verdict": "IN",
-       "iqr": "True",
+       "iqr": "False",
        "ref": {
-        "n": 191,
-        "p10": 57.02,
-        "p25": 75.32499999999999,
-        "median": 98.75,
-        "p75": 114.62,
-        "p90": 131.45,
+        "n": 478,
+        "p10": 53.772999999999996,
+        "p25": 69.0775,
+        "median": 91.46000000000001,
+        "p75": 110.27000000000001,
+        "p90": 126.559,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -2994,7 +3120,7 @@
      {
       "user": "reset",
       "reply": {
-       "conversation_id": "839549f9ae15462a85c4e55c1b1f9f63",
+       "conversation_id": "61d1a066ec1849e39a8649675fb89323",
        "mode": "prediction",
        "status": "collecting",
        "answer": "Đã xoá thông tin cũ, mình bắt đầu một bất động sản mới. Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
@@ -3002,6 +3128,7 @@
        "fields": {
         "property_type": null,
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -3013,22 +3140,29 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
-      "seconds": 0.0,
+      "seconds": 0.01,
       "price_check": null
      },
      {
       "user": "chung cư quận 8 55m2",
       "reply": {
-       "conversation_id": "839549f9ae15462a85c4e55c1b1f9f63",
+       "conversation_id": "61d1a066ec1849e39a8649675fb89323",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Có mấy phòng ngủ? (mô hình dùng số phòng ngủ để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "căn hộ chung cư · Quận 8 · 55 m²",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 8",
+        "ward": null,
         "address": "Quận 8",
         "area": 55.0,
         "bedrooms": null,
@@ -3036,22 +3170,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.29,
+      "seconds": 2.0,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "839549f9ae15462a85c4e55c1b1f9f63",
+       "conversation_id": "61d1a066ec1849e39a8649675fb89323",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho căn hộ chung cư 55 m² tại Quận 8:\n- Giá/m²: 51.67 triệu VND/m²\n- Tổng giá: 2841.8 triệu VND (khoảng 2.84 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 46.20–61.76 triệu/m², tức 2541.0–3396.8 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 6.8 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Quận 8 trong dữ liệu huấn luyện (47.4 triệu/m²): cao hơn median 9%\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho căn hộ chung cư 55 m² tại Quận 8:\n- Giá/m²: 48.73 triệu VND/m²\n- Tổng giá: 2680.1 triệu VND (khoảng 2.68 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 40.44–62.50 triệu/m², tức 2224.2–3437.5 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 6.5 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median căn hộ chung cư tại Quận 8 trong dữ liệu huấn luyện (49.2 triệu/m²): xấp xỉ median\n- Chưa có phòng ngủ nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "căn hộ chung cư · Quận 8 · 55 m²",
        "fields": {
         "property_type": "căn hộ chung cư",
         "district": "Quận 8",
+        "ward": null,
         "address": "Quận 8",
         "area": 55.0,
         "bedrooms": null,
@@ -3060,34 +3199,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 51.67,
-        "total_price": 2841.8,
-        "price_per_m2_low": 46.2,
-        "price_per_m2_high": 61.76,
-        "distance_to_center_km": 6.8,
-        "district_median_per_m2": 47.37,
+        "price_per_m2": 48.73,
+        "total_price": 2680.1,
+        "price_per_m2_low": 40.44,
+        "price_per_m2_high": 62.5,
+        "schools_1km": 29,
+        "schools_3km": 284,
+        "distance_to_center_km": 6.5,
+        "district_median_per_m2": 49.24,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.03,
+      "seconds": 0.16,
       "price_check": {
        "key": [
         "Quận 8",
         "căn hộ chung cư",
         55.0
        ],
-       "price": 51.67,
-       "total": 2841.8,
+       "price": 48.73,
+       "total": 2680.1,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 94,
-        "p10": 35.791,
-        "p25": 41.54,
-        "median": 52.185,
-        "p75": 62.8675,
-        "p90": 66.39,
+        "n": 107,
+        "p10": 35.254,
+        "p25": 40.79,
+        "median": 50.0,
+        "p75": 62.5,
+        "p90": 66.18,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -3102,13 +3248,13 @@
         }
        },
        "source": "tâm quận",
-       "distance": 6.8
+       "distance": 6.5
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "839549f9ae15462a85c4e55c1b1f9f63"
+    "conversation_id": "61d1a066ec1849e39a8649675fb89323"
    }
   ]
  },
@@ -3133,14 +3279,15 @@
      {
       "user": "bán nhà ở Thuận An Bình Dương 100m2 giá bao nhiêu",
       "reply": {
-       "conversation_id": "0360ee0bd96b400b9cb1fa216daf81c0",
+       "conversation_id": "f37c2dbd7dfd43dd9929e3d0e51bf941",
        "mode": "prediction",
        "status": "out_of_scope",
-       "answer": "Mình chỉ hỗ trợ định giá nhà đất để bán ở 24 quận/huyện TP.HCM (địa giới cũ). Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
+       "answer": "Mình chỉ hỗ trợ định giá nhà đất để bán ở 24 quận/huyện cũ của TP.HCM. Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
        "summary": "",
        "fields": {
         "property_type": null,
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -3152,15 +3299,21 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
-      "seconds": 1.35,
+      "seconds": 1.58,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "0360ee0bd96b400b9cb1fa216daf81c0",
+       "conversation_id": "f37c2dbd7dfd43dd9929e3d0e51bf941",
        "mode": "prediction",
        "status": "collecting",
        "answer": "Mình chưa dự đoán được vì còn thiếu thông tin bắt buộc. Bạn muốn định giá loại nhà đất nào: căn hộ chung cư, nhà riêng, nhà biệt thự/liền kề, nhà mặt phố hay đất?",
@@ -3168,6 +3321,7 @@
        "fields": {
         "property_type": null,
         "district": null,
+        "ward": null,
         "address": null,
         "area": null,
         "bedrooms": null,
@@ -3179,22 +3333,29 @@
         "district",
         "area"
        ],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Căn hộ chung cư",
+        "Nhà riêng",
+        "Nhà mặt phố",
+        "Đất"
+       ]
       },
-      "seconds": 0.0,
+      "seconds": 0.01,
       "price_check": null
      },
      {
       "user": "nha rieng tan phu 90m2",
       "reply": {
-       "conversation_id": "0360ee0bd96b400b9cb1fa216daf81c0",
+       "conversation_id": "f37c2dbd7dfd43dd9929e3d0e51bf941",
        "mode": "prediction",
        "status": "ready",
-       "answer": "Đã đủ thông tin bắt buộc. Bạn có thể thêm phòng ngủ, mặt tiền, số tầng để ước tính sát hơn, hoặc gõ ok để dự đoán ngay.",
+       "answer": "Nhà có mấy tầng? (mô hình dùng số tầng để ước tính sát hơn) Gõ \"bỏ qua\" nếu không rõ, hoặc gõ ok để dự đoán ngay.",
        "summary": "nhà riêng · Tân Phú · 90 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Tân Phú",
+        "ward": null,
         "address": "Tân Phú",
         "area": 90.0,
         "bedrooms": null,
@@ -3202,22 +3363,27 @@
         "floors": null
        },
        "missing": [],
-       "prediction": null
+       "prediction": null,
+       "suggestions": [
+        "Bỏ qua",
+        "Dự đoán ngay"
+       ]
       },
-      "seconds": 1.41,
+      "seconds": 2.12,
       "price_check": null
      },
      {
       "user": "ok",
       "reply": {
-       "conversation_id": "0360ee0bd96b400b9cb1fa216daf81c0",
+       "conversation_id": "f37c2dbd7dfd43dd9929e3d0e51bf941",
        "mode": "prediction",
        "status": "predicted",
-       "answer": "Ước tính cho nhà riêng 90 m² tại Tân Phú:\n- Giá/m²: 103.37 triệu VND/m²\n- Tổng giá: 9303.3 triệu VND (khoảng 9.30 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 71.59–143.68 triệu/m², tức 6443.1–12931.2 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 8.3 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Tân Phú trong dữ liệu huấn luyện (109.9 triệu/m²): thấp hơn median 6%\n- Chưa có phòng ngủ, mặt tiền, số tầng nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
+       "answer": "Ước tính cho nhà riêng 90 m² tại Tân Phú:\n- Giá/m²: 98.80 triệu VND/m²\n- Tổng giá: 8892.0 triệu VND (khoảng 8.89 tỷ)\n- Khoảng tham khảo, không phải khoảng tin cậy (phân vị 10–90 của các cây trong mô hình): 86.67–106.05 triệu/m², tức 7800.3–9544.5 triệu VND\n- Cách trung tâm (Nhà thờ Đức Bà): 8.1 km (không xác định được địa chỉ cụ thể, dùng tâm quận)\n- So với median nhà riêng tại Tân Phú trong dữ liệu huấn luyện (112.4 triệu/m²): thấp hơn median 12%\n- Chưa có số tầng, phòng ngủ, mặt tiền nên mô hình dùng giá trị trung vị.\nĐây là ước tính tham khảo từ mô hình học máy trên tin đăng batdongsan, không phải giá giao dịch thực tế.\nBạn có thể sửa thông tin (vd. \"đổi diện tích 100m2\") để dự đoán lại, hoặc gõ reset để định giá BĐS khác.",
        "summary": "nhà riêng · Tân Phú · 90 m²",
        "fields": {
         "property_type": "nhà riêng",
         "district": "Tân Phú",
+        "ward": null,
         "address": "Tân Phú",
         "area": 90.0,
         "bedrooms": null,
@@ -3226,34 +3392,41 @@
        },
        "missing": [],
        "prediction": {
-        "price_per_m2": 103.37,
-        "total_price": 9303.3,
-        "price_per_m2_low": 71.59,
-        "price_per_m2_high": 143.68,
-        "distance_to_center_km": 8.3,
-        "district_median_per_m2": 109.86,
+        "price_per_m2": 98.8,
+        "total_price": 8892.0,
+        "price_per_m2_low": 86.67,
+        "price_per_m2_high": 106.05,
+        "schools_1km": 76,
+        "schools_3km": 440,
+        "distance_to_center_km": 8.1,
+        "district_median_per_m2": 112.36,
         "median_by_type": true,
         "warnings": []
-       }
+       },
+       "suggestions": [
+        "Vì sao giá này?",
+        "Mô hình dùng gì?",
+        "Bắt đầu lại"
+       ]
       },
-      "seconds": 0.03,
+      "seconds": 0.16,
       "price_check": {
        "key": [
         "Tân Phú",
         "nhà riêng",
         90.0
        ],
-       "price": 103.37,
-       "total": 9303.3,
+       "price": 98.8,
+       "total": 8892.0,
        "verdict": "IN",
        "iqr": "True",
        "ref": {
-        "n": 111,
-        "p10": 86.96,
-        "p25": 95.93,
-        "median": 108.54,
-        "p75": 125.94,
-        "p90": 151.32,
+        "n": 354,
+        "p10": 82.217,
+        "p25": 94.73,
+        "median": 108.38,
+        "p75": 127.195,
+        "p90": 148.081,
         "source": "DB",
         "note": "DB cùng quận+loại+diện tích 0,6-1,6x",
         "csv": {
@@ -3268,13 +3441,13 @@
         }
        },
        "source": "tâm quận",
-       "distance": 8.3
+       "distance": 8.1
       }
      }
     ],
     "issues": [],
     "warnings": [],
-    "conversation_id": "0360ee0bd96b400b9cb1fa216daf81c0"
+    "conversation_id": "f37c2dbd7dfd43dd9929e3d0e51bf941"
    }
   ]
  }

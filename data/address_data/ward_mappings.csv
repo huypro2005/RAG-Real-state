@@ -1,0 +1,309 @@
+old_ward,old_district,new_ward,is_partial
+Thị trấn Tân Túc,Huyện Bình Chánh,Xã Tân Nhựt,false
+Xã An Phú Tây,Huyện Bình Chánh,Phường Bình Đông,true
+Xã An Phú Tây,Huyện Bình Chánh,Xã Bình Chánh,true
+Xã Bình Chánh,Huyện Bình Chánh,Xã Bình Chánh,false
+Xã Bình Hưng,Huyện Bình Chánh,Xã Bình Hưng,false
+Xã Bình Lợi,Huyện Bình Chánh,Xã Bình Lợi,false
+Xã Hưng Long,Huyện Bình Chánh,Xã Hưng Long,false
+Xã Lê Minh Xuân,Huyện Bình Chánh,Xã Bình Lợi,false
+Xã Phong Phú,Huyện Bình Chánh,Xã Bình Hưng,false
+Xã Phạm Văn Hai,Huyện Bình Chánh,Xã Tân Vĩnh Lộc,true
+Xã Phạm Văn Hai,Huyện Bình Chánh,Xã Vĩnh Lộc,true
+Xã Qui Đức,Huyện Bình Chánh,Xã Hưng Long,false
+Xã Tân Kiên,Huyện Bình Chánh,Phường Tân Tạo,true
+Xã Tân Kiên,Huyện Bình Chánh,Xã Tân Nhựt,true
+Xã Tân Nhựt,Huyện Bình Chánh,Xã Tân Nhựt,false
+Xã Tân Quý Tây,Huyện Bình Chánh,Xã Bình Chánh,false
+Xã Vĩnh Lộc A,Huyện Bình Chánh,Xã Vĩnh Lộc,false
+Xã Vĩnh Lộc B,Huyện Bình Chánh,Xã Tân Vĩnh Lộc,false
+Xã Đa Phước,Huyện Bình Chánh,Xã Hưng Long,false
+Thị trấn Cần Thạnh,Huyện Cần Giờ,Xã Cần Giờ,false
+Xã An Thới Đông,Huyện Cần Giờ,Xã An Thới Đông,true
+Xã An Thới Đông,Huyện Cần Giờ,Xã Bình Khánh,true
+Xã Bình Khánh,Huyện Cần Giờ,Xã Bình Khánh,false
+Xã Long Hòa,Huyện Cần Giờ,Xã Cần Giờ,false
+Xã Lý Nhơn,Huyện Cần Giờ,Xã An Thới Đông,false
+Xã Tam Thôn Hiệp,Huyện Cần Giờ,Xã Bình Khánh,false
+Xã Thạnh An,Huyện Cần Giờ,Xã Thạnh An,false
+Thị trấn Củ Chi,Huyện Củ Chi,Xã Tân An Hội,false
+Xã An Nhơn Tây,Huyện Củ Chi,Xã An Nhơn Tây,false
+Xã An Phú,Huyện Củ Chi,Xã An Nhơn Tây,false
+Xã Bình Mỹ,Huyện Củ Chi,Xã Bình Mỹ,false
+Xã Hòa Phú,Huyện Củ Chi,Xã Bình Mỹ,false
+Xã Nhuận Đức,Huyện Củ Chi,Xã Nhuận Đức,false
+Xã Phú Hòa Đông,Huyện Củ Chi,Xã Phú Hòa Đông,false
+Xã Phú Mỹ Hưng,Huyện Củ Chi,Xã An Nhơn Tây,false
+Xã Phước Hiệp,Huyện Củ Chi,Xã Tân An Hội,false
+Xã Phước Thạnh,Huyện Củ Chi,Xã Thái Mỹ,false
+Xã Phước Vĩnh An,Huyện Củ Chi,Xã Củ Chi,false
+Xã Phạm Văn Cội,Huyện Củ Chi,Xã Nhuận Đức,false
+Xã Thái Mỹ,Huyện Củ Chi,Xã Thái Mỹ,false
+Xã Trung An,Huyện Củ Chi,Xã Bình Mỹ,false
+Xã Trung Lập Hạ,Huyện Củ Chi,Xã Nhuận Đức,false
+Xã Trung Lập Thượng,Huyện Củ Chi,Xã Thái Mỹ,false
+Xã Tân An Hội,Huyện Củ Chi,Xã Tân An Hội,false
+Xã Tân Phú Trung,Huyện Củ Chi,Xã Củ Chi,false
+Xã Tân Thông Hội,Huyện Củ Chi,Xã Củ Chi,false
+Xã Tân Thạnh Tây,Huyện Củ Chi,Xã Phú Hòa Đông,false
+Xã Tân Thạnh Đông,Huyện Củ Chi,Xã Phú Hòa Đông,false
+Thị trấn Hóc Môn,Huyện Hóc Môn,Xã Hóc Môn,false
+Xã Bà Điểm,Huyện Hóc Môn,Xã Bà Điểm,false
+Xã Nhị Bình,Huyện Hóc Môn,Xã Đông Thạnh,false
+Xã Thới Tam Thôn,Huyện Hóc Môn,Xã Đông Thạnh,false
+Xã Trung Chánh,Huyện Hóc Môn,Xã Bà Điểm,false
+Xã Tân Hiệp,Huyện Hóc Môn,Xã Hóc Môn,false
+Xã Tân Thới Nhì,Huyện Hóc Môn,Xã Xuân Thới Sơn,false
+Xã Tân Xuân,Huyện Hóc Môn,Xã Hóc Môn,false
+Xã Xuân Thới Sơn,Huyện Hóc Môn,Xã Xuân Thới Sơn,false
+Xã Xuân Thới Thượng,Huyện Hóc Môn,Xã Bà Điểm,false
+Xã Xuân Thới Đông,Huyện Hóc Môn,Xã Xuân Thới Sơn,false
+Xã Đông Thạnh,Huyện Hóc Môn,Xã Đông Thạnh,false
+Thị trấn Nhà Bè,Huyện Nhà Bè,Xã Nhà Bè,false
+Xã Hiệp Phước,Huyện Nhà Bè,Xã Hiệp Phước,false
+Xã Long Thới,Huyện Nhà Bè,Xã Hiệp Phước,false
+Xã Nhơn Đức,Huyện Nhà Bè,Xã Hiệp Phước,false
+Xã Phú Xuân,Huyện Nhà Bè,Xã Nhà Bè,false
+Xã Phước Kiển,Huyện Nhà Bè,Xã Nhà Bè,false
+Xã Phước Lộc,Huyện Nhà Bè,Xã Nhà Bè,false
+Phường Bến Nghé,Quận 1,Phường Sài Gòn,false
+Phường Bến Thành,Quận 1,Phường Bến Thành,false
+Phường Cô Giang,Quận 1,Phường Cầu Ông Lãnh,false
+Phường Cầu Kho,Quận 1,Phường Cầu Ông Lãnh,false
+Phường Cầu Ông Lãnh,Quận 1,Phường Bến Thành,true
+Phường Cầu Ông Lãnh,Quận 1,Phường Cầu Ông Lãnh,true
+Phường Nguyễn Cư Trinh,Quận 1,Phường Cầu Ông Lãnh,false
+Phường Nguyễn Thái Bình,Quận 1,Phường Bến Thành,true
+Phường Nguyễn Thái Bình,Quận 1,Phường Sài Gòn,true
+Phường Phạm Ngũ Lão,Quận 1,Phường Bến Thành,false
+Phường Tân Định,Quận 1,Phường Tân Định,false
+Phường Đa Kao,Quận 1,Phường Sài Gòn,true
+Phường Đa Kao,Quận 1,Phường Tân Định,true
+Phường 1,Quận 10,Phường Vườn Lài,false
+Phường 10,Quận 10,Phường Vườn Lài,false
+Phường 12,Quận 10,Phường Hòa Hưng,false
+Phường 13,Quận 10,Phường Hòa Hưng,false
+Phường 14,Quận 10,Phường Diên Hồng,true
+Phường 14,Quận 10,Phường Hòa Hưng,true
+Phường 15,Quận 10,Phường Hòa Hưng,false
+Phường 2,Quận 10,Phường Vườn Lài,false
+Phường 4,Quận 10,Phường Vườn Lài,false
+Phường 6,Quận 10,Phường Diên Hồng,false
+Phường 8,Quận 10,Phường Diên Hồng,false
+Phường 9,Quận 10,Phường Vườn Lài,false
+Phường 1,Quận 11,Phường Minh Phụng,false
+Phường 10,Quận 11,Phường Bình Thới,false
+Phường 11,Quận 11,Phường Phú Thọ,false
+Phường 14,Quận 11,Phường Hòa Bình,false
+Phường 15,Quận 11,Phường Phú Thọ,false
+Phường 16,Quận 11,Phường Minh Phụng,false
+Phường 3,Quận 11,Phường Bình Thới,false
+Phường 5,Quận 11,Phường Hòa Bình,false
+Phường 7,Quận 11,Phường Minh Phụng,false
+Phường 8,Quận 11,Phường Bình Thới,true
+Phường 8,Quận 11,Phường Phú Thọ,true
+Phường An Phú Đông,Quận 12,Phường An Phú Đông,false
+Phường Hiệp Thành,Quận 12,Phường Tân Thới Hiệp,false
+Phường Thạnh Lộc,Quận 12,Phường An Phú Đông,false
+Phường Thạnh Xuân,Quận 12,Phường Thới An,false
+Phường Thới An,Quận 12,Phường Thới An,false
+Phường Trung Mỹ Tây,Quận 12,Phường Trung Mỹ Tây,false
+Phường Tân Chánh Hiệp,Quận 12,Phường Trung Mỹ Tây,false
+Phường Tân Hưng Thuận,Quận 12,Phường Đông Hưng Thuận,false
+Phường Tân Thới Hiệp,Quận 12,Phường Tân Thới Hiệp,false
+Phường Tân Thới Nhất,Quận 12,Phường Đông Hưng Thuận,false
+Phường Đông Hưng Thuận,Quận 12,Phường Đông Hưng Thuận,false
+Phường 1,Quận 3,Phường Bàn Cờ,false
+Phường 11,Quận 3,Phường Nhiêu Lộc,false
+Phường 12,Quận 3,Phường Nhiêu Lộc,false
+Phường 14,Quận 3,Phường Nhiêu Lộc,false
+Phường 2,Quận 3,Phường Bàn Cờ,false
+Phường 3,Quận 3,Phường Bàn Cờ,false
+Phường 4,Quận 3,Phường Bàn Cờ,true
+Phường 4,Quận 3,Phường Xuân Hòa,true
+Phường 5,Quận 3,Phường Bàn Cờ,false
+Phường 9,Quận 3,Phường Nhiêu Lộc,false
+Phường Võ Thị Sáu,Quận 3,Phường Xuân Hòa,false
+Phường 1,Quận 4,Phường Vĩnh Hội,false
+Phường 13,Quận 4,Phường Xóm Chiếu,false
+Phường 15,Quận 4,Phường Khánh Hội,true
+Phường 15,Quận 4,Phường Xóm Chiếu,true
+Phường 16,Quận 4,Phường Xóm Chiếu,false
+Phường 18,Quận 4,Phường Xóm Chiếu,false
+Phường 2,Quận 4,Phường Khánh Hội,true
+Phường 2,Quận 4,Phường Vĩnh Hội,true
+Phường 3,Quận 4,Phường Vĩnh Hội,false
+Phường 4,Quận 4,Phường Khánh Hội,true
+Phường 4,Quận 4,Phường Vĩnh Hội,true
+Phường 8,Quận 4,Phường Khánh Hội,false
+Phường 9,Quận 4,Phường Khánh Hội,false
+Phường 1,Quận 5,Phường Chợ Quán,false
+Phường 11,Quận 5,Phường Chợ Lớn,false
+Phường 12,Quận 5,Phường Chợ Lớn,false
+Phường 13,Quận 5,Phường Chợ Lớn,false
+Phường 14,Quận 5,Phường Chợ Lớn,false
+Phường 2,Quận 5,Phường Chợ Quán,false
+Phường 4,Quận 5,Phường Chợ Quán,false
+Phường 5,Quận 5,Phường An Đông,false
+Phường 7,Quận 5,Phường An Đông,false
+Phường 9,Quận 5,Phường An Đông,false
+Phường 1,Quận 6,Phường Bình Tiên,false
+Phường 10,Quận 6,Phường Bình Phú,false
+Phường 11,Quận 6,Phường Bình Phú,false
+Phường 12,Quận 6,Phường Phú Lâm,false
+Phường 13,Quận 6,Phường Phú Lâm,false
+Phường 14,Quận 6,Phường Phú Lâm,false
+Phường 2,Quận 6,Phường Bình Tây,false
+Phường 7,Quận 6,Phường Bình Tiên,false
+Phường 8,Quận 6,Phường Bình Tiên,false
+Phường 9,Quận 6,Phường Bình Tây,false
+Phường Bình Thuận,Quận 7,Phường Tân Thuận,false
+Phường Phú Mỹ,Quận 7,Phường Phú Thuận,true
+Phường Phú Mỹ,Quận 7,Phường Tân Mỹ,true
+Phường Phú Thuận,Quận 7,Phường Phú Thuận,false
+Phường Tân Hưng,Quận 7,Phường Tân Hưng,false
+Phường Tân Kiểng,Quận 7,Phường Tân Hưng,false
+Phường Tân Phong,Quận 7,Phường Tân Hưng,false
+Phường Tân Phú,Quận 7,Phường Tân Mỹ,false
+Phường Tân Quy,Quận 7,Phường Tân Hưng,false
+Phường Tân Thuận Tây,Quận 7,Phường Tân Thuận,false
+Phường Tân Thuận Đông,Quận 7,Phường Tân Thuận,false
+Phường 14,Quận 8,Phường Phú Định,false
+Phường 15,Quận 8,Phường Phú Định,false
+Phường 16,Quận 8,Phường Bình Phú,true
+Phường 16,Quận 8,Phường Phú Định,true
+Phường 16,Quận 8,Xã Tân Nhựt,true
+Phường 4,Quận 8,Phường Chánh Hưng,false
+Phường 5,Quận 8,Phường Bình Đông,true
+Phường 5,Quận 8,Phường Chánh Hưng,true
+Phường 6,Quận 8,Phường Bình Đông,false
+Phường 7,Quận 8,Phường Bình Đông,true
+Phường 7,Quận 8,Xã Bình Hưng,true
+Phường Hưng Phú,Quận 8,Phường Chánh Hưng,false
+Phường Rạch Ông,Quận 8,Phường Chánh Hưng,false
+Phường Xóm Củi,Quận 8,Phường Phú Định,false
+Phường 1,Quận Bình Thạnh,Phường Gia Định,false
+Phường 11,Quận Bình Thạnh,Phường Bình Lợi Trung,false
+Phường 12,Quận Bình Thạnh,Phường Bình Thạnh,false
+Phường 13,Quận Bình Thạnh,Phường Bình Lợi Trung,false
+Phường 14,Quận Bình Thạnh,Phường Bình Thạnh,false
+Phường 17,Quận Bình Thạnh,Phường Gia Định,false
+Phường 19,Quận Bình Thạnh,Phường Thạnh Mỹ Tây,false
+Phường 2,Quận Bình Thạnh,Phường Gia Định,false
+Phường 22,Quận Bình Thạnh,Phường Thạnh Mỹ Tây,false
+Phường 25,Quận Bình Thạnh,Phường Thạnh Mỹ Tây,false
+Phường 26,Quận Bình Thạnh,Phường Bình Thạnh,false
+Phường 27,Quận Bình Thạnh,Phường Bình Quới,false
+Phường 28,Quận Bình Thạnh,Phường Bình Quới,false
+Phường 5,Quận Bình Thạnh,Phường Bình Lợi Trung,false
+Phường 7,Quận Bình Thạnh,Phường Gia Định,false
+Phường An Lạc,Quận Bình Tân,Phường An Lạc,false
+Phường An Lạc A,Quận Bình Tân,Phường An Lạc,false
+Phường Bình Hưng Hòa,Quận Bình Tân,Phường Bình Hưng Hòa,false
+Phường Bình Hưng Hòa A,Quận Bình Tân,Phường Bình Hưng Hòa,true
+Phường Bình Hưng Hòa A,Quận Bình Tân,Phường Bình Trị Đông,true
+Phường Bình Hưng Hòa B,Quận Bình Tân,Phường Bình Tân,false
+Phường Bình Trị Đông,Quận Bình Tân,Phường Bình Trị Đông,false
+Phường Bình Trị Đông A,Quận Bình Tân,Phường Bình Trị Đông,true
+Phường Bình Trị Đông A,Quận Bình Tân,Phường Bình Tân,true
+Phường Bình Trị Đông B,Quận Bình Tân,Phường An Lạc,false
+Phường Tân Tạo,Quận Bình Tân,Phường Bình Tân,true
+Phường Tân Tạo,Quận Bình Tân,Phường Tân Tạo,true
+Phường Tân Tạo,Quận Bình Tân,Xã Tân Vĩnh Lộc,true
+Phường Tân Tạo A,Quận Bình Tân,Phường Tân Tạo,true
+Phường Tân Tạo A,Quận Bình Tân,Xã Tân Nhựt,true
+Phường 1,Quận Gò Vấp,Phường Hạnh Thông,false
+Phường 10,Quận Gò Vấp,Phường Gò Vấp,false
+Phường 11,Quận Gò Vấp,Phường Thông Tây Hội,false
+Phường 12,Quận Gò Vấp,Phường An Hội Tây,false
+Phường 14,Quận Gò Vấp,Phường An Hội Tây,false
+Phường 15,Quận Gò Vấp,Phường An Hội Đông,false
+Phường 16,Quận Gò Vấp,Phường An Hội Đông,false
+Phường 17,Quận Gò Vấp,Phường Gò Vấp,false
+Phường 3,Quận Gò Vấp,Phường Hạnh Thông,false
+Phường 5,Quận Gò Vấp,Phường An Nhơn,false
+Phường 6,Quận Gò Vấp,Phường An Nhơn,false
+Phường 8,Quận Gò Vấp,Phường Thông Tây Hội,false
+Phường 1,Quận Phú Nhuận,Phường Cầu Kiệu,false
+Phường 10,Quận Phú Nhuận,Phường Phú Nhuận,false
+Phường 11,Quận Phú Nhuận,Phường Phú Nhuận,false
+Phường 13,Quận Phú Nhuận,Phường Phú Nhuận,false
+Phường 15,Quận Phú Nhuận,Phường Cầu Kiệu,true
+Phường 15,Quận Phú Nhuận,Phường Phú Nhuận,true
+Phường 2,Quận Phú Nhuận,Phường Cầu Kiệu,false
+Phường 4,Quận Phú Nhuận,Phường Đức Nhuận,false
+Phường 5,Quận Phú Nhuận,Phường Đức Nhuận,false
+Phường 7,Quận Phú Nhuận,Phường Cầu Kiệu,false
+Phường 8,Quận Phú Nhuận,Phường Phú Nhuận,false
+Phường 9,Quận Phú Nhuận,Phường Đức Nhuận,false
+Phường 1,Quận Tân Bình,Phường Tân Sơn Hòa,false
+Phường 10,Quận Tân Bình,Phường Bảy Hiền,false
+Phường 11,Quận Tân Bình,Phường Bảy Hiền,false
+Phường 12,Quận Tân Bình,Phường Bảy Hiền,false
+Phường 13,Quận Tân Bình,Phường Tân Bình,false
+Phường 14,Quận Tân Bình,Phường Tân Bình,false
+Phường 15,Quận Tân Bình,Phường Tân Bình,true
+Phường 15,Quận Tân Bình,Phường Tân Sơn,true
+Phường 2,Quận Tân Bình,Phường Tân Sơn Hòa,false
+Phường 3,Quận Tân Bình,Phường Tân Sơn Hòa,false
+Phường 4,Quận Tân Bình,Phường Tân Sơn Nhất,false
+Phường 5,Quận Tân Bình,Phường Tân Sơn Nhất,false
+Phường 6,Quận Tân Bình,Phường Tân Hòa,false
+Phường 7,Quận Tân Bình,Phường Tân Sơn Nhất,false
+Phường 8,Quận Tân Bình,Phường Tân Hòa,false
+Phường 9,Quận Tân Bình,Phường Tân Hòa,false
+Phường Hiệp Tân,Quận Tân Phú,Phường Phú Thạnh,false
+Phường Hòa Thạnh,Quận Tân Phú,Phường Tân Phú,false
+Phường Phú Thạnh,Quận Tân Phú,Phường Phú Thạnh,false
+Phường Phú Thọ Hòa,Quận Tân Phú,Phường Phú Thọ Hòa,false
+Phường Phú Trung,Quận Tân Phú,Phường Tân Phú,false
+Phường Sơn Kỳ,Quận Tân Phú,Phường Bình Hưng Hòa,true
+Phường Sơn Kỳ,Quận Tân Phú,Phường Tân Sơn Nhì,true
+Phường Sơn Kỳ,Quận Tân Phú,Phường Tây Thạnh,true
+Phường Tân Quý,Quận Tân Phú,Phường Phú Thọ Hòa,true
+Phường Tân Quý,Quận Tân Phú,Phường Tân Sơn Nhì,true
+Phường Tân Sơn Nhì,Quận Tân Phú,Phường Tân Sơn Nhì,false
+Phường Tân Thành,Quận Tân Phú,Phường Phú Thọ Hòa,true
+Phường Tân Thành,Quận Tân Phú,Phường Tân Phú,true
+Phường Tân Thành,Quận Tân Phú,Phường Tân Sơn Nhì,true
+Phường Tân Thới Hòa,Quận Tân Phú,Phường Phú Thạnh,true
+Phường Tân Thới Hòa,Quận Tân Phú,Phường Tân Phú,true
+Phường Tây Thạnh,Quận Tân Phú,Phường Tây Thạnh,false
+Phường An Khánh,Thành phố Thủ Đức,Phường An Khánh,false
+Phường An Lợi Đông,Thành phố Thủ Đức,Phường An Khánh,false
+Phường An Phú,Thành phố Thủ Đức,Phường An Khánh,true
+Phường An Phú,Thành phố Thủ Đức,Phường Bình Trưng,true
+Phường Bình Chiểu,Thành phố Thủ Đức,Phường Tam Bình,false
+Phường Bình Thọ,Thành phố Thủ Đức,Phường Thủ Đức,false
+Phường Bình Trưng Tây,Thành phố Thủ Đức,Phường Bình Trưng,false
+Phường Bình Trưng Đông,Thành phố Thủ Đức,Phường Bình Trưng,false
+Phường Cát Lái,Thành phố Thủ Đức,Phường Cát Lái,false
+Phường Hiệp Bình Chánh,Thành phố Thủ Đức,Phường Hiệp Bình,false
+Phường Hiệp Bình Phước,Thành phố Thủ Đức,Phường Hiệp Bình,false
+Phường Hiệp Phú,Thành phố Thủ Đức,Phường Tăng Nhơn Phú,false
+Phường Linh Chiểu,Thành phố Thủ Đức,Phường Thủ Đức,false
+Phường Linh Trung,Thành phố Thủ Đức,Phường Linh Xuân,false
+Phường Linh Tây,Thành phố Thủ Đức,Phường Linh Xuân,true
+Phường Linh Tây,Thành phố Thủ Đức,Phường Thủ Đức,true
+Phường Linh Xuân,Thành phố Thủ Đức,Phường Linh Xuân,false
+Phường Linh Đông,Thành phố Thủ Đức,Phường Hiệp Bình,true
+Phường Linh Đông,Thành phố Thủ Đức,Phường Thủ Đức,true
+Phường Long Bình,Thành phố Thủ Đức,Phường Long Bình,false
+Phường Long Phước,Thành phố Thủ Đức,Phường Long Phước,false
+Phường Long Thạnh Mỹ,Thành phố Thủ Đức,Phường Long Bình,true
+Phường Long Thạnh Mỹ,Thành phố Thủ Đức,Phường Tăng Nhơn Phú,true
+Phường Long Trường,Thành phố Thủ Đức,Phường Long Trường,false
+Phường Phú Hữu,Thành phố Thủ Đức,Phường Long Trường,false
+Phường Phước Bình,Thành phố Thủ Đức,Phường Phước Long,false
+Phường Phước Long A,Thành phố Thủ Đức,Phường Phước Long,false
+Phường Phước Long B,Thành phố Thủ Đức,Phường Phước Long,false
+Phường Tam Bình,Thành phố Thủ Đức,Phường Tam Bình,false
+Phường Tam Phú,Thành phố Thủ Đức,Phường Tam Bình,false
+Phường Thạnh Mỹ Lợi,Thành phố Thủ Đức,Phường Cát Lái,false
+Phường Thảo Điền,Thành phố Thủ Đức,Phường An Khánh,false
+Phường Thủ Thiêm,Thành phố Thủ Đức,Phường An Khánh,false
+Phường Trường Thạnh,Thành phố Thủ Đức,Phường Long Phước,false
+Phường Trường Thọ,Thành phố Thủ Đức,Phường Thủ Đức,false
+Phường Tân Phú,Thành phố Thủ Đức,Phường Tăng Nhơn Phú,false
+Phường Tăng Nhơn Phú A,Thành phố Thủ Đức,Phường Tăng Nhơn Phú,false
+Phường Tăng Nhơn Phú B,Thành phố Thủ Đức,Phường Tăng Nhơn Phú,false

@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.services.address import AddressMode, AreaIds, WardChoice
+
 PoiType = Literal["truong_hoc", "benh_vien", "cho"]
 POI_NAMES = {"truong_hoc": "trường học", "benh_vien": "bệnh viện", "cho": "chợ"}
 
@@ -25,9 +27,11 @@ PROPERTY_TYPES: dict[str, list[str]] = {
     "kho_xuong": ["Kho, nhà xưởng"],
 }
 
+# Ba trường khu vực của SearchConstraints, cùng thứ tự với AreaIds; "areas" là bỏ cả ba
+AREA_FIELDS = ("district_ids", "old_ward_ids", "new_ward_ids")
 # Trường được phép bỏ. near_pois.<loại> chỉ bỏ điều kiện POI của loại đó.
 ClearableField = Literal[
-    "price_min", "price_max", "property_types", "district_ids", "new_ward_ids",
+    "price_min", "price_max", "property_types", "areas",
     "area_min", "area_max", "bedrooms_min", "near_pois",
     "near_pois.truong_hoc", "near_pois.benh_vien", "near_pois.cho", "soft_query", "near_places",
 ]
@@ -36,7 +40,9 @@ Intent = Literal[
     "search", "refine", "relax", "answer_clarification", "ask_detail", "compare", "reset",
     "out_of_scope", "chitchat", "other_mode", "appraise",
 ]
-TurnStatus = Literal["ok", "need_clarification", "out_of_scope", "no_results", "answered"]
+# collecting: đang hỏi thêm điều kiện; ready: đã hỏi hết, chờ "ok" (search-confirm.md)
+TurnStatus = Literal["ok", "need_clarification", "out_of_scope", "no_results", "answered",
+                     "collecting", "ready"]
 
 
 class PoiConstraint(BaseModel):
@@ -79,13 +85,24 @@ class SearchConstraints(BaseModel):
     price_min_derived: bool = Field(default=False, exclude=True)
     property_types: list[str] = []  # giá trị nguyên văn của listings.property_type
     district_ids: list[int] = []    # districts_old.id
-    new_ward_ids: list[int] = []    # wards_new.id
+    old_ward_ids: list[int] = []    # wards_old.id; hoặc với district_ids
+    new_ward_ids: list[int] = []    # wards_new.id; và với hai trường trên
     area_min: float | None = None
     area_max: float | None = None
     bedrooms_min: int | None = None
     near_pois: list[PoiConstraint] = []
     near_places: list[PlaceConstraint] = []
     soft_query: str | None = None   # chỉ dùng để sắp xếp bằng vector, không lọc
+
+    @property
+    def area_ids(self) -> AreaIds:
+        return AreaIds(*(getattr(self, field) for field in AREA_FIELDS))
+
+    @property
+    def searchable(self) -> bool:
+        """Đủ để tìm: có khu vực, ngân sách hoặc địa điểm."""
+        return bool(any(self.area_ids) or self.near_places
+                    or self.price_min is not None or self.price_max is not None)
 
 
 class ConstraintDelta(BaseModel):
@@ -98,7 +115,7 @@ class ConstraintDelta(BaseModel):
     cheaper: bool = False  # "rẻ hơn chút": code giảm giá theo CHEAPER_FACTOR
     property_kinds: list[PropertyKind] = []
     district_names: list[str] = []
-    new_ward_names: list[str] = []
+    ward_names: list[str] = []  # phường/xã như trong câu; code phân biệt phường cũ và mới
     area_min: float | None = None
     area_max: float | None = None
     bedrooms_min: int | None = None
@@ -144,7 +161,7 @@ class RelaxOption(BaseModel):
     field: Literal["near_pois", "near_places", "price_max", "property_types", "location"]
     description: str     # "bỏ điều kiện gần bệnh viện", "tăng ngân sách lên 3,6 tỷ"
     result_count: int    # số tin người dùng sẽ thấy (đã gộp tin đăng lại) nếu chỉ nới điều này
-    message: str         # câu gửi lại nguyên văn làm tin nhắn tiếp theo để áp phương án này
+    message: str         # câu gửi lại nguyên văn để áp phương án này và tìm ngay
 
 
 class ChatTurnResult(BaseModel):
@@ -166,14 +183,22 @@ class ChatRequest(BaseModel):
     # Không giới hạn 1.000 ở đây: câu dài hơn được cắt và báo lại (spec mục 2), không trả 422.
     message: str = Field(min_length=1, max_length=20_000)
     as_of: date | None = None
+    address_mode: AddressMode = "old"  # công tắc "Địa chỉ cũ / Địa chỉ mới"
 
 
 class ConversationState(BaseModel):
     conversation_id: str
+    address_mode: AddressMode = "old"
     constraints: SearchConstraints = SearchConstraints()
     last_results: list[str] = []          # tối đa 5 listing_id theo thứ tự đã trả
     pending_question: str | None = None   # câu hỏi bổ sung đang chờ người dùng trả lời
     pending_value: float | None = None    # giá tối đa đang chờ xác nhận ("ừ" thì áp, spec 9 #29d)
     pending_places: list[PlaceConstraint] = []  # ứng viên địa điểm đang chờ người dùng chọn
+    pending_wards: list[WardChoice] = []  # phường đang chờ chọn quận ("Phường 14" có ở 11 quận)
+    pending_wards_add: bool = False       # câu đó còn khu vực khác: cộng thêm chứ không thay
+    postponed_places: list[PlaceRequest] = []  # địa điểm tra sau, khi đã rõ phường
+    postponed_text: str = ""                   # câu đã nêu các địa điểm đó
+    asked: list[str] = []                 # điều kiện đã gợi ý, mỗi điều kiện hỏi một lần
+    searched: SearchConstraints | None = None  # điều kiện của lần tìm gần nhất
     last_status: TurnStatus | None = None  # ok/no_results của lượt tìm gần nhất
     history: list[dict[str, str]] = []    # 6 lượt gần nhất: {"role", "content"}

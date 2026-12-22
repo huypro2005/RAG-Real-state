@@ -7,6 +7,7 @@ from collections.abc import Callable, Sequence
 from datetime import date
 from typing import Any, NamedTuple
 
+from app.services.address import AddressMode
 from app.services.formatting import (
     format_distance,
     format_number,
@@ -132,12 +133,16 @@ def is_vague_question(question: str) -> bool:
                 or set(folded.split()) & set(RANK_WORDS))
 
 
-def detail_answer(question: str, rows: Sequence[dict]) -> tuple[str, list[str]]:
+def detail_answer(
+    question: str, rows: Sequence[dict], mode: AddressMode = "old"
+) -> tuple[str, list[str]]:
     """(câu trả lời, id căn thắng nếu có vế "nhất") cho câu hỏi về các tin `rows`.
 
     "Chi tiết": mọi thuộc tính có dữ liệu. Còn lại tách thành vế: "rộng hơn/rẻ nhất" trả lời
     bằng căn thắng; một thuộc tính thì danh sách ngắn; ngoài ra mỗi căn một khối (thuộc tính
-    được hỏi hoặc bộ mặc định) kèm trích mô tả cho vế không khớp thuộc tính nào."""
+    được hỏi hoặc bộ mặc định) kèm trích mô tả cho vế không khớp thuộc tính nào. Địa chỉ của
+    chế độ `mode` đứng trước."""
+    rows = [{**row, "address": _both_addresses(row, mode)} for row in rows]
     detail = bool(DETAIL_PATTERN.search(fold(question)))
     clauses = [] if detail else CLAUSE_SPLIT.split(unicodedata.normalize("NFC", question).lower())
     rankings, winners, rest = [], [], []
@@ -252,21 +257,23 @@ def _excerpt(row: dict, keywords: set[str], normalize: Callable[[str], str]) -> 
     return best
 
 
+def _both_addresses(row: dict, mode: AddressMode) -> str | None:
+    """Địa chỉ cũ và mới do code nối, không trộn tên phường/quận của hai địa chỉ."""
+    columns = [("địa chỉ cũ", "old_address"), ("địa chỉ mới", "new_address")]
+    if mode == "new":
+        columns.reverse()
+    return "; ".join(f"{label}: {row[column]}" for label, column in columns
+                     if row.get(column)) or None
+
+
 def _build_facts(row: dict) -> dict:
     """Facts của một tin, mọi giá trị đã định dạng sẵn; cột NULL ghi "tin không ghi"."""
-    # Địa chỉ cũ và mới do code nối, không trộn tên phường/quận của hai địa chỉ
-    address = "; ".join(
-        f"{label}: {row[column]}"
-        for label, column in (("địa chỉ cũ", "old_address"), ("địa chỉ mới", "new_address"))
-        if row.get(column)
-    )
-    values = {**row, "address": address or None}
     facts = {"label": f"Căn {row['position']}", "listing_id": row["listing_id"]}
     for attribute in ATTRIBUTES:
-        value = values.get(attribute.column)
+        value = row.get(attribute.column)
         text = MISSING if value is None else attribute.render(value)
         if value is not None and attribute.name_column:
-            text = f"{values.get(attribute.name_column) or 'không rõ tên'}, cách {text}"
+            text = f"{row.get(attribute.name_column) or 'không rõ tên'}, cách {text}"
         facts[attribute.column] = text
     return facts
 

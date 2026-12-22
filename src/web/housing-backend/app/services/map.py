@@ -1,12 +1,11 @@
-"""Phần phụ trợ của chat gợi ý: bản đồ GeoJSON cho các tin đã gợi ý và xoá hội thoại."""
+"""Bản đồ GeoJSON cho các tin đã gợi ý (`/recommend/map`)."""
 
 from typing import Any
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.services.recommendation.schemas import ConversationState, PlaceConstraint
-from app.services.recommendation.service import ConversationStore
+from app.services.recommendation.schemas import PlaceConstraint
 
 POIS_PER_TYPE = 6    # mỗi loại POI, mỗi tin
 MAX_POIS = 40        # toàn bộ bản đồ, giữ các POI gần tin nhất
@@ -30,12 +29,11 @@ POIS_SQL = text(f"""
 """)
 
 
-class ChatSupport:
-    """Bản đồ (`/recommend/map`) và xoá hội thoại (`/recommend/reset`)."""
+class ListingMap:
+    """Dựng FeatureCollection từ tin, POI quanh tin và địa điểm đang lọc."""
 
-    def __init__(self, session: AsyncSession | None = None, store: ConversationStore | None = None):
+    def __init__(self, session: AsyncSession):
         self.session = session
-        self.store = store
 
     async def geojson(self, ids: list[str], radius_m: float, poi_types: list[str],
                       places: list[PlaceConstraint] = ()) -> dict:
@@ -80,11 +78,6 @@ class ChatSupport:
             })
             for row in list(nearest.values())[:MAX_POIS]
         ]
-
-    def reset(self, conversation_id: str) -> dict:
-        """Xoá điều kiện, kết quả và lịch sử của hội thoại (mode do client gửi mỗi lượt)."""
-        self.store.save(ConversationState(conversation_id=conversation_id))
-        return {"conversation_id": conversation_id}
 
     @staticmethod
     def _point(longitude: float, latitude: float, properties: dict) -> dict:

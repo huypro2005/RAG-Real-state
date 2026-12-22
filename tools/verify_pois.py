@@ -5,11 +5,9 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 
 import psycopg
-
-from import_pois import ROOT, LABELS, MODEL, coordinates, read_csv
+from import_pois import LABELS, MODEL, ROOT, coordinates, read_csv
 
 
 def main():
