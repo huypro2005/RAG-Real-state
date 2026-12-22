@@ -42,7 +42,7 @@ tools/                        script POI của thiết kế DB cũ (lỗi thời
 - DB: container `housing-postgres`, cổng **5433**, user `postgres`. Vào psql: `docker exec housing-postgres psql -U postgres -d housing_dev`.
   `housing_dev` = DB làm việc; `housing` = DB cũ, **chỉ đọc, không được phá**. Postgres trên Windows (cổng 5432) không dùng.
 - Mỗi thành phần có `.env` riêng (mẫu: `.env.example`): pipeline, backend, prediction server, frontend.
-  `PREDICTION_SERVER_API_KEY` của backend và prediction server phải trùng. `.env` gốc chỉ chứa `KAGGLE_API_TOKEN`.
+  `PREDICTION_SERVER_API_KEY` của backend và prediction server phải trùng. `.env` gốc chỉ chứa `KAGGLE_API_TOKEN` và `NGROK_AUTH_TOKEN`.
 - Alembic chạy trong `src/web/housing-backend/`: `../../../.venv/Scripts/python.exe -m alembic upgrade head`.
 - Smart App Control có thể chặn `.pyd` (`asyncpg`, `scikit-learn`) khi chạy trực tiếp trên Windows: dùng Docker.
 

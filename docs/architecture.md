@@ -18,7 +18,7 @@ batdongsan ─crawler─► data.json ─pipeline─► PostgreSQL (PostGIS + pg
 | PostgreSQL | Lọc điều kiện cứng, truy vấn khoảng cách, lưu vector | [database.md](database.md) |
 | Backend | Hai chatbot, API tra cứu, bản đồ, định giá bằng form | [chatbot.md](chatbot.md), [api.md](api.md) |
 | Prediction Server | Dự đoán giá; tự retrain khi đủ tin mới, thử nhiều mô hình, chỉ kích hoạt model tốt hơn, có rollback | [prediction-server.md](tasks/prediction-server.md) |
-| Kaggle | Chạy bge-m3 trên GPU, mở API qua Cloudflare Tunnel | `src/notebook/kaggle/` |
+| Kaggle | Chạy bge-m3 trên GPU, mở API qua ngrok tunnel | `src/notebook/kaggle/` |
 
 ## Khi một phần bị lỗi
 

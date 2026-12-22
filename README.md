@@ -31,7 +31,8 @@ LLM chỉ **hiểu câu**; câu trả lời do code dựng từ số liệu th�
 ## Chạy bằng Docker
 
 Cần Docker Desktop, [các file `.env` theo từng dịch vụ](docs/guides/setup-manual.md#tạo-file-env) và [dữ liệu trong `housing_dev`](docs/guides/setup-docker-postgres.md#4-nạp-dữ-liệu-chọn-một-trong-hai-đường).
-Để bật GPU Kaggle tự động, đặt `KAGGLE_API_TOKEN` trong file `.env` ở gốc dự án hoặc trong biến môi trường.
+Để bật GPU Kaggle tự động, đặt `KAGGLE_API_TOKEN` và `NGROK_AUTH_TOKEN` (auth token trên dashboard ngrok) trong file `.env` ở
+gốc dự án hoặc trong biến môi trường.
 
 ```powershell
 # tại thư mục gốc dự án
@@ -48,7 +49,8 @@ docker compose up -d --build --wait
 
 - Dữ liệu trong volume còn nguyên khi `docker compose down`. Sửa code thì chạy lại lệnh trên. Xem log: `docker compose logs -f backend`.
 - `migrate` đưa schema lên bản mới nhất rồi thoát, nên thấy `Exited (0)` là đúng.
-- Có `KAGGLE_API_TOKEN`: service `embedding` tự bật GPU Kaggle và chuyển URL/key cho backend, pipeline. Mỗi phiên tối đa một giờ, hết thì
+- Có `KAGGLE_API_TOKEN` và `NGROK_AUTH_TOKEN`: service `embedding` tự bật GPU Kaggle, mở API qua ngrok và chuyển URL/key cho backend,
+  pipeline. Thiếu `NGROK_AUTH_TOKEN` thì service này dừng báo lỗi. Mỗi phiên tối đa một giờ, hết thì
   chạy lại lệnh trên. Không có token: dùng `EMBEDDING_API_*` trong `.env` từng dịch vụ, để trống thì tin xếp theo ngày đăng.
 - `DATABASE_URL` trong `.env` giữ `localhost:5433`; Docker tự đổi thành `db:5432`.
 
