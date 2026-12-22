@@ -6,6 +6,11 @@ CENTER = (10.7769, 106.7009)  # Nhà thờ Đức Bà
 # ~2.700 dòng thuộc Quận 9 đông, Thủ Đức và Cần Giờ; đã kiểm tra nhãn quận của chúng đều hợp lệ).
 HCM_LAT, HCM_LON = (10.37, 11.17), (106.35, 107.03)
 
+# Tham số ExtraTrees đã chốt (RandomizedSearchCV 20 lần, CV 5 fold, 22/12/2026), MỘT nguồn cho
+# Prediction Server và script train dự phòng.
+# Lý do chọn: docs/reports/bao-cao-mo-hinh-du-doan-gia.md
+EXTRA_TREES_PARAMS = {"n_estimators": 400, "min_samples_leaf": 2, "max_depth": 20}
+
 # Mã loại nhà đất của đồ án 1 (các loại 1, 5, 6 đã bị loại khỏi dữ liệu train)
 PROPERTY_TYPES = {
     "căn hộ chung cư": 0, "nhà riêng": 2, "nhà biệt thự, liền kề": 3,

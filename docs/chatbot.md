@@ -90,9 +90,9 @@ flowchart LR
 
 ### Mô hình
 
-Prediction Server thử nhiều mô hình trên `log(giá/m²)` và giữ bản tốt nhất; chỉ số từng phiên bản xem ở tab Dashboard. Server tắt thì
-backend dùng ExtraTrees cục bộ. Đặc trưng: loại nhà, quận cũ, diện tích, mặt tiền, phòng ngủ, số tầng, tọa độ, khoảng cách tới
-Nhà thờ Đức Bà, có thể thêm số trường học trong 1 km và 3 km.
+Prediction Server thử nhiều mô hình trên `log(giá/m²)` và giữ bản tốt nhất; chỉ số từng phiên bản xem ở tab Dashboard. Mô hình đã
+chốt là ExtraTrees tinh chỉnh ([báo cáo](reports/bao-cao-mo-hinh-du-doan-gia.md)). Server tắt thì backend dùng ExtraTrees cục bộ. Đặc trưng: loại nhà, quận cũ, diện tích, mặt tiền, phòng ngủ, số tầng, tọa độ, khoảng cách tới
+Nhà thờ Đức Bà, số trường học trong 1 km và 3 km.
 
 Kết quả gồm giá/m², tổng giá, khoảng tham khảo, trung vị của quận, cảnh báo khi ít dữ liệu. Khoảng tham khảo là phân vị 10–90 của các
 cây, **không phải khoảng tin cậy**.

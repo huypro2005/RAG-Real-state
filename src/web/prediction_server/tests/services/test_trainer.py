@@ -3,6 +3,8 @@ from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
+from app.services.prediction.constants import EXTRA_TREES_PARAMS
+from app.services.prediction.predictor import FEATURES
 
 from src.web.prediction_server.services.training.trainer import PriceModelTrainer
 from src.web.prediction_server.tests.conftest import feature_frame, make_table
@@ -25,6 +27,17 @@ def test_pick_takes_best_when_gap_exceeds_std():
     results = [result("xgboost", "xgboost", "", 0.86, 0.01),
                result("extra_trees", "extra_trees", "", 0.80, 0.01)]
     assert PriceModelTrainer.pick(results)["name"] == "xgboost"
+
+
+def test_extra_trees_uses_the_chosen_parameters(settings):
+    """Server và script train dự phòng dùng chung một bộ tham số ExtraTrees đã chốt."""
+    params = PriceModelTrainer(settings).build_estimator("extra_trees").get_params()
+    assert {key: params[key] for key in EXTRA_TREES_PARAMS} == EXTRA_TREES_PARAMS
+
+
+def test_model_always_uses_school_counts(trained):
+    """Đã chốt bộ 11 cột: mô hình luôn dùng số trường 1 km/3 km mà câu trả lời hiển thị."""
+    assert trained["features"] == FEATURES
 
 
 def test_test_split_never_influences_the_model(settings):

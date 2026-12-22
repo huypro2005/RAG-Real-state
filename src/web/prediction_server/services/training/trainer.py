@@ -17,8 +17,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from app.services.prediction.constants import EXTRA_TREES_PARAMS
 from app.services.prediction.predictor import FEATURES, PricePredictor
-from app.services.prediction.schools import SCHOOL_COLUMNS, SchoolCounter
+from app.services.prediction.schools import SchoolCounter
 from app.services.prediction.training_table import TrainingTableCleaner
 from scripts.train_price_model import PriceModelTrainer as BackendTrainer
 from sklearn.compose import ColumnTransformer
@@ -36,8 +37,10 @@ from src.notebook.predictionEDA.db_to_training.build_training_csv import Trainin
 from src.web.prediction_server.core.settings import ServerSettings
 from src.web.prediction_server.services.training.charts import ChartBuilder
 
-BASE_FEATURES = [name for name in FEATURES if name not in SCHOOL_COLUMNS]  # 9 cột
-FEATURE_SETS = {"": BASE_FEATURES, "+school": FEATURES}                    # 9 và 11 cột
+# Luôn dùng 11 cột (9 cơ bản + số trường 1 km/3 km), chốt 22/12/2026: bản 9 cột chỉ hòa trên CV, kém
+# hơn chút trên test, và lúc dự đoán backend vẫn đếm trường để hiển thị. Lý do: docs/reports/
+# bao-cao-mo-hinh-du-doan-gia.md. Hậu tố giữ trong tên ứng viên để lịch sử dashboard đọc được.
+FEATURE_SETS = {"+school": FEATURES}
 # Thứ tự ưu tiên khi hòa: mô hình đơn giản/nhỏ và có khoảng tham khảo theo cây đứng trước
 SIMPLICITY_ORDER = ["extra_trees", "random_forest", "hist_gb", "lightgbm", "xgboost"]
 FILL_COLUMNS = ["số tầng", "phòng ngủ", "mặt tiền"]
@@ -137,9 +140,10 @@ class PriceModelTrainer:
         ])
 
     def build_estimator(self, model: str):
+        """ExtraTrees, XGBoost, LightGBM dùng tham số đã tinh chỉnh; RF, HistGB giữ mặc định để so."""
         jobs = self.settings.jobs
         if model == "extra_trees":
-            return ExtraTreesRegressor(n_estimators=200, n_jobs=jobs, random_state=SEED)
+            return ExtraTreesRegressor(**EXTRA_TREES_PARAMS, n_jobs=jobs, random_state=SEED)
         if model == "random_forest":
             return RandomForestRegressor(n_estimators=200, n_jobs=jobs, random_state=SEED)
         if model == "hist_gb":
@@ -147,12 +151,14 @@ class PriceModelTrainer:
                                                  random_state=SEED)
         if model == "xgboost":
             from xgboost import XGBRegressor
-            return XGBRegressor(n_estimators=400, learning_rate=0.05, max_depth=6, subsample=0.8,
-                                colsample_bytree=0.8, n_jobs=jobs, random_state=SEED)
+            return XGBRegressor(n_estimators=1200, learning_rate=0.03, max_depth=8, subsample=0.85,
+                                colsample_bytree=0.6, min_child_weight=3, n_jobs=jobs,
+                                random_state=SEED)
         if model == "lightgbm":
             from lightgbm import LGBMRegressor
-            return LGBMRegressor(n_estimators=400, learning_rate=0.05, num_leaves=31,
-                                 n_jobs=jobs, random_state=SEED, verbose=-1)
+            return LGBMRegressor(n_estimators=800, learning_rate=0.03, num_leaves=63,
+                                 min_child_samples=10, colsample_bytree=0.6, n_jobs=jobs,
+                                 random_state=SEED, verbose=-1)
         raise ValueError(f"Ứng viên không hỗ trợ: {model}")
 
     def available_models(self) -> list[str]:

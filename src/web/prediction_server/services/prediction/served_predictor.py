@@ -34,8 +34,8 @@ class PredictionResult(PriceEstimate):
 class ServedPredictor(PricePredictor):
     """Một mô hình đã train (gói trong file .joblib) sẵn sàng phục vụ /predict.
 
-    Pipeline gồm bước chọn cột nên nhận dòng đặc trưng đủ 11 cột của backend dù mô hình chỉ
-    dùng 9 cột (bộ `base`). Model là rừng cây thì khoảng tham khảo lấy theo từng cây như backend;
+    Pipeline gồm bước chọn cột nên nhận dòng đặc trưng đủ 11 cột của backend, kể cả model cũ
+    (trước 22/12/2026) chỉ dùng 9 cột. Model là rừng cây thì khoảng tham khảo lấy theo từng cây như backend;
     các model còn lại dùng sai số log trên tập test (`residual_q90`) vì không có "từng cây".
     """
 
