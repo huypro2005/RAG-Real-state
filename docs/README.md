@@ -5,7 +5,7 @@
 | Chạy | [Bằng Docker](../README.md#chạy-bằng-docker) · [Từng dịch vụ trên Windows, kiểm thử](guides/setup-manual.md) · [Dựng và khôi phục DB](guides/setup-docker-postgres.md) · [Backup](../backup/README.md) |
 | Hiểu hệ thống | [Kiến trúc](architecture.md) · [Hai chatbot](chatbot.md) · [API](api.md) |
 | Dữ liệu | [Quy ước](data-contract.md) · [Bảng và cột](database.md) · [Crawler](../src/crawl/crawlProperties/README.md) · [Pipeline](../src/pipeline/README.md) · [Tiện ích (POI)](../src/crawl/dataUltilities/README.md) |
-| Tiến độ | [Trạng thái](tasks/STATUS.md) · [Lộ trình](tasks/roadmap.md) · [Đề cương](../DoAn2.md) · [Báo cáo](reports/) |
+| Tiến độ | [Trạng thái](tasks/STATUS.md) · [Lộ trình](tasks/roadmap.md) · [Đề cương](../DoAn2.md) · [Báo cáo](reports/) · [Mô hình giá](reports/bao-cao-mo-hinh-du-doan-gia.md) |
 | Trình bày, học | [Kịch bản demo](demo-script.md) · [Hiểu hệ thống](learning/hieu-he-thong.md) · [Nghiên cứu tham khảo](research/) |
 
 **Spec** (`tasks/`): yêu cầu và mã tiêu chí nghiệm thu, code và agent trỏ tới.

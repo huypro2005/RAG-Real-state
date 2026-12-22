@@ -78,14 +78,16 @@ mất job đang chạy khi server restart là chấp nhận được nhưng `run
   số tin `listings` hiện tại − `listings_snapshot` của lần train thành công gần nhất ≥ `RETRAIN_MIN_NEW`
   (mặc định 200 **hoặc** ≥ 5% tổng), hoặc chưa có model nào (`bootstrap`). Không đủ thì ghi `skipped`.
 - Dựng bảng huấn luyện từ `listings` (cùng mã hóa như `build_training_csv.py`), đếm POI trường học 1 km/3 km,
-  tách train/test cố định (`StratifiedShuffleSplit` theo khoảng cách trung tâm, `random_state=42`, test 20%),
+  tách train/test cố định theo tin: test ⇔ `crc32(listing_id) % 5 == 0` (khoảng 20%; một tin luôn ở cùng phía qua mọi lần retrain),
   lọc ngoại lai **chỉ trên train**, điền median **chỉ từ train**, mục tiêu `log(giá/m²)`.
 - Không rò rỉ: mọi thống kê (median, mã hóa) tính trên train; test không dùng để fit.
 
 ## 6. Tự chọn mô hình tốt nhất
 
 - Tập ứng viên cấu hình được (mặc định): ExtraTrees, RandomForest, HistGradientBoosting, và XGBoost/LightGBM
-  nếu đã cài, mỗi cái với bộ đặc trưng `base` (9 cột) và `base+trường 1km/3km` (11 cột).
+  nếu đã cài, tất cả dùng bộ 11 cột (9 cơ bản + số trường 1 km/3 km; từ 22/12/2026 không còn so bộ 9 cột). ExtraTrees, XGBoost, LightGBM
+  dùng tham số đã tinh chỉnh ngày 22/12/2026 (ExtraTrees: `EXTRA_TREES_PARAMS` trong `app/services/prediction/constants.py`),
+  RF và HistGB giữ mặc định để đối chứng. Lý do: [báo cáo mô hình](../reports/bao-cao-mo-hinh-du-doan-gia.md).
 - Chấm mỗi ứng viên bằng CV 5-fold trên train (R² log, mean/std) **và** R² log/MAE/MAPE trên test.
   Chọn theo **CV R² mean**; test chỉ để kiểm chứng và báo cáo. Hòa (chênh < 1 độ lệch chuẩn CV) thì chọn
   mô hình đơn giản/nhỏ hơn (ưu tiên ExtraTrees/RF vì còn khoảng tham khảo theo từng cây).

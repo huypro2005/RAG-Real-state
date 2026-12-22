@@ -37,7 +37,7 @@ Người dùng ──► frontend (React) ──► POST /api/v1/chat  {message,
                      │                                          │
    ① hiểu câu: LLM trích trường  ── giống nhau ──  ① hiểu câu: LLM đề xuất điều kiện
    ② code KIỂM LẠI + quyết định  ── giống nhau ──  ② code KIỂM LẠI + quyết định
-   ③ tính: toạ độ → RandomForest                    ③ tìm: SQL + PostGIS + vector
+   ③ tính: toạ độ → ExtraTrees                      ③ tìm: SQL + PostGIS + vector
    ④ code viết câu trả lời       ── giống nhau ──  ④ code viết câu trả lời
 ```
 

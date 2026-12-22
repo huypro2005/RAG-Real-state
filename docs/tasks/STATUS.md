@@ -11,7 +11,7 @@ Cập nhật 20/12/2026. Chỉ ghi hiện trạng và việc tiếp theo; lịch
 | Chat gợi ý | Đạt 50 kịch bản hội thoại ([hybrid-search.md](hybrid-search.md)) |
 | Chat thông minh | Đạt ([chat-intelligence.md](chat-intelligence.md)) |
 | Địa điểm có tên | Vòng chấm cuối còn lỗi N6; đã sửa và có test, **chưa chấm lại** ([named-places.md](named-places.md)) |
-| Dự đoán giá | Prediction Server đang chạy model run 7: R² log 0,836, R² giá/m² 0,623, MAE 31,1 triệu/m² |
+| Dự đoán giá | Prediction Server chạy run 9: ExtraTrees tinh chỉnh, 11 cột ([báo cáo](../reports/bao-cao-mo-hinh-du-doan-gia.md)). R² log 0,838, MAE 31,1 triệu/m², MAPE 22,8% |
 | Giao diện | Chat, Định giá, Dashboard mô hình |
 | Chạy bằng Docker | Một lệnh `docker compose up` |
 
