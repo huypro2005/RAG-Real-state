@@ -3,6 +3,8 @@
   "changes": [
     {"id": "R17", "what": "Lượt 1 bỏ kỳ vọng status=ready/loại=căn hộ; thay bằng collecting + hỏi loại, thêm lượt 'chung cư'",
      "why": "Khách chỉ nói 'căn 2pn' (không có 'hộ'/'chung cư'), loại thật sự mơ hồ (căn có thể là villa/shophouse) nên hệ thống hỏi lại loại là hợp lý; kỳ vọng ban đầu của test quá chặt"},
+    {"id": "R03", "what": "address_has 'thao dien' đổi thành ward_has", "why": "Thảo Điền nay được ghi ở trường phường (address-mode.md P1)"},
+    {"id": "R05, R11, R16", "what": "Câu 'nếu...' và 'có hợp lý không' thành side_answer, trường giữ nguyên", "why": "Giả định và câu hỏi không ghi state"},
     {"id": "R16", "what": "answer_has lượt 2 đổi từ 'Goong' thành 'Cách trung tâm'",
      "why": "Theo main: Goong hết hạn mức (429) nên nguồn tọa độ không phải yêu cầu của hệ thống; báo cáo ghi riêng ca nào chưa xác nhận bằng Goong"},
     {"id": "tiêu chí", "what": "Thêm PASS-biên (giá lệch <=3% ngoài [P10,P90]) và KNOWN-LIMIT (R12: giá ngoài oracle nhưng câu trả lời có 'Lưu ý')",
@@ -53,7 +55,7 @@
       "tags": ["biệt thự", "Quận 2", "không dấu", "bổ sung rải rác"],
       "turns": [
         {"user": "toi can dinh gia biet thu thao dien quan 2 dien tich 250 met vuong", "status": "ready",
-         "fields": {"property_type": "nhà biệt thự, liền kề", "district": "Quận 2", "area": 250}, "address_has": "thao dien"},
+         "fields": {"property_type": "nhà biệt thự, liền kề", "district": "Quận 2", "area": 250}, "ward_has": "thao dien"},
         {"user": "4 tang, 5 phong ngu", "status": "ready",
          "fields": {"property_type": "nhà biệt thự, liền kề", "district": "Quận 2", "area": 250, "floors": 4, "bedrooms": 5}},
         {"user": "ok", "status": "predicted",
@@ -82,10 +84,10 @@
          "fields": {"property_type": "bán đất", "district": "Củ Chi", "area": 500}},
         {"user": "ok", "status": "predicted",
          "fields": {"property_type": "bán đất", "district": "Củ Chi", "area": 500}},
-        {"user": "neu mat tien 10m thi gia sao", "status": "predicted",
-         "fields": {"property_type": "bán đất", "district": "Củ Chi", "area": 500, "frontage": 10}},
-        {"user": "còn nếu 1000m2 thì sao", "status": "predicted",
-         "fields": {"property_type": "bán đất", "district": "Củ Chi", "area": 1000, "frontage": 10}}
+        {"user": "neu mat tien 10m thi gia sao", "status": "predicted", "side_answer": true, "what_if": true, "same_prediction": true,
+         "fields": {"property_type": "bán đất", "district": "Củ Chi", "area": 500}},
+        {"user": "còn nếu 1000m2 thì sao", "status": "predicted", "side_answer": true, "what_if": true, "same_prediction": true,
+         "fields": {"property_type": "bán đất", "district": "Củ Chi", "area": 500}}
       ]
     },
     {
@@ -162,8 +164,8 @@
          "fields": {"property_type": "bán đất", "district": "Hóc Môn", "area": 200, "frontage": 8}},
         {"user": "ok", "status": "predicted",
          "fields": {"property_type": "bán đất", "district": "Hóc Môn", "area": 200, "frontage": 8}},
-        {"user": "nếu xây nhà riêng 3 tầng trên đó thì sao", "status": "predicted",
-         "fields": {"property_type": "nhà riêng", "district": "Hóc Môn", "area": 200, "frontage": 8, "floors": 3}}
+        {"user": "nếu xây nhà riêng 3 tầng trên đó thì sao", "status": "predicted", "side_answer": true, "what_if": true, "same_prediction": true,
+         "fields": {"property_type": "bán đất", "district": "Hóc Môn", "area": 200, "frontage": 8}}
       ]
     },
     {
@@ -227,7 +229,7 @@
          "fields": {"property_type": "căn hộ chung cư", "district": "Tân Bình", "area": 95, "bedrooms": 3}, "address_has": "botanica"},
         {"user": "ok", "status": "predicted", "answer_has": ["Cách trung tâm"],
          "fields": {"property_type": "căn hộ chung cư", "district": "Tân Bình", "area": 95, "bedrooms": 3}},
-        {"user": "vậy 5 tỷ 2 có hợp lý không", "status": "predicted", "same_prediction": true,
+        {"user": "vậy 5 tỷ 2 có hợp lý không", "status": "predicted", "side_answer": true, "same_prediction": true,
          "fields": {"property_type": "căn hộ chung cư", "district": "Tân Bình", "area": 95, "bedrooms": 3}}
       ]
     },

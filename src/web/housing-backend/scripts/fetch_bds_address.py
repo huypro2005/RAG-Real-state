@@ -1,6 +1,6 @@
-"""Tải phường/đường của TP.HCM (SG) từ API Batdongsan, lưu nguyên văn vào address_data/.
+"""Tải phường/đường của TP.HCM (SG) từ API Batdongsan, lưu nguyên văn vào data/address_data/.
 
-Chạy từ thư mục housing-backend/housing-backend:
+Chạy từ thư mục src/web/housing-backend:
 
     python scripts/fetch_bds_address.py
 
@@ -20,7 +20,7 @@ class BdsAddressFetcher:
     """Gọi API địa chỉ Batdongsan và ghi response nguyên văn ra file JSON."""
 
     BASE_URL = "https://api.batdongsan.com.vn/bff-seller/locations"
-    DATA_DIR = Path(__file__).resolve().parents[3] / "address_data"
+    DATA_DIR = Path(__file__).resolve().parents[4] / "data" / "address_data"
     CITY_CODE = "SG"
     # Tên field ID trong response phường mới (đã xác nhận trong sg_new_wards.json)
     NEW_WARD_ID_FIELD = "wardId"

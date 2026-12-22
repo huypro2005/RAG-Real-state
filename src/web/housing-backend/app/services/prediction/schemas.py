@@ -4,7 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.services.prediction.constants import DISTRICT_NAMES, OPTIONAL_FIELDS, OPTIONALS_BY_TYPE
+from app.services.address import DISTRICT_NAMES, Ward, WardChoice
+from app.services.prediction.constants import OPTIONAL_FIELDS, OPTIONALS_BY_TYPE
 from app.services.prediction.geocoder import Location
 from app.services.prediction.predictor import PriceEstimate
 
@@ -25,7 +26,8 @@ class Extraction(BaseModel):
     refusal: Literal["none", "off_topic", "other_province"] = "none"
     property_type: PropertyName | None = None
     district_name: str | None = None   # quận/huyện như người dùng viết ("Q7", "Thủ Đức")
-    address_text: str | None = None    # tên đường/khu/dự án cụ thể, không phải "cách trung tâm"
+    ward_name: str | None = None       # phường/xã như người dùng viết; code phân biệt cũ và mới
+    address_text: str | None = None    # số nhà, tên đường/khu/dự án, không phải "cách trung tâm"
     area_m2: float | None = None
     floors: int | None = None
     bedrooms: int | None = None
@@ -35,7 +37,7 @@ class Extraction(BaseModel):
     # Giữ refusal/wants_* như cũ; code coi intent "off_topic"/"confirm"/"reset" là tương đương
     intent: Intent = "provide_info"
     question_topic: QuestionTopic | None = None   # chỉ khi intent = "question"
-    compare_districts: list[str] = []  # quận được so sánh khi question_topic = "compare_district"
+    compare_districts: list[str] = []  # quận/phường khi question_topic = "compare_district"
 
 
 class PredictionState(BaseModel):
@@ -43,7 +45,10 @@ class PredictionState(BaseModel):
 
     conversation_id: str
     property_code: int | None = None
-    district_code: int | None = None
+    district_code: int | None = None   # quận cũ; với phường là quận cũ đã đổi từ phường
+    district_assumed: bool = False     # người dùng không biết quận, lấy quận nhiều tin nhất
+    ward: Ward | None = None
+    pending_ward: WardChoice | None = None  # phường chưa rõ quận cũ, đang chờ hỏi
     address_text: str | None = None
     area: float | None = None
     frontage: float | None = None
@@ -53,10 +58,10 @@ class PredictionState(BaseModel):
     pending_values: dict[str, float | int] = {}  # số bất thường chờ người dùng xác nhận
     pending_check: str | None = None   # câu hỏi xác nhận tương ứng
     asking: str | None = None          # trường vừa hỏi, giúp LLM hiểu câu trả lời cộc lốc ("80")
-    location: Location | None = None   # tọa độ đã geocode cho (address_text, district_code)
-    located_for: tuple[str | None, int | None] | None = None
+    location: Location | None = None   # tọa độ đã geocode cho `located_for`
+    # (address_text, district_code, ID phường) của `location`
+    located_for: tuple[str | None, int | None, tuple[int, ...]] | None = None
     prediction: PriceEstimate | None = None
-
 
     def district_only(self) -> bool:
         """Mới biết tên quận, chưa có tên đường/dự án cụ thể."""

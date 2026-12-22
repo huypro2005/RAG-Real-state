@@ -226,7 +226,7 @@ def test_results_text_is_written_by_code():
     )
     assert answer.startswith(
         "Đã giảm ngân sách xuống 3 tỷ. Mình tìm được 1 tin phù hợp với điều kiện: Căn hộ chung "
-        "cư; khu vực Quận 2, Quận 9, Thành phố Thủ Đức; giá tối đa 3 tỷ; từ 2 phòng ngủ; gần "
+        "cư; khu vực Quận 2; Quận 9; Thành phố Thủ Đức; giá tối đa 3 tỷ; từ 2 phòng ngủ; gần "
         "bệnh viện trong bán kính 2 km."
     )
     assert "1. [Tin 45640933] Ehome 2\n   2,06 tỷ · 53 m² · Căn hộ chung cư" in answer

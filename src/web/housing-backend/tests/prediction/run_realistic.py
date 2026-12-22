@@ -52,7 +52,7 @@ CSV_DISTRICTS = [  # mã 0-23 theo retrain.py của đồ án 1
     "bình chánh", "bình tân", "bình thạnh", "cần giờ", "củ chi", "gò vấp", "hóc môn", "nhà bè",
     "phú nhuận", "quận 1", "quận 10", "quận 11", "quận 12", "quận 2", "quận 3", "quận 4",
     "quận 5", "quận 6", "quận 7", "quận 8", "quận 9", "thủ đức", "tân bình", "tân phú"]
-QUESTIONS = {"loại nhà đất nào": "property_type", "quận/huyện nào": "district",
+QUESTIONS = {"loại nhà đất nào": "property_type", "quận/huyện hoặc phường/xã nào": "district",
              "Diện tích bao nhiêu": "area", "chưa xác định được vị trí": "district"}
 # Từ chỉ loại nhà/đệm: địa chỉ chỉ gồm các từ này (và tên quận) thì không phải địa chỉ
 GENERIC_WORDS = {
@@ -304,6 +304,8 @@ class RealisticRunner:
         for needle in spec.get("answer_hasnt", []):
             if needle in answer:
                 fail(f"câu trả lời không được chứa {needle!r}")
+        if spec.get("ward_has") and plain(spec["ward_has"]) not in plain(fields.get("ward") or ""):
+            fail(f"phường {fields.get('ward')!r} thiếu {spec['ward_has']!r}")
         address = fields.get("address")
         if spec.get("address_has") and plain(spec["address_has"]) not in plain(address or ""):
             fail(f"địa chỉ {address!r} thiếu {spec['address_has']!r}")

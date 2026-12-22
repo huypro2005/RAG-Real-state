@@ -18,7 +18,7 @@ GENERIC = [{"poi_type": kind, "max_distance_m": None}
 
 def named(message, proposed=None):
     proposed = proposed or plan("search", near_pois=GENERIC)
-    delta = MessageRules(message).correct(proposed, SearchConstraints(), [], [], []).plan.set_fields
+    delta = MessageRules(message).correct(proposed, SearchConstraints()).plan.set_fields
     return [(p.name, p.kind, p.max_distance_m) for p in delta.near_places], delta.near_pois
 
 
@@ -33,6 +33,7 @@ def named(message, proposed=None):
     ("nhà gần đhqg", ("dhqg", None)),
     ("nhà gần đh cntt dưới 5 tỷ", ("dh cntt", "truong_hoc")),
     ("gan UIT, can ho 2pn", ("uit", None)),
+    ("gần trường Nguyễn Trọng Tuyển", ("nguyen trong tuyen", "truong_hoc")),
     ("căn hộ gần đại học bách khoa", ("dai hoc bach khoa", "truong_hoc")),
 ])
 def test_named_places_are_built_from_the_message_when_the_llm_gave_generic_pois(message, expected):
@@ -44,11 +45,17 @@ def test_named_places_are_built_from_the_message_when_the_llm_gave_generic_pois(
 @pytest.mark.parametrize("message", [
     "nhà gần trường học", "căn hộ gần bệnh viện lớn", "nhà gần chợ", "gần bệnh viện dưới 5 tỷ",
     "gần trường mầm non", "gần trường quốc tế", "gần trường học, chợ và bệnh viện",
-    "gần chợ 2km", "gần bệnh viện 3 phòng ngủ",
+    "gần chợ 2km", "gần bệnh viện 3 phòng ngủ", "gần trường trong 1km", "gần chợ trong 1,5km",
+    "gần trường học trong vòng 1km cho con đi học", "gần bệnh viện trong bán kính 3 cây số",
+    "gần trường cho con, dưới 1,5km",
 ])
 def test_generic_poi_words_do_not_become_named_places(message):
     places, pois = named(message)
     assert places == [] and pois  # near_pois chung chung giữ như cũ
+
+
+def test_workplace_is_not_a_market():
+    assert named("gần chỗ làm ở quận 7") == ([], [])  # "chỗ" bỏ dấu trùng "chợ"
 
 
 def test_removing_a_place_does_not_rebuild_it_from_the_message():

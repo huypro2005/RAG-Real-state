@@ -29,7 +29,7 @@ class ChartService:
         table = self.trainer.load_table()
         _, test = self.trainer.split(table)
         charts = ChartBuilder().build(
-            table, test, bundle["pipeline"], bundle["features"], bundle["metrics"],
+            table, test, bundle["pipeline"], bundle["features"],
             bundle["residual_q90"], run["candidates"] or [])
         exact = (bundle.get("split_rule") == SPLIT_RULE
                  and self.runs.listings_count() == run["listings_snapshot"])

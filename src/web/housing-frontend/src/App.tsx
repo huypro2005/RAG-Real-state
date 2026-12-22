@@ -5,6 +5,7 @@ import { ChatPanel } from "./components/ChatPanel";
 import { Dashboard } from "./components/dashboard/Dashboard";
 import { MapView } from "./components/MapView";
 import { ValuationPage } from "./components/ValuationPage";
+import { useAddressMode } from "./useAddressMode";
 import { useChat } from "./useChat";
 import { useChatWidth } from "./useChatWidth";
 import { useTheme } from "./useTheme";
@@ -21,9 +22,10 @@ export function App() {
   const [view, setView] = useState<View>("chat");
   const [mode, setMode] = useState<Mode>("recommendation");
   const { theme, toggle } = useTheme();
+  const { addressMode, changeAddressMode } = useAddressMode();
   // Mỗi mode giữ hội thoại riêng; đổi mode không mất lịch sử của mode kia.
-  const recommend = useChat("recommendation");
-  const predict = useChat("prediction");
+  const recommend = useChat("recommendation", addressMode);
+  const predict = useChat("prediction", addressMode);
   const chat = mode === "prediction" ? predict : recommend;
   const { layoutRef, width, dragging, splitter } = useChatWidth();
   const { min, max, ...handlers } = splitter;
@@ -84,6 +86,8 @@ export function App() {
         <ChatPanel
           mode={mode}
           onMode={setMode}
+          addressMode={addressMode}
+          onAddressMode={changeAddressMode}
           messages={chat.messages}
           loading={chat.loading}
           selected={recommend.selected}

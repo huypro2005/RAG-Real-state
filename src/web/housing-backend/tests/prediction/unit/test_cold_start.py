@@ -22,25 +22,25 @@ built = []
 class SlowPredictionChat:
     """Giả PredictionChat: dựng chậm, nhớ số lượt của từng hội thoại trong chính nó."""
 
-    def __init__(self, extractor, predictor, geocoder):
+    def __init__(self, extractor, predictor, geocoder, addresses):
         time.sleep(BUILD_SECONDS)
         built.append("prediction")
         self.predictor, self.geocoder = predictor, geocoder
         self.turns = {}
 
-    async def turn(self, conversation_id, message):
+    async def turn(self, conversation_id, message, address_mode):
         self.turns[conversation_id] = self.turns.get(conversation_id, 0) + 1
         return PredictionTurn(conversation_id=conversation_id, status="ready",
                               answer=f"turn {self.turns[conversation_id]}")
 
 
 class SlowRecommendationService:
-    def __init__(self, engine, valuer=None):
+    def __init__(self, engine, valuer, addresses):
         time.sleep(BUILD_SECONDS)
         built.append("recommendation")
         self.store, self.turns = ConversationStore(), {}
 
-    async def chat(self, conversation_id, message, as_of):
+    async def chat(self, conversation_id, message, as_of, address_mode):
         self.turns[conversation_id] = self.turns.get(conversation_id, 0) + 1
         return ChatTurnResult(conversation_id=conversation_id, status="ok",
                               constraints=SearchConstraints(),

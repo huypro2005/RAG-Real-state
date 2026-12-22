@@ -101,3 +101,6 @@ test-*/
 
 # Lịch sử lần chạy của giao diện pipeline (src/pipeline/server.py)
 /output/pipeline_runs/
+*/bao-cao
+clean-python-backend.skill
+output

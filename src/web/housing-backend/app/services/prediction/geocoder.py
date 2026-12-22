@@ -1,5 +1,5 @@
-"""Geocoder: địa chỉ → tọa độ bằng Goong, nhưng chỉ nhận điểm nằm trong quận đã chọn;
-ngoài quận hoặc lỗi thì dùng tâm các tin đăng của quận đó."""
+"""Geocoder: địa chỉ → tọa độ bằng Goong, nhưng chỉ nhận điểm nằm trong quận (hoặc phường mới) đã
+chọn; không có thì dùng tâm các tin đăng của phường, quận đó."""
 
 import logging
 from typing import Literal, NamedTuple
@@ -10,8 +10,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from app.services.prediction.constants import DISTRICT_NAMES, HCM_LAT, HCM_LON
-from app.services.prediction.text import plain
+from app.services.address import DISTRICT_NAMES, Ward, plain
+from app.services.prediction.constants import HCM_LAT, HCM_LON
 
 logger = logging.getLogger(__name__)
 logging.getLogger("httpx").setLevel(logging.WARNING)  # httpx ghi INFO cả URL có api_key
@@ -33,7 +33,17 @@ AREA_SQL = text(
 class Location(BaseModel):
     latitude: float
     longitude: float
-    source: Literal["goong", "district_centroid", "user"]  # user: người dùng nhập/chọn
+    # user: người dùng nhập/chọn
+    source: Literal["goong", "ward_centroid", "district_centroid", "user"]
+
+
+class GoongPlace(NamedTuple):
+    """Điểm Goong kèm phường mới và phường cũ chứa nó (None nếu Goong không trả)."""
+
+    latitude: float
+    longitude: float
+    commune: str | None = None      # phường mới, chỉ ghi khi thuộc TP.HCM
+    old_commune: str | None = None
 
 
 class DistrictArea(NamedTuple):
@@ -51,7 +61,7 @@ class Geocoder:
         self.api_key = api_key
         self.engine = engine
         self._areas: dict[int, DistrictArea] = {}
-        self._points: dict[str, tuple[float, float]] = {}  # chỉ cache kết quả thành công
+        self._points: dict[str, GoongPlace] = {}  # chỉ cache kết quả thành công
 
     async def locate(
         self, address: str, district_code: int, hint: str | None = None
@@ -80,7 +90,28 @@ class Geocoder:
                             source="district_centroid")
         return None
 
-    async def _goong(self, query: str) -> tuple[float, float] | None:
+    async def find_in_ward(
+        self, address: str, ward: Ward, hint: str | None = None
+    ) -> GoongPlace | None:
+        """Điểm của địa chỉ trong phường mới `ward`; Goong trả phường khác thì bỏ."""
+        for name in [address, *([f"{hint} {address}"] if hint else [])]:
+            place = await self._goong(f"{name}, {ward.full_name}, Hồ Chí Minh")
+            if place and place.commune and plain(place.commune) == plain(ward.name):
+                return place
+        return None
+
+    async def locate_in_ward(
+        self, address: str | None, ward: Ward, district_code: int, hint: str | None = None
+    ) -> Location | None:
+        """Toạ độ trong phường mới: điểm Goong, rồi tâm phường, rồi tâm quận."""
+        if address and (place := await self.find_in_ward(address, ward, hint)):
+            return Location(latitude=place.latitude, longitude=place.longitude, source="goong")
+        if ward.center:
+            return Location(latitude=ward.center[0], longitude=ward.center[1],
+                            source="ward_centroid")
+        return await self.locate(DISTRICT_NAMES[district_code], district_code)
+
+    async def _goong(self, query: str) -> GoongPlace | None:
         if query in self._points:
             return self._points[query]
         if not self.api_key:
@@ -88,13 +119,18 @@ class Geocoder:
         try:
             async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
                 response = await client.get(
-                    GOONG_URL, params={"address": query, "api_key": self.api_key}
+                    GOONG_URL, params={"address": query, "api_key": self.api_key,
+                                       "has_deprecated_administrative_unit": "true"}
                 )
             response.raise_for_status()
-            point = response.json()["results"][0]["geometry"]["location"]
-            self._points[query] = float(point["lat"]), float(point["lng"])
+            result = response.json()["results"][0]
+            point, area = result["geometry"]["location"], result.get("compound") or {}
+            in_city = plain(area.get("province") or "") == "ho chi minh"
+            self._points[query] = GoongPlace(
+                float(point["lat"]), float(point["lng"]), area.get("commune") if in_city else None,
+                (result.get("deprecated_compound") or {}).get("commune"))
             return self._points[query]
-        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as error:
+        except (httpx.HTTPError, ValueError, LookupError, TypeError, AttributeError) as error:
             # Không log URL (có api_key trong query string)
             status = getattr(getattr(error, "response", None), "status_code", None)
             logger.warning("Goong lỗi (%s %s), dùng tâm quận", type(error).__name__, status)

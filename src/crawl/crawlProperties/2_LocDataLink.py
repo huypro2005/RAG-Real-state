@@ -8,11 +8,9 @@ import os
 from pathlib import Path
 from typing import Any
 
-from selenium.webdriver.common.by import By
-
 from browser_runtime import BrowserRuntime
 from listing_extractor import extract_listing, listing_skip_reason
-
+from selenium.webdriver.common.by import By
 
 BASE_DIR = Path(__file__).resolve().parent
 

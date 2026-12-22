@@ -1,7 +1,7 @@
 # Spec: chatbot linh hoạt hơn — hỏi đáp có căn cứ, what-if, chào hỏi, chuyển chế độ, so giá tin rao
 
 Người dùng yêu cầu 11/10/2026. Đọc trước: [prediction-mode.md](prediction-mode.md),
-[hybrid-search.md](hybrid-search.md), [chatbot-recommendation.md](chatbot-recommendation.md).
+[hybrid-search.md](hybrid-search.md).
 
 **Vấn đề:** chatbot dự đoán chỉ biết *trích trường → hỏi tiếp → dự đoán*. Câu hỏi ("sao giá cao
 vậy?", "nếu thêm 1 phòng ngủ thì sao?", "quận 2 hay quận 7 đắt hơn?"), câu chào, câu thuộc chế độ
@@ -14,8 +14,8 @@ là có trong tin nhắn (như `MessageRules` hiện có). LLM không bao giờ 
 đây là lớp chống prompt injection và chống bịa số, mạnh hơn chatbot đồ án 1 (`api_gpt.py`).
 
 Đã sửa trước spec này (11/10/2026, không làm lại): frontend hiện `answer` thay vì `summary` ở
-mode prediction ([useChat.ts](../../housing-frontend/src/useChat.ts)); thêm "đúng rồi", "được",
-"ừ", "vâng", "dạ", "dự đoán giúp" vào từ xác nhận ([text.py](../../housing-backend/app/services/prediction/text.py)).
+mode prediction ([useChat.ts](../../src/web/housing-frontend/src/useChat.ts)); thêm "đúng rồi", "được",
+"ừ", "vâng", "dạ", "dự đoán giúp" vào từ xác nhận ([text.py](../../src/web/housing-backend/app/services/prediction/text.py)).
 
 ---
 

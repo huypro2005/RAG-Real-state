@@ -25,7 +25,11 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
     embedding_api_url: str | None = None
     embedding_api_key: SecretStr | None = None
+    embedding_runtime_file: Path | None = None
     rerank_enabled: bool = False
+    # Lọc bỏ tin đã hết hạn (expired_at < hôm nay) và gắn nhãn "sắp hết hạn". Tắt (biến
+    # LISTING_EXPIRY_ENABLED=false) khi dữ liệu crawl đã cũ, chưa cào tin mới.
+    listing_expiry_enabled: bool = True
 
     # Mode dự đoán giá: Goong geocode địa chỉ → tọa độ (biến GOONG_API_KEY)
     goong_api_key: SecretStr | None = None

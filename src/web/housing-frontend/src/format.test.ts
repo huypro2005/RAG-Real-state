@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { ListingHit } from "./api";
 import {
-  formatArea, formatDate, formatDistance, formatField, formatPrice, formatPricePerM2, formatPriceRange, listingWarnings, nearestPoi,
+  addressLines, awaitsReply, formatArea, formatDate, formatDistance, formatField, formatPrice, formatPricePerM2, formatPriceRange,
+  listingWarnings, nearestPoi,
 } from "./format";
 
 function hit(overrides: Partial<ListingHit>): ListingHit {
@@ -67,6 +68,39 @@ describe("listingWarnings", () => {
   });
 });
 
+describe("awaitsReply", () => {
+  it("đúng khi trợ lý đang hỏi hoặc chờ xác nhận", () => {
+    expect((["collecting", "ready", "need_clarification"] as const).every(awaitsReply)).toBe(true);
+  });
+  it("sai khi lượt đã có kết quả hoặc chưa có lượt nào", () => {
+    expect((["ok", "no_results", "answered", "out_of_scope", "predicted", undefined] as const).some(awaitsReply)).toBe(false);
+  });
+});
+
+describe("addressLines", () => {
+  const both = { old_address: "Phường 13, Quận Tân Bình", new_address: "Phường Tân Bình, Hồ Chí Minh" };
+
+  it("địa chỉ theo công tắc lên trước, dòng kia có nhãn", () => {
+    expect(addressLines(both, "old")).toEqual([
+      { text: "Phường 13, Quận Tân Bình", secondary: false },
+      { text: "Địa chỉ mới: Phường Tân Bình, Hồ Chí Minh", secondary: true },
+    ]);
+    expect(addressLines(both, "new")).toEqual([
+      { text: "Phường Tân Bình, Hồ Chí Minh", secondary: false },
+      { text: "Địa chỉ cũ: Phường 13, Quận Tân Bình", secondary: true },
+    ]);
+  });
+  it("thiếu một hoặc cả hai địa chỉ", () => {
+    expect(addressLines({ ...both, new_address: null }, "new")).toEqual([
+      { text: "Địa chỉ cũ: Phường 13, Quận Tân Bình", secondary: true },
+    ]);
+    expect(addressLines({ ...both, old_address: null }, "new")).toEqual([
+      { text: "Phường Tân Bình, Hồ Chí Minh", secondary: false },
+    ]);
+    expect(addressLines({ old_address: null, new_address: null }, "old")).toEqual([]);
+  });
+});
+
 describe("nearestPoi", () => {
   it("chọn loại gần nhất", () => {
     expect(nearestPoi({ truong_hoc: 400, cho: 166 })).toEqual({ type: "cho", meters: 166 });
@@ -80,6 +114,8 @@ describe("mode dự đoán giá", () => {
     expect(formatField("frontage", 4.5)).toBe("4,5 m");
     expect(formatField("bedrooms", 3)).toBe("3");
     expect(formatField("district", "Gò Vấp")).toBe("Gò Vấp");
+    expect(formatField("ward", "Phường Bình Trưng")).toBe("Phường Bình Trưng");
+    expect(formatField("ward", "Xã Nhà Bè")).toBe("Xã Nhà Bè");
   });
   it("khoảng giá tổng", () => {
     expect(formatPriceRange(55, 70, 60)).toBe("3,3 – 4,2 tỷ");

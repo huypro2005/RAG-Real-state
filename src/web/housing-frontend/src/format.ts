@@ -1,5 +1,5 @@
 // Hàm định dạng thuần túy (có unit test). Cùng quy ước với backend: dấu phẩy thập phân.
-import type { ListingHit, PoiType } from "./api";
+import type { AddressMode, ListingHit, PoiType, PredictionStatus, TurnStatus } from "./api";
 
 export const POI_LABELS: Record<PoiType, string> = {
   truong_hoc: "Trường học",
@@ -8,6 +8,16 @@ export const POI_LABELS: Record<PoiType, string> = {
 };
 
 const EXPIRING_DAYS = 3;
+
+/** Chip backend gửi để bắt đầu tìm; được làm nổi bật hơn các chip trả lời. */
+export const SEARCH_NOW = "Tìm ngay";
+
+const AWAITING_STATUSES: (TurnStatus | PredictionStatus | undefined)[] = ["need_clarification", "collecting", "ready"];
+
+/** Lượt trợ lý đang chờ người dùng trả lời hoặc xác nhận: tô bong bóng, đưa con trỏ về ô nhập. */
+export function awaitsReply(status: TurnStatus | PredictionStatus | undefined): boolean {
+  return AWAITING_STATUSES.includes(status);
+}
 
 function trimNumber(value: number, digits: number): string {
   const text = value.toFixed(digits);
@@ -69,6 +79,22 @@ export function listingWarnings(hit: ListingHit): string[] {
   return warnings;
 }
 
+/** Các dòng địa chỉ của tin: địa chỉ theo công tắc lên trước, dòng còn lại có nhãn; thiếu thì bỏ dòng. */
+export function addressLines(
+  hit: Pick<ListingHit, "old_address" | "new_address">, mode: AddressMode,
+): { text: string; secondary: boolean }[] {
+  const lines = [
+    { kind: "old", label: "Địa chỉ cũ", address: hit.old_address },
+    { kind: "new", label: "Địa chỉ mới", address: hit.new_address },
+  ];
+  if (mode === "new") lines.reverse();
+  return lines.flatMap(({ kind, label, address }) => {
+    if (!address) return [];
+    const secondary = kind !== mode;
+    return [{ text: secondary ? `${label}: ${address}` : address, secondary }];
+  });
+}
+
 /** POI gần nhất trong các loại có số liệu, hoặc null nếu không có. */
 export function nearestPoi(
   distances: ListingHit["poi_distances"],
@@ -85,6 +111,7 @@ export function nearestPoi(
 /** Nhãn các trường của mode dự đoán giá (khóa như `PredictionTurn.fields` của backend). */
 export const FIELD_LABELS: Record<string, string> = {
   property_type: "Loại nhà đất",
+  ward: "Phường/xã",
   district: "Quận/huyện",
   address: "Địa chỉ",
   area: "Diện tích",

@@ -25,7 +25,8 @@ SCENARIOS = RecommendEval.load_scenarios()
 EXTRA = RecommendEval.load_scenarios(EXTRA_SCENARIOS_PATH)
 EXTRACTION_CASES = json.loads((HERE / "extraction_cases.json").read_text(encoding="utf-8"))
 HARD_FIELDS = ("price_min", "price_max", "area_min", "area_max", "bedrooms_min")
-LIST_FIELDS = ("property_types", "district_names", "new_ward_names", "near_pois")
+LIST_FIELDS = ("property_types", "district_names", "old_ward_names", "new_ward_names",
+               "near_pois")
 # Tiêu chí phải đạt trên từng lượt; [S3] chấm theo tổng (>= 95%) trong run_eval.py.
 PER_TURN_CRITERIA = ("S1", "S2", "S4", "S5", "S6", "S8", "S9", "S14", "S15", "X1", "X2", "X3")
 
@@ -80,6 +81,24 @@ def test_oracle_agrees_with_expectations(harness, scenario):
             assert n >= 1 and turn["min_results"] == min(5, n), (i, n)
         else:
             assert n == 0, (i, n)
+
+
+def test_runner_confirms_the_search_for_old_scenarios():
+    """Kịch bản cũ không có lượt "ok": bộ chạy tự gửi khi trợ lý mới chỉ tóm tắt."""
+    harness, sent = RecommendEval.__new__(RecommendEval), []
+    replies = [{"status": "collecting", "conversation_id": "c1", "answer": "Mình ghi nhận"},
+               {"status": "ok", "conversation_id": "c1", "answer": "Mình tìm được"},
+               {"status": "answered", "conversation_id": "c1", "answer": "Căn 2"}]
+
+    def send(conversation_id, message, _):
+        sent.append((conversation_id, message))
+        return replies.pop(0)
+
+    harness.send = send
+    found = harness.send_and_confirm(None, "nhà Gò Vấp", "2026-09-22")
+    assert found["status"] == "ok" and found["answer"] == "Mình ghi nhận\nMình tìm được"
+    assert harness.send_and_confirm("c1", "căn 2?", "2026-09-22")["status"] == "answered"
+    assert sent == [(None, "nhà Gò Vấp"), ("c1", "ok"), ("c1", "căn 2?")]
 
 
 @pytest.mark.llm

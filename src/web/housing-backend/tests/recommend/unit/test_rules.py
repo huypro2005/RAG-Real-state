@@ -1,6 +1,7 @@
 """MessageRules: quy tắc tất định trên câu người dùng, bác đề xuất sai của LLM (không DB/OpenAI)."""
 
 import pytest
+from address_fixture import address_book
 from fakes import plan
 
 from app.services.recommendation.schemas import PoiConstraint, PoiRequest, SearchConstraints
@@ -8,16 +9,14 @@ from app.services.recommendation.text_rules import MessageRules
 
 LAST_RESULTS = ["a", "b", "c", "d", "e"]
 OLD_EMPTY = SearchConstraints()
-WARDS = ["Bình Trưng", "Thủ Đức", "An Khánh", "Long Trường", "Tân Sơn Nhì"]
-DISTRICTS = ["Quận 2", "Quận 7", "Quận 9", "Huyện Củ Chi", "Thành phố Thủ Đức"]
 OLD = SearchConstraints(
     price_max=4000, property_types=["Căn hộ chung cư"], district_ids=[59], bedrooms_min=2,
     near_pois=[PoiConstraint(poi_type="cho", max_distance_m=1000)], soft_query="yên tĩnh",
 )
 
 
-def correct(message, proposed, current=OLD, areas=("Quận 7",)):
-    return MessageRules(message).correct(proposed, current, list(areas), WARDS, DISTRICTS).plan
+def correct(message, proposed, current=OLD):
+    return MessageRules(message).correct(proposed, current, address_book()).plan
 
 
 @pytest.mark.parametrize("message", [
@@ -42,6 +41,25 @@ def test_reset_keeps_new_conditions_of_the_same_message():
 
 def test_not_a_reset_keeps_llm_intent():
     assert correct("Loại nào cũng được", plan("relax")).intent == "relax"
+
+
+WIPE = ["price_min", "price_max", "property_types", "areas", "bedrooms_min", "soft_query"]
+
+
+@pytest.mark.parametrize("message, intent", [("đã bán", "reset"), ("tìm nhà", "search")])
+def test_llm_cannot_wipe_conditions_when_the_message_does_not_ask(message, intent):
+    corrected = correct(message, plan(intent, clear=WIPE, price_max=4000))
+    assert (corrected.intent, corrected.clear_fields) == ("refine", [])
+
+
+@pytest.mark.parametrize("message", ["thôi tìm cái khác đi", "bắt đầu lại nhé"])
+def test_llm_reset_is_kept_when_the_message_asks_for_it(message):
+    assert correct(message, plan("reset", clear=WIPE)).intent == "reset"
+
+
+def test_adding_an_area_keeps_the_current_one_even_if_the_llm_clears_areas():
+    proposed = plan("refine", clear=["areas"], district_names=["Quận 3", "Quận 10"])
+    assert correct("xem thêm cả Quận 10 nữa", proposed).clear_fields == []
 
 
 @pytest.mark.parametrize(("message", "ids", "missing"), [
@@ -74,29 +92,28 @@ def test_references_by_listing_id():
     assert MessageRules("Căn thứ 2 thì sao?").references([]) == ([], ["căn thứ 2"])
 
 
-@pytest.mark.parametrize(("message", "proposed", "areas", "districts", "wards"), [
+@pytest.mark.parametrize(("message", "proposed", "districts", "wards"), [
     # Không tự suy quận từ phường (bảng trích điều kiện, vòng 1)
     ("Tìm căn hộ ở phường Bình Trưng giá 8 tỷ",
-     plan(price_max=8000, district_names=["Quận 2"]), [], [], ["Bình Trưng"]),
-    # C35#4: "phường Thủ Đức" là phường mới, không phải 3 quận cũ
+     plan(price_max=8000, district_names=["Quận 2"]), [], ["Phường Bình Trưng"]),
+    # C35#4: không có phường cũ tên Thủ Đức nên "phường Thủ Đức" là phường mới, không phải 3 quận cũ
     ("Thử phường Thủ Đức xem", plan("refine", district_names=["Thủ Đức"]),
-     ["Phường An Khánh"], [], ["Thủ Đức"]),
+     [], ["Phường Thủ Đức"]),
     # Tên trần là quận cũ, kể cả khi LLM xếp vào phường
-    ("Còn Thủ Đức thì sao, cả khu luôn", plan("refine", new_ward_names=["Thủ Đức"]),
-     ["Phường Thủ Đức"], ["Thủ Đức"], []),
-    ("tim dat o phuong long truong", plan(), [], [], ["Long Trường"]),
-    # LLM được nhắc lại khu vực đang chọn
+    ("Còn Thủ Đức thì sao, cả khu luôn", plan("refine", ward_names=["Thủ Đức"]),
+     ["Thủ Đức"], []),
+    ("tim dat o phuong long truong", plan(), [], ["Phường Long Trường"]),
+    # Tên LLM chép lại từ ngữ cảnh mà câu không nói thì bỏ (R7)
     ("Xem thêm cả Quận 10 nữa", plan("refine", district_names=["Quận 3", "Quận 10"]),
-     ["Quận 3"], ["Quận 3", "Quận 10"], []),
-    ("2 phòng ngủ", plan("refine", new_ward_names=["Bình Trưng"]),
-     ["Phường Bình Trưng"], [], ["Bình Trưng"]),
+     ["Quận 10"], []),
+    ("2 phòng ngủ", plan("refine", ward_names=["Bình Trưng"]), [], []),
     ("Tầm 3 tỷ, khu Thủ Đức",
-     plan(price_max=3000, district_names=["Quận 2", "Quận 9", "Thủ Đức"]), [], ["Thủ Đức"], []),
-    ("can ho q8 tam 3 ty", plan(district_names=["Quận 8"]), [], ["Quận 8"], []),
+     plan(price_max=3000, district_names=["Quận 2", "Quận 9", "Thủ Đức"]), ["Thủ Đức"], []),
+    ("can ho q8 tam 3 ty", plan(district_names=["Quận 8"]), ["Quận 8"], []),
 ])
-def test_areas(message, proposed, areas, districts, wards):
-    delta = correct(message, proposed, SearchConstraints(), areas).set_fields
-    assert (delta.district_names, delta.new_ward_names) == (districts, wards)
+def test_areas(message, proposed, districts, wards):
+    delta = correct(message, proposed, SearchConstraints()).set_fields
+    assert (delta.district_names, delta.ward_names) == (districts, wards)
 
 
 @pytest.mark.parametrize(("message", "cheaper"), [
@@ -130,8 +147,8 @@ def test_price_is_dropped_when_message_mentions_no_money():
 def test_whole_city_clears_area_and_keeps_property_type():
     """C42#2: LLM bỏ nhầm loại BĐS và giữ quận khi người dùng chọn "toàn thành phố"."""
     proposed = plan("relax", clear=["property_types"], district_names=["Quận 1"])
-    corrected = correct("Vậy mở rộng ra toàn thành phố đi", proposed, areas=["Quận 1"])
-    assert corrected.clear_fields == ["district_ids", "new_ward_ids"]
+    corrected = correct("Vậy mở rộng ra toàn thành phố đi", proposed)
+    assert corrected.clear_fields == ["areas"]
     assert corrected.set_fields.district_names == []
     kept = correct("Không nhất thiết căn hộ, loại nào cũng được",
                    plan("relax", clear=["property_types"]))
@@ -206,7 +223,7 @@ def test_poi_needs_the_word_in_the_message(message, kept):
     ("duoi 8 ty", []),
 ])
 def test_property_kind_is_inferred_from_keywords_when_llm_returns_none(message, kinds):
-    delta = correct(message, plan(), SearchConstraints(), []).set_fields
+    delta = correct(message, plan(), SearchConstraints()).set_fields
     assert sorted(delta.property_kinds) == sorted(kinds)
 
 
@@ -229,10 +246,10 @@ def test_reversed_budget_direction_is_detected():
 
 def test_districts_in_message_are_added_when_llm_returns_none():  # C35#5
     delta = correct("Còn Thủ Đức thì sao, cả khu luôn", plan("refine")).set_fields
-    assert delta.district_names == ["Thành phố Thủ Đức"]
-    delta = correct("Thử Quận 7 xem", plan("refine"), areas=()).set_fields
+    assert delta.district_names == ["Thủ Đức"]
+    delta = correct("Thử Quận 7 xem", plan("refine")).set_fields
     assert delta.district_names == ["Quận 7"]
-    assert correct("Căn 7 phòng ngủ", plan("refine"), areas=()).set_fields.district_names == []
+    assert correct("Căn 7 phòng ngủ", plan("refine")).set_fields.district_names == []
 
 
 def test_reset_keeps_property_kind_named_in_the_same_message():  # B6
@@ -286,11 +303,11 @@ def test_nha_pho_maps_to_the_same_kind_on_every_turn():
 def test_trg_is_a_school_and_unknown_new_poi_is_reported():
     near = [PoiRequest(poi_type="truong_hoc", max_distance_m=None)]
     assert correct("2pn gần trg cho con đi học", plan(near_pois=near)).set_fields.near_pois == near
-    fixed = MessageRules("tìm nhà gần abc").correct(plan(near_pois=near), OLD_EMPTY, [], WARDS)
+    fixed = MessageRules("tìm nhà gần abc").correct(plan(near_pois=near), OLD_EMPTY)
     assert fixed.plan.set_fields.near_pois == [] and fixed.ignored == ["gần trường học"]
     # LLM bịa POI cho "gần TTTM" (đã có cụm mềm giải thích) hoặc câu không có "gần": không báo
     fixed = MessageRules("có hồ bơi không, gần tttm càng tốt").correct(
-        plan(near_pois=near), OLD_EMPTY, [], WARDS)
+        plan(near_pois=near), OLD_EMPTY)
     assert fixed.ignored == []
 
 
@@ -310,5 +327,23 @@ def test_cheaper_without_amount_still_means_ten_percent(message):
 
 def test_typed_price_is_reported_for_out_of_range_amounts():  # I4 "3tr8"
     fixed = MessageRules("khoảng 3tr8 thôi").correct(
-        plan(price_max=3.8, price_approx=True), SearchConstraints(), [], WARDS)
+        plan(price_max=3.8, price_approx=True), SearchConstraints())
     assert fixed.typed_price == 3.8
+
+
+# ---- diện tích phải có trong câu -----------------------------------------------------------
+
+@pytest.mark.parametrize("message, proposed, kept", [
+    ("trên 60m2", {"area_min": 60}, (60, None)),
+    ("khoảng 80 m2", {"area_min": 70, "area_max": 90}, (70, 90)),
+    ("đất trên 1.000 m2", {"area_min": 1000}, (1000, None)),
+    ("đất 5x20", {"area_min": 100}, (100, None)),
+    ("trên tám mươi mét vuông", {"area_min": 80}, (80, None)),
+    ("nhà rộng rãi Quận 7", {"area_min": 100}, (None, None)),
+    ("dưới 80m2", {"area_min": 10, "area_max": 80}, (None, 80)),
+])
+def test_area_numbers_must_be_in_the_message(message, proposed, kept):
+    fixed = MessageRules(message).correct(plan(**proposed), SearchConstraints())
+    delta = fixed.plan.set_fields
+    assert (delta.area_min, delta.area_max) == kept
+    assert ("diện tích" in fixed.ignored) == (kept == (None, None))

@@ -1,10 +1,12 @@
-import type { ListingHit } from "../api";
+import type { AddressMode, ListingHit } from "../api";
+import { SEARCH_NOW, awaitsReply } from "../format";
 import type { ChatMessage } from "../useChat";
 import { ListingCard } from "./ListingCard";
 import { PredictionCard } from "./PredictionCard";
 
 interface Props {
   message: ChatMessage;
+  addressMode: AddressMode;
   selected: string | null;
   shown: ListingHit[]; // bộ tin đang vẽ trên bản đồ; chỉ thẻ của bộ này được tô "đang chọn"
   onSelect: (hit: ListingHit, group: ListingHit[]) => void;
@@ -12,15 +14,13 @@ interface Props {
   isLast: boolean;
 }
 
-export function MessageBubble({ message, selected, shown, onSelect, onSend, isLast }: Props) {
+export function MessageBubble({ message, addressMode, selected, shown, onSelect, onSend, isLast }: Props) {
   const { result, prediction } = message;
   const classes = ["bubble", `bubble--${message.role}`];
   if (message.isError) classes.push("bubble--error");
-  if (result?.status === "need_clarification" || prediction?.status === "collecting") {
-    classes.push("bubble--hint");
-  }
+  if (awaitsReply(result?.status ?? prediction?.status)) classes.push("bubble--hint");
   const suggestions = isLast ? (message.prediction?.suggestions ?? message.result?.suggestions) : undefined;
-  const relax = result?.status === "no_results" ? result.relax_options : [];
+  const relax = (isLast && result?.relax_options) || [];
 
   return (
     <div className={`message message--${message.role}`}>
@@ -42,13 +42,14 @@ export function MessageBubble({ message, selected, shown, onSelect, onSend, isLa
             <ListingCard
               key={hit.listing_id}
               hit={hit}
+              addressMode={addressMode}
               selected={selected === hit.listing_id && result.listings === shown}
               onSelect={() => onSelect(hit, result.listings)}
             />
           ))}
         </div>
       )}
-      {/* Nới điều kiện khi không có tin; chip gợi ý chỉ ở tin cuối: bấm thì gửi nguyên văn như người dùng gõ */}
+      {/* Nới điều kiện và chip gợi ý chỉ hiện ở tin cuối: bấm thì gửi nguyên văn như người dùng gõ */}
       {(relax.length > 0 || (suggestions?.length ?? 0) > 0) && (
         <div className="chips-row">
           {relax.map((option) => (
@@ -57,7 +58,7 @@ export function MessageBubble({ message, selected, shown, onSelect, onSend, isLa
             </button>
           ))}
           {suggestions?.map((text) => (
-            <button key={text} type="button" className="chip" onClick={() => onSend(text)}>
+            <button key={text} type="button" className={`chip${text === SEARCH_NOW ? " chip--primary" : ""}`} onClick={() => onSend(text)}>
               {text}
             </button>
           ))}

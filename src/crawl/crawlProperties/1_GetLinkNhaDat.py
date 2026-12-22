@@ -7,11 +7,9 @@ import os
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+from browser_runtime import BrowserRuntime
 from bs4 import BeautifulSoup
 from selenium.webdriver.common.by import By
-
-from browser_runtime import BrowserRuntime
-
 
 BASE_DIR = Path(__file__).resolve().parent
 URL_ROOT = "https://batdongsan.com.vn/"

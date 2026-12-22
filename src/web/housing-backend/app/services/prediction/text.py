@@ -5,9 +5,11 @@ Code dùng chúng để kiểm chứng điều LLM trích xuất có thật sự
 
 import re
 import unicodedata
+from collections.abc import Sequence
 from typing import Literal
 
-from app.services.prediction.constants import DISTRICT_NAMES
+from app.services.address import DISTRICT_NAMES, DISTRICTS_ONLY, AddressBook, plain
+from app.services.area_text import SPELLED_NUMBERS, AreaReader, ends_with_house_number
 
 CONFIRM_WORDS = {
     "ok", "okay", "oke", "o k", "xong", "xong roi", "du", "du roi", "da du", "da du roi",
@@ -57,33 +59,22 @@ OUT_OF_DOMAIN = ("thue", "dau gia")
 CONFIRM_HINTS = ("ok", "oke", "okay", "chot", "du doan di", "du doan luon", "tien hanh", "xong",
                  "du roi", "duoc roi", "dong y", "xac nhan", "dung roi", "du doan giup",
                  "du doan gia")
-# Từ/cụm không phải tên riêng trong địa chỉ: loại nhà, từ đệm, tên quận, tên thành phố
-FILLER_PHRASES = {
-    "nha", "hem xe hoi", "xe hoi", "hem", "ngo", "trong", "gan", "o", "tai", "khu", "duong", "pho",
-    "cua toi", "ho chi minh", "tphcm", "hcm", "sai gon", "tp", "quan", "huyen",
-}
-MAX_PHRASE_WORDS = 4
+# Cụm không phải tên riêng ở đầu/cuối địa chỉ LLM trích; gõ có dấu thì dấu phải đúng ("Ngô" ≠ "ngõ")
+ADDRESS_JUNK = sorted(
+    (tuple(phrase.split()) for phrase in (
+        "hẻm xe hơi", "xe hơi", "hẻm", "ngõ", "nhà", "nhà riêng", "riêng", "căn hộ", "chung cư",
+        "biệt thự", "liền kề", "mặt phố", "mặt tiền", "đất", "lô đất", "trong", "gần", "ở", "tại",
+        "khu", "đường", "phố", "của tôi", "apartment", "villa", "house")),
+    key=len, reverse=True)
+STREET_WORDS = {"duong", "pho"}                      # sau từ này là tên đường, không bỏ tiếp
+NUMBERED_PLACES = {"duong", "pho", "hem", "ngo"}     # "hẻm 51", "đường số 5": giữ cả cụm
+CITY_AT_END = re.compile(
+    r"[\s,]*\b(?:tp\.?\s*)?(?:hồ chí minh|ho chi minh|hcm|tphcm|sài gòn|sai gon)[\s.]*$",
+    re.IGNORECASE)
 AREA_UNIT = r"(?:m2|m²|m vuong|met vuong|sqm)"
-SPOKEN_DIGITS = {"mot": 1, "hai": 2, "ba": 3, "bon": 4, "nam": 5, "sau": 6, "bay": 7, "tam": 8,
-                 "chin": 9, "lam": 5}
-SPOKEN = "|".join([*SPOKEN_DIGITS, "tram", "muoi", "linh", "le"])
+SPOKEN_DIGITS = SPELLED_NUMBERS | {"lam": 5}
+SPOKEN = "|".join([*SPOKEN_DIGITS, "tram", "linh", "le"])
 MAX_WORD_NUMBER = 10
-# "quận 7", "q.7", "district 7", "dist 7" và dạng chữ "quận bảy" (trừ "quận Ba Đình" của Hà Nội)
-DISTRICT_PREFIX = r"\b(?:quan|q|district|dist)\.?\s*"
-SPELLED_DISTRICT = rf"{DISTRICT_PREFIX}((?:{SPOKEN})(?:\s+(?:{SPOKEN}))*)\b(?!\s+dinh)"
-
-
-def plain(text: str) -> str:
-    """Chữ thường, bỏ dấu (kể cả đ), gộp khoảng trắng; trả chuỗi `text` đã chuẩn hoá."""
-    text = unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
-    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
-    return re.sub(r"\s+", " ", text).strip()
-
-
-PLAIN_DISTRICTS = [plain(name) for name in DISTRICT_NAMES]
-GENERIC_PHRASES = FILLER_PHRASES | set(PLAIN_DISTRICTS) | {
-    word for words in PROPERTY_KEYWORDS.values() for word in words
-}
 
 
 def _number(digits: str) -> float:
@@ -96,10 +87,10 @@ def _spoken_number(words: list[str]) -> float | None:
     """"tám mươi" → 80, "một trăm hai mươi" → 120; không đọc được thì None."""
     total = current = 0
     for word in words:
-        if word in SPOKEN_DIGITS:
-            current = SPOKEN_DIGITS[word]
-        elif word in ("tram", "muoi"):
+        if word in ("tram", "muoi"):
             total, current = total + max(current, 1) * (100 if word == "tram" else 10), 0
+        elif word in SPOKEN_DIGITS:
+            current = SPOKEN_DIGITS[word]
         elif word not in ("linh", "le"):
             return None
     return total + current or None
@@ -148,15 +139,8 @@ class MessageRules:
     @staticmethod
     def districts(message: str) -> list[int]:
         """Mã các quận/huyện được nhắc tới ("Q.7", "quan 07", "Thu Duc"), theo thứ tự xuất hiện."""
-        text = re.sub(SPELLED_DISTRICT, lambda m: f"quan {_spoken_number(m[1].split())}",
-                      plain(message))
-        text = re.sub(rf"{DISTRICT_PREFIX}0*(\d{{1,2}})\b", r"quan \1", text)
-        found = []
-        for code, name in enumerate(PLAIN_DISTRICTS):
-            match = re.search(rf"\b{name}\b", text)
-            if match:
-                found.append((match.start(), code))
-        return [code for _, code in sorted(found)]
+        areas = AreaReader(DISTRICTS_ONLY).read(message, "old", DISTRICT_NAMES)
+        return [DISTRICT_NAMES.index(name) for name in areas.districts]
 
     @staticmethod
     def property_types(message: str) -> list[str]:
@@ -165,10 +149,8 @@ class MessageRules:
         return [name for name, words in PROPERTY_KEYWORDS.items() if _contains(text, words)]
 
     @staticmethod
-    def mentions_property(message: str, name: str | None = None) -> bool:
-        """Tin nhắn có từ khoá của loại `name` (None: của loại nào cũng được)."""
-        found = MessageRules.property_types(message)
-        return name in found if name else bool(found)
+    def mentions_property(message: str) -> bool:
+        return bool(MessageRules.property_types(message))
 
     @staticmethod
     def other_province(message: str) -> bool:
@@ -194,21 +176,45 @@ class MessageRules:
         return _contains(plain(message), CONFIRM_HINTS)
 
     @staticmethod
-    def clean_address(address: str) -> str | None:
-        """Bỏ loại nhà, tên quận và từ đệm khỏi địa chỉ LLM trích; không còn tên riêng thì None.
+    def clean_address(
+        address: str, book: AddressBook = DISTRICTS_ONLY, areas: Sequence[str] = ()
+    ) -> str | None:
+        """Phần số nhà, tên đường/dự án của địa chỉ LLM trích; không còn tên riêng thì None.
 
-        "chung cư Bình Tân" → None (dùng tâm quận); "căn hộ Botanica Premier" → "Botanica Premier".
+        "chung cư Bình Tân" → None (dùng tâm quận); "123 An Dương Vương, P.10" → "123 An Dương
+        Vương". `areas` là tên khu vực LLM trích, bỏ cả khi viết trần ("Thảo Điền").
         """
-        tokens = [token for token in re.split(r"[\s,;]+", address) if token]
-        words = [re.sub(r"\W", "", plain(token)) for token in tokens]
-        kept, i = [], 0
-        while i < len(tokens):
-            size = next((n for n in range(MAX_PHRASE_WORDS, 0, -1)
-                         if " ".join(words[i:i + n]) in GENERIC_PHRASES), 0)
-            if not size and not re.fullmatch(r"q\d{1,2}", words[i]):
-                kept.append(tokens[i])
-            i += size or 1
-        return " ".join(kept) or None
+        address = CITY_AT_END.sub("", unicodedata.normalize("NFC", address))
+        tokens = re.split(r"[\s,;]+", AreaReader(book).without_areas(address, areas))
+        words = [re.sub(r"\W", "", token.lower()) for token in tokens]
+
+        def junk(span: list[str]) -> int:
+            """Số từ đệm ở đầu `span`."""
+            return next((len(phrase) for phrase in ADDRESS_JUNK if len(phrase) <= len(span) and all(
+                word in (want, plain(want)) for word, want in zip(span, phrase, strict=False))), 0)
+
+        start, end = 0, len(tokens)
+        while size := junk(words[start:end]):
+            following = words[start + size:start + size + 1]
+            word = plain(words[start])
+            if word in NUMBERED_PLACES and following and (
+                    following[0][:1].isdigit() or following[0] in ("số", "so")):
+                break
+            start += size
+            if word in STREET_WORDS:
+                break
+        for size in (3, 2, 1) * 2:  # "Tên Lửa trong hẻm xe hơi"
+            if end - size > start and junk(words[end - size:end]) == size:
+                end -= size
+        kept = " ".join(tokens[start:end])
+        return kept if re.search(r"[^\W\d]", kept) else None
+
+    @staticmethod
+    def has_house_number(address: str | None) -> bool:
+        """Có số nhà đứng trước tên đường ("123/4 Lê Lợi"); "đường số 5", "hẻm 51" thì không."""
+        words = (address or "").split()
+        return any(ends_with_house_number(" ".join(words[:i])) and plain(words[i]) != "thang"
+                   for i in range(1, len(words)))
 
     @staticmethod
     def area_from_text(message: str) -> tuple[float, bool] | None:

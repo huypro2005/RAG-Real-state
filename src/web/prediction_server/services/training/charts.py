@@ -7,7 +7,8 @@ import json
 
 import numpy as np
 import pandas as pd
-from app.services.prediction.constants import CENTER, DISTRICT_NAMES, HCM_LAT, HCM_LON
+from app.services.address import DISTRICT_NAMES
+from app.services.prediction.constants import CENTER, HCM_LAT, HCM_LON
 from app.services.prediction.predictor import FEATURES
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import r2_score
@@ -31,11 +32,11 @@ class ChartBuilder:
     """build() ghép đủ các khối theo schema trong docs/tasks/model-dashboard.md mục 1."""
 
     def build(self, table: pd.DataFrame, test: pd.DataFrame, pipeline, features: list[str],
-              metrics: dict, residual_q90: float, candidates: list[dict]) -> dict:
+              residual_q90: float, candidates: list[dict]) -> dict:
         charts = {
             "schema_version": SCHEMA_VERSION,
             "price_distribution": self.price_distribution(table),
-            "scatter": self.scatter(test, pipeline, metrics, residual_q90),
+            "scatter": self.scatter(test, pipeline, residual_q90),
             "feature_importance": self.feature_importance(test, pipeline, features),
             "district_type_median": self.district_type_median(table),
             "geo_scatter": self.geo_scatter(table),
@@ -72,7 +73,7 @@ class ChartBuilder:
         }
 
     @staticmethod
-    def scatter(test: pd.DataFrame, pipeline, metrics: dict, residual_q90: float) -> dict:
+    def scatter(test: pd.DataFrame, pipeline, residual_q90: float) -> dict:
         actual = test["giá/m2"].to_numpy()
         predicted = np.exp(pipeline.predict(test[FEATURES]))
         rng = np.random.default_rng(SEED)

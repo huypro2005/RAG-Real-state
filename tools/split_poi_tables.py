@@ -8,9 +8,8 @@ Existing unknown dependencies block the migration rather than being cascaded.
 import os
 
 import psycopg
-from psycopg import sql
-
 from import_pois import ROOT
+from psycopg import sql
 
 
 def main():

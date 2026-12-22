@@ -7,8 +7,18 @@ Regex hậu tố `_FOLDED` chạy trên `fold(message)` (bỏ dấu, chữ thư�
 import re
 import unicodedata
 from collections.abc import Sequence
+from difflib import SequenceMatcher
 from typing import NamedTuple
 
+from app.services.address import (
+    DISTRICTS_ONLY,
+    AddressBook,
+    AddressMode,
+    Areas,
+    WardChoice,
+    plain,
+)
+from app.services.area_text import SPELLED_NUMBERS, AreaReader, complete_district
 from app.services.recommendation.schemas import (
     POI_NAMES,
     PROPERTY_TYPES,
@@ -23,10 +33,7 @@ PRICE_APPROX_HIGH = 0.05  # ... đến X x (1 + 5%) (spec 9 #15)
 LISTING_ID_MIN_DIGITS = 7   # mã tin 7-9 chữ số; ngắn hơn là số thứ tự ("căn 3")
 MAX_CONFIRM_WORDS = 6       # quá dài thì không còn là câu chỉ để xác nhận/hủy
 
-NUMBER_WORDS = {
-    "mot": 1, "nhat": 1, "hai": 2, "ba": 3, "bon": 4, "tu": 4, "nam": 5, "sau": 6, "bay": 7,
-    "tam": 8, "chin": 9, "muoi": 10,
-}
+NUMBER_WORDS = SPELLED_NUMBERS | {"nhat": 1, "tu": 4}  # "căn thứ nhất", "căn thứ tư"
 _WORD = "|".join(NUMBER_WORDS)
 _INT = rf"\d+|{_WORD}"
 _DECIMAL = rf"\d+(?:[.,]\d+)?|{_WORD}"
@@ -47,7 +54,7 @@ RESET_PATTERN_FOLDED = re.compile(r"""
     )\b""", re.VERBOSE)
 # "toàn thành phố", "quận nào cũng được", "đâu cũng được"
 ANY_AREA_PATTERN_FOLDED = re.compile(r"""
-    \b(?: toan\s(?:thanh\spho|tp|tphcm|sai\sgon)
+    \b(?: toan\s(?:thanh\spho|tp|tphcm|sai\sgon)(?!\sthu\sduc)
         | (?:quan|khu\svuc|khu)\snao\scung\sduoc | dau\scung\sduoc )\b""", re.VERBOSE)
 OWN_HOME_PATTERN_FOLDED = re.compile(r"\b(?:dinh\sgia|nha\s(?:cua\s)?toi|ban\sduoc\sbao\snhieu)\b")
 # Bí danh địa điểm → tên (không dấu) có trong pois; khoá so với cả cụm sau khi bỏ từ đệm
@@ -66,7 +73,20 @@ GOONG_ONLY = {"dhqg": "dai hoc quoc gia thanh pho ho chi minh"}
 POI_ALT = "dai hoc|dh|cao dang|hoc vien|thpt|thcs|truong|benh vien|bv|cho"
 PLACE_PATTERN_FOLDED = re.compile(
     rf"\b(?:gan|canh|sat|quanh|toi|den|cach)\s+(?:(?P<poi>{POI_ALT})\s+)?(?P<rest>[a-z0-9 ]+)")
-REMOVE_PLACE_PATTERN_FOLDED = re.compile(r"\b(?:bo|xoa|khong can)\s+(?:dieu\skien\s+)?gan\b")
+# Phần sau "gần trường" không phải tên: "trong vòng 1km", "cho con đi học"
+NOT_A_NAME_FOLDED = re.compile(r"""
+    \b(?: trong\s(?:\d\S*|vong|ban\skinh|khoang|pham\svi|tam)
+        | cho\s(?:con|be|chau|tre|cac|em|gia\sdinh|nguoi|tien) )\b.*""", re.VERBOSE)
+REMOVE_PLACE_PATTERN_FOLDED = re.compile(
+    r"\b(?:bo|xoa|khong can)\s+(?:(?:dieu\skien|yeu\scau)\s+)?gan\b")
+# Cụm cho phép coi câu là làm lại từ đầu khi câu không nêu điều kiện mới
+RESET_HINTS_FOLDED = re.compile(r"""
+    \b(?: reset | tu\sdau | (?:lam|tim|bat\sdau)\s(?:lai|moi) | bat\sdau | xoa | quen
+        | bo\s(?:het|tat\sca) | huy\s(?:het|tat\sca) | (?:cai|can|nha|nhu\scau|yeu\scau)\skhac
+    )\b""", re.VERBOSE)
+SAME_NAME_RATIO = 0.85   # LLM chép sai một chữ: "etow2" cho "etown2"
+AREA_ONLY_FOLDED = re.compile(r"(?:quan|huyen|q|phuong|p|xa)\s?\w+")  # "mình làm ở Quận 1"
+MAX_CLEARED_FIELDS = 5  # bỏ nhiều hơn chừng này trong một câu thì không khác gì làm lại từ đầu
 POI_KINDS = {"truong": "truong_hoc", "thpt": "truong_hoc", "thcs": "truong_hoc",
              "dai hoc": "truong_hoc", "dh": "truong_hoc", "cao dang": "truong_hoc",
              "hoc vien": "truong_hoc", "benh vien": "benh_vien", "bv": "benh_vien", "cho": "cho"}
@@ -89,8 +109,11 @@ DISTANCE_PATTERN_FOLDED = re.compile(
 PROPERTY_WORDS_PATTERN_FOLDED = re.compile(
     r"\b(?:loai|can\sho|chung\scu|nha|dat|biet\sthu|lien\ske|shophouse|kho|xuong)\b"
 )
-# "loại nào cũng được", "không nhất thiết căn hộ": bỏ điều kiện loại (spec 9 #32b)
-ANY_KIND_PATTERN_FOLDED = re.compile(r"\bloai\s(?:nao|gi)\scung\sduoc\b|\bkhong\snhat\sthiet\b")
+# "loại (nhà đất) nào cũng được", "không nhất thiết căn hộ", "bỏ điều kiện loại nhà đất" của
+# phương án nới: bỏ điều kiện loại (spec 9 #32b)
+ANY_KIND_PATTERN_FOLDED = re.compile(r"""
+    \b(?: loai\s(?:nha\s(?:dat\s)?)?(?:nao|gi)\scung\sduoc | khong\snhat\sthiet
+        | bo\sdieu\skien\sloai\snha\sdat )\b""", re.VERBOSE)
 # Từ khóa loại BĐS theo thứ tự ưu tiên (cụ thể trước chung sau); "đất" xử lý riêng ở _RAW.
 KIND_KEYWORDS_FOLDED = (
     (re.compile(r"\bdat\snen\b"), "dat_nen_du_an"),
@@ -101,7 +124,8 @@ KIND_KEYWORDS_FOLDED = (
     (re.compile(r"\bnha\s(?:rieng|pho(?!\sthuong)|hem|trong\shem)\b"), "nha_rieng"),
     (re.compile(r"\b(?:nha\skho|nha\sxuong|kho\sxuong|kho\sbai)\b"), "kho_xuong"),
 )
-LAND_PATTERN_RAW = re.compile(r"\b(?:đất|dat)\b")  # "đất"/"dat" nhưng không phải "đạt"/"đặt"
+# "đất"/"dat" nhưng không phải "đạt"/"đặt"; "nhà đất" là bất động sản nói chung
+LAND_PATTERN_RAW = re.compile(r"(?<!\bnhà )(?<!\bnha )\b(?:đất|dat)\b")
 # Phần câu đứng TRƯỚC từ khóa: "không cần căn hộ", "bỏ nhà phố" -> từ khóa bị phủ định
 NEGATED_PATTERN_FOLDED = re.compile(r"(?:khong\s(?:can|lay|muon|phai)|bo|tru)\s$")
 CHEAPER_PATTERN_FOLDED = re.compile(r"\b(?:re|giam|bot|thap\shon)\b")  # "rẻ hơn", "giảm bớt"
@@ -123,7 +147,40 @@ FIRST_MONEY_PATTERN_FOLDED = re.compile(
     r"(\d+(?:[.,]\d+)?)\s?(ty|ti|toi|trieu|tr|cu)(?![a-z])"
     r"(?:\s?(ruoi|\d{1,3})\b(?!\s?(?:m|pn|phong|tang|lau|tr|ty)))?")
 # Câu ngắn chỉ để xác nhận / hủy giá trị đang chờ (spec 9 #29d)
-YES_PATTERN_FOLDED = re.compile(r"\b(?:u|um|uh|dung|ok|oke|vang|chuan|dong\sy)\b")
+YES_PATTERN_FOLDED = re.compile(r"\b(?:u|um|uh|dung|ok|oke|oki|okay|vang|chuan|dong\sy)\b")
+# Câu chỉ để bảo "tìm đi": có cụm đồng ý và mọi từ còn lại chỉ là từ đệm (search-confirm.md S2)
+CONFIRM_SEARCH_FOLDED = re.compile(
+    r"\b(?:ok|oke|oki|okay|okie|okela|chot|dong\sy|xong|du\sroi|duoc|vang|da|u|uh|um"
+    r"|tim(?:\skiem)?(?=\s(?:di|luon|ngay|giup|nhe|thoi)\b|$))\b")
+CONFIRM_FILLERS = {"tim", "di", "luon", "ngay", "nhe", "nha", "nhen", "roi", "giup", "cho", "minh",
+                   "toi", "ban", "em", "e", "anh", "chi", "a", "oi", "thoi", "do", "kiem", "du",
+                   "thong", "tin", "y", "dong"}
+# "tìm nhà đi" cũng là bảo tìm; "tìm nhà" mới là câu mở đầu
+SEARCH_HOUSE_RAW = re.compile(r"\b(?:tìm|tim) (?:nhà|nha) (?=(?:đi|di|luôn|luon|ngay)\b)")
+SEARCH_NOW_FOLDED = re.compile(r"\btim\s(?:luon|ngay|di)\b")
+NOT_YET_FOLDED = re.compile(r"\b(?:khong|chua|khoan|dung|ko)\s(?:\w+\s)?tim\s(?:luon|ngay|di)\b")
+# "bỏ qua", "không biết", "sao cũng được": sang câu gợi ý kế tiếp (S3)
+SKIP_FOLDED = re.compile(r"""
+    (?: bo\squa | skip | chua\s(?:biet|ro|nghi) | tuy\sban
+        | (?:khong|ko)(?:\s(?:biet|ro|can|co|quan\strong|phai))?
+        | (?:sao|gi|the\snao|bao\snhieu)\s(?:cung\sduoc|cung\sok) )
+    (?:\s(?:nhe|nha|di|a|ban|lam|nua|dau|cau|nay))*""", re.VERBOSE)
+# Số trong câu cộc lốc, kể cả "bảy mươi", "mười hai", "một trăm hai mươi"
+_SHORT = rf"(?:(?:{_WORD})\s)?(?:muoi|tram)(?:\s(?:{_WORD}|tram|linh|lam))*|{_DECIMAL}"
+_SHORT_END = r"(?:\s(?:thoi|nhe|nha|a))*"
+# `??`: thử không có từ đứng trước đã, vì "tám mươi" bỏ dấu trùng "tầm mươi"
+SHORT_NUMBER_FOLDED = re.compile(
+    rf"((?:(?:tam|khoang|duoi|tren|tu|it\snhat|toi\sda)\s)??({_SHORT})){_SHORT_END}")
+SHORT_RANGE_FOLDED = re.compile(
+    rf"(?:tu\s)?({_SHORT})\s(?:den|toi)\s({_SHORT}){_SHORT_END}")
+SHORT_DIGIT_RANGE_FOLDED = re.compile(  # "3-5" bỏ dấu "-" còn "3 5"
+    rf"(\d+(?:[.,]\d+)?)\s(\d+(?:[.,]\d+)?){_SHORT_END}")
+# Diện tích LLM đọc phải có trong câu: "60", "1.000", "5x20", "tám mươi mét vuông"
+NUMBER_RAW = re.compile(r"(?<![\d.,])\d+(?:[.,]\d+)*")
+SIZE_RAW = re.compile(r"(\d+(?:[.,]\d+)?)\s?[x×]\s?(\d+(?:[.,]\d+)?)")
+APPROX_AREA_FOLDED = re.compile(r"\b(?:tam|khoang|xap\sxi|gan|co)\s\d[\d.,]*\s?(?:m|met)")
+SPELLED_AREA_FOLDED = re.compile(rf"\b(?:{_WORD}|tram|linh|lam)\s(?:m2|m|met)\b")
+APPROX_AREA_MARGIN = 10  # "khoảng 80m2" -> 70-90 (prompt của TurnInterpreter)
 NO_PATTERN_FOLDED = re.compile(r"\b(?:khong|thoi|giu\snguyen|huy)\b")
 # "lệch 10%", "sai số 5": tỷ lệ người dùng tự nói cho khoảng "tầm X"
 RATIO_PATTERN_FOLDED = re.compile(r"\b(?:lech|sai\sso|chenh\slech)\s(\d+(?:[.,]\d+)?)\b")
@@ -136,16 +193,14 @@ LOWER_PATTERN_RAW = re.compile(
 BEDROOMS_PATTERN_FOLDED = re.compile(rf"""
     \b({_INT})\s?(?:pn|phong\sngu|phong(?!\s(?:tam|ve\ssinh|khach|wc)))(?![a-z])""",
                                      re.VERBOSE)
+MAX_BEDROOMS_FOLDED = re.compile(
+    rf"\b(?:duoi|toi\sda|khong\squa|it\shon)\s{BEDROOMS_PATTERN_FOLDED.pattern}", re.VERBOSE)
 # "căn 1, 2 và 4", "căn thứ 2 với căn thứ 3", "lô 2 với lô 4"
 REF_PATTERN_FOLDED = re.compile(rf"""
     \b{_REF_NOUN}\s({_POSITION}
         (?:\s(?:,|va|voi|hoac)\s(?:{_REF_NOUN}\s)?{_POSITION})*)""", re.VERBOSE)
 POSITION_PATTERN_FOLDED = re.compile(_POSITION)
 FIRST_N_PATTERN_FOLDED = re.compile(rf"\b({_INT})\s{_REF_NOUN}\sdau\b")  # "3 căn đầu"
-# "phường Bình Trưng", "xã Nhà Bè": nhóm 2 lấy mọi chữ sau đó (cắt theo tên đã biết).
-WARD_PATTERN_FOLDED = re.compile(r"\b(phuong|xa)\s((?:[a-z]+\s?)+)")
-# Tiền tố bỏ khi so tên khu vực: "Quận 7" -> "7", "Phường Bình Trưng" -> "binh trung"
-AREA_PREFIX_PATTERN_FOLDED = re.compile(r"^(?:quan|huyen|thanh\spho|tp|phuong|xa)\s")
 # POI chỉ hợp lệ khi câu nhắc đúng từ, để phân biệt "chợ" với "cho con" (spec 9 #18).
 POI_MENTIONS_RAW = {
     "truong_hoc": re.compile(r"\b(?:trường|truong|trg)\b"),
@@ -164,8 +219,7 @@ SOFT_PLACES_FOLDED = (
 
 def fold(text: str) -> str:
     """'Phường Thủ Đức, Q.7' -> 'phuong thu duc , q 7'; giữ dấu , . giữa hai chữ số."""
-    text = unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
-    text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
+    text = plain(text)
     text = re.sub(r"(?<!\d)[.,]|[.,](?!\d)", lambda m: " , " if m.group() == "," else " ", text)
     return " ".join(re.sub(r"[^a-z0-9,.]+", " ", text).split())
 
@@ -175,37 +229,58 @@ def phrases(soft_query: str | None) -> list[str]:
     return [part.strip() for part in (soft_query or "").split(",") if part.strip()]
 
 
-def area_key(name: str) -> str:
-    """Tên khu vực bỏ dấu, bỏ tiền tố: 'Quận 7' -> '7', 'Phường Bình Trưng' -> 'binh trung'."""
-    return AREA_PREFIX_PATTERN_FOLDED.sub("", fold(name))
-
-
-def _said(key: str, text: str) -> bool:
-    """Tên khu vực (đã area_key) có trong câu; số chỉ tính khi đi sau q/quận ("Q7")."""
-    pattern = rf"\b(?:q|quan)\s?{key}\b" if key.isdigit() else rf"\b{re.escape(key)}\b"
-    return bool(re.search(pattern, text))
-
-
 class Correction(NamedTuple):
     """Kết quả MessageRules.correct: plan đã sửa + những gì code đã bác/đọc lại từ câu."""
 
     plan: TurnPlan
     ignored: list[str]        # điều kiện LLM đề xuất nhưng câu không nói rõ, nên chưa áp dụng
     typed_price: float | None  # số tiền khách gõ (triệu), để báo lỗi bằng đúng số đó
+    areas: Areas = Areas()     # khu vực trong câu, đã phân loại cũ/mới
+
+
+def complete_short_answer(message: str, asking: str | None) -> str:
+    """Câu cộc lốc viết đủ ý theo câu vừa hỏi: "3" -> "3 phòng ngủ", "3-5" -> "từ 3 đến 5 tỷ" (S4).
+
+    Từ "dưới", "khoảng"... được giữ nguyên; chỉ diện tích là số trần mới hiểu là "trên"."""
+    if asking == "ward_district":
+        return complete_district(message)
+    said = fold(message)
+    if asking == "amenities" and "gan" not in said.split() and len(said.split()) <= 4:
+        raw = unicodedata.normalize("NFC", message).lower()
+        if any(pattern.search(raw) for pattern in POI_MENTIONS_RAW.values()):
+            return f"gần {message}"
+    if match := SHORT_NUMBER_FOLDED.fullmatch(said):
+        bare, last = match[1] == match[2], match[2]
+        words = message.split()[:len(match[1].split())]  # bỏ "thôi", "nhé" ở cuối
+        rooms = amount = " ".join(words).strip(" .,!")
+    elif match := SHORT_RANGE_FOLDED.fullmatch(said) or SHORT_DIGIT_RANGE_FOLDED.fullmatch(said):
+        bare, rooms, last = False, f"từ {match[1]}", match[2]
+        amount = f"từ {match[1]} đến {last}"
+    else:
+        return message
+    if asking == "bedrooms":
+        return f"{rooms} phòng ngủ"
+    if asking == "area_size":
+        return f"diện tích {'trên ' if bare else ''}{amount} m2"
+    if asking == "budget":
+        in_million = "tram" in last.split() or last.isdigit() and int(last) >= 100
+        return f"{amount} {'triệu' if in_million else 'tỷ'}"
+    return message
 
 
 class MessageRules:
     """Quy tắc tất định trên tin nhắn của lượt này; code có quyền bác đề xuất của LLM."""
 
     def __init__(self, message: str):
+        self.message = message
         self.raw = unicodedata.normalize("NFC", message).lower()
         self.text = fold(message)
 
     def correct(
-        self, plan: TurnPlan, current: SearchConstraints, current_areas: list[str],
-        ward_names: list[str], district_names: Sequence[str] = (),
+        self, plan: TurnPlan, current: SearchConstraints, book: AddressBook = DISTRICTS_ONLY,
+        mode: AddressMode = "old", pending: Sequence[WardChoice] = (),
     ) -> Correction:
-        """TurnPlan đã sửa kèm ghi chú; hai danh mục tên dùng để tìm khu vực trong câu."""
+        """TurnPlan đã sửa kèm ghi chú; `pending` là phường đang chờ người dùng chọn quận."""
         plan = plan.model_copy(deep=True)
         if RESET_PATTERN_FOLDED.search(self.text):  # C45: LLM hay coi đó là search + chép lại
             plan.intent = "reset"
@@ -216,17 +291,28 @@ class MessageRules:
         # "giảm xuống 3 tỷ" là giá tối đa mới (spec 9 #16), không phải "rẻ hơn 10%"
         delta.cheaper = (delta.cheaper and bool(CHEAPER_PATTERN_FOLDED.search(self.text))
                          and delta.price_max is None and delta.price_min is None)
-        self._correct_bedrooms(delta)
+        self._correct_bedrooms(delta, ignored)
+        self._correct_area_size(delta, current, ignored)
         self._correct_places(delta, current, ignored)
         self._correct_pois(delta, current, ignored)
         self._correct_property_kinds(plan, delta, reset)
-        self._correct_areas(delta, [] if reset else current_areas, ward_names, district_names)
-        self._correct_clear_fields(plan, delta)
+        areas = Areas() if ANY_AREA_PATTERN_FOLDED.search(self.text) else AreaReader(book).read(
+            self.message, mode, [*delta.district_names, *delta.ward_names],
+            () if reset else pending, () if reset else book.old_districts(current.area_ids),
+            [place.name for place in delta.near_places])
+        delta.district_names = list(areas.districts)  # chỉ giữ tên code đã xác nhận
+        delta.ward_names = [pick.ward.full_name for pick in areas.wards]
+        self._correct_clear_fields(plan, areas.adds)
+        asks_area = bool(areas.unclear or areas.unknown)
+        new_area = asks_area or any(areas[:2]) and book.ids(areas) != current.area_ids
+        if self._wipes_without_being_asked(plan, current, new_area):
+            plan.intent, plan.clear_fields, reset = "refine", [], False
         own_home = plan.intent == "other_mode" and OWN_HOME_PATTERN_FOLDED.search(self.text)
         if plan.intent in ("chitchat", "other_mode") and not own_home and (
-                self._adds_conditions(plan, current, current_areas)):
+                self._adds_conditions(plan, current, new_area)):
             plan.intent = "refine" if current != SearchConstraints() else "search"
         if (plan.intent in ("search", "refine") and "?" in self.raw and not plan.clear_fields
+                and not asks_area
                 and delta.model_copy(update={"soft_query": None}) == ConstraintDelta()):
             plan.intent = "ask_detail"  # câu hỏi không có điều kiện mới thì không có gì để tìm lại
         if reset:  # sở thích cũ mà LLM chép lại không được rò sang (spec 9 #1)
@@ -234,22 +320,28 @@ class MessageRules:
             delta.soft_query = ", ".join(
                 part for part in phrases(delta.soft_query) if fold(part) not in old
             ) or None
-        return Correction(plan, ignored, typed_price)
+        return Correction(plan, ignored, typed_price, areas)
+
+    def _wipes_without_being_asked(
+        self, plan: TurnPlan, current: SearchConstraints, new_area: bool
+    ) -> bool:
+        """LLM muốn xóa sạch điều kiện mà câu không bảo vậy ("đã bán", "tìm nhà")."""
+        wipes = plan.intent == "reset" or len(plan.clear_fields) > MAX_CLEARED_FIELDS
+        return wipes and not RESET_HINTS_FOLDED.search(self.text) and not self._adds_conditions(
+            plan.model_copy(update={"clear_fields": []}), current, new_area)
 
     @staticmethod
-    def _adds_conditions(plan: TurnPlan, current: SearchConstraints, areas: list[str]) -> bool:
+    def _adds_conditions(plan: TurnPlan, current: SearchConstraints, new_area: bool) -> bool:
         """Plan có điều kiện tìm MỚI; LLM chép lại điều kiện đang có (câu "hi") thì không tính."""
-        delta = plan.set_fields.model_copy(update={"soft_query": None})
+        delta = plan.set_fields.model_copy(update={
+            "soft_query": None, "district_names": [], "ward_names": []})
         kinds = {t for kind in delta.property_kinds for t in PROPERTY_TYPES[kind]}
-        names = {area_key(name) for name in [*delta.district_names, *delta.new_ward_names]}
         if kinds <= set(current.property_types):
             delta.property_kinds = []
-        if names <= {area_key(name) for name in areas}:
-            delta.district_names, delta.new_ward_names = [], []
         same = [f for f in ("price_min", "price_max", "area_min", "area_max", "bedrooms_min")
                 if getattr(delta, f) == getattr(current, f)]
         delta = delta.model_copy(update=dict.fromkeys(same))
-        return bool(plan.clear_fields) or delta != ConstraintDelta()
+        return new_area or bool(plan.clear_fields) or delta != ConstraintDelta()
 
     def references(self, last_results: list[str]) -> tuple[list[str], list[str]]:
         """(listing_id hợp lệ, tham chiếu không có); không tham chiếu nào thì xét mọi tin (#25)."""
@@ -274,6 +366,22 @@ class MessageRules:
         if NO_PATTERN_FOLDED.search(self.text):
             return "no"
         return "yes" if YES_PATTERN_FOLDED.search(self.text) else None
+
+    def confirms_search(self) -> bool:
+        """Câu chỉ để bảo tìm: "ok", "tìm luôn nhé"; "tìm căn hộ Quận 7" thì không."""
+        raw = SEARCH_HOUSE_RAW.sub("tìm ", self.raw)
+        text = fold(raw)
+        if not CONFIRM_SEARCH_FOLDED.search(text) or {"nhà", "đã"} & set(raw.split()):
+            return False  # bỏ dấu thì "nhà" trùng "nha" ("tìm đi nha"), "đã" trùng "dạ"
+        rest = CONFIRM_SEARCH_FOLDED.sub(" ", text).replace(",", " ")
+        return set(rest.split()) <= CONFIRM_FILLERS
+
+    def asks_search_now(self) -> bool:
+        """Câu nêu điều kiện kèm "tìm luôn/ngay/đi"."""
+        return bool(SEARCH_NOW_FOLDED.search(self.text)) and not NOT_YET_FOLDED.search(self.text)
+
+    def skips_question(self) -> bool:
+        return bool(SKIP_FOLDED.fullmatch(self.text))
 
     def reverses_budget(self, new_max: float | None, current_max: float | None) -> bool:
         """"Nâng ngân sách" mà mức mới thấp hơn hiện tại (hoặc "giảm" mà cao hơn): mâu thuẫn."""
@@ -329,13 +437,41 @@ class MessageRules:
             delta.price_max = round(base * (1 + high), 2)
         return base if money else None
 
-    def _correct_bedrooms(self, delta: ConstraintDelta) -> None:
-        """Số phòng ngủ phải có trong câu ("2PN"), không thì lấy số trong câu hoặc bỏ."""
+    def _correct_bedrooms(self, delta: ConstraintDelta, ignored: list[str]) -> None:
+        """Số phòng ngủ phải có trong câu ("2PN"), không thì lấy số trong câu hoặc bỏ.
+
+        Chỉ lọc được mức tối thiểu: "dưới 3 phòng ngủ" thì báo, không đảo thành "từ 3"."""
+        if MAX_BEDROOMS_FOLDED.search(self.text):
+            delta.bedrooms_min = None
+            ignored.append("số phòng ngủ tối đa")
+            return
         if delta.bedrooms_min is None:
             return
         found = [NUMBER_WORDS.get(w) or int(w) for w in BEDROOMS_PATTERN_FOLDED.findall(self.text)]
         if delta.bedrooms_min not in found:
             delta.bedrooms_min = found[0] if found else None
+
+    def _correct_area_size(
+        self, delta: ConstraintDelta, current: SearchConstraints, ignored: list[str]
+    ) -> None:
+        """Diện tích phải có số đó trong câu; "khoảng 80m2" được nhận 70 và 90."""
+        if SPELLED_AREA_FOLDED.search(self.text):  # "tám mươi mét vuông": không đọc lại số chữ
+            return
+        said = set()
+        for number in NUMBER_RAW.findall(self.raw):  # "1.000" là một nghìn, "62,5" là số lẻ
+            grouped = re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", number)
+            said.add(float(re.sub(r"[.,]", "", number) if grouped
+                           else re.sub(r"[.,]", ".", number, count=1).rstrip(".,")))
+        said |= {float(a.replace(",", ".")) * float(b.replace(",", "."))
+                 for a, b in SIZE_RAW.findall(self.raw)}
+        if APPROX_AREA_FOLDED.search(self.text):
+            said |= {n + margin for n in said for margin in (-APPROX_AREA_MARGIN,
+                                                             APPROX_AREA_MARGIN)}
+        read = (delta.area_min, delta.area_max)
+        delta.area_min, delta.area_max = (value if value in said else None for value in read)
+        if (delta.area_min, delta.area_max) == (None, None) and not (
+                set(read) <= {None, current.area_min, current.area_max}):
+            ignored.append("diện tích")
 
     def _correct_places(
         self, delta: ConstraintDelta, current: SearchConstraints, ignored: list[str]
@@ -343,14 +479,18 @@ class MessageRules:
         """Địa điểm có tên: bỏ tên kèm chỉ thị (N9); LLM không đặt thì dựng từ câu ("gần bv chợ
         rẫy", "gần UIT"); loại (kind) theo từ loại đứng ngay trước tên trong câu; bán kính chỉ nhận
         khi câu có số + km/m (LLM hay điền mặc định 2 km) và đổi được bán kính địa điểm đang có."""
-        places = [p for p in delta.near_places if not re.search(r"[;!?\n]", p.name)]
+        places = [p.model_copy(update={"name": self._as_typed(p.name)})
+                  for p in delta.near_places if not re.search(r"[;!?\n]", p.name)
+                  and not AREA_ONLY_FOLDED.fullmatch(fold(p.name))]
         dropping = REMOVE_PLACE_PATTERN_FOLDED.search(self.text)  # "bỏ điều kiện gần X"
         distance = DISTANCE_PATTERN_FOLDED.search(self.text)
         meters = distance and float(distance[1].replace(",", ".")) * (
             1000 if distance[2] in ("km", "cay so") else 1)
         radius = int(meters) if distance else None  # "cách chợ Tân Bình 800m"
-        for match in [] if places or dropping else PLACE_PATTERN_FOLDED.finditer(self.text):
-            words, tokens = match["rest"].split(), []
+        # "gần chỗ làm": bỏ dấu thì "chỗ" trùng "chợ"
+        text = fold(re.sub(r"\bchỗ\b", "nơi", self.raw))
+        for match in [] if places or dropping else PLACE_PATTERN_FOLDED.finditer(text):
+            words, tokens = NOT_A_NAME_FOLDED.sub("", match["rest"]).split(), []
             for i, token in enumerate(words):
                 stop = token in NAME_STOP or re.fullmatch(r"q?\d+[a-z]+", token) or len(tokens) >= 6
                 stop = stop or (tokens and token in LATE_STOP)
@@ -385,6 +525,24 @@ class MessageRules:
             # một địa điểm + một số km trong câu: tin số trong câu, LLM hay cộng dồn ("nới ra 3 km")
             "max_distance_m": radius if distance and len(places) == 1 else (
                 p.max_distance_m if distance else None)}) for p in places]
+
+    def _as_typed(self, name: str) -> str:
+        """Tên đúng như trong câu khi LLM chép lệch ("Etown 2", "etow2" cho "etown2"); chữ số phải
+        giống hệt. Không có cụm nào giống thì giữ nguyên để bước tra địa điểm bác."""
+        wanted = re.sub(r"[^a-z0-9]", "", fold(name))
+        if fold(name) in self.text or len(wanted) < 5:
+            return name
+        words, best = re.findall(r"[^\W_]+", self.raw), (SAME_NAME_RATIO, name)
+        size = len(fold(name).split())
+        for start in range(len(words)):
+            for end in range(start + 1, min(start + size + 1, len(words)) + 1):
+                typed = plain("".join(words[start:end]))
+                if re.sub(r"\D", "", typed) != re.sub(r"\D", "", wanted):
+                    continue
+                ratio = SequenceMatcher(None, typed, wanted).ratio()
+                if ratio > best[0]:
+                    best = (ratio, " ".join(words[start:end]))
+        return best[1]
 
     def _place_kind(self, place: PlaceRequest) -> PlaceRequest:
         """Từ loại ngay trước tên ("bệnh viện Hùng Vương") hoặc đầu tên thắng kind "khac"/None."""
@@ -438,53 +596,11 @@ class MessageRules:
         if kinds or reset:  # sau reset chỉ tính câu nói (loại nêu trong câu thắng "bỏ hết", B6)
             delta.property_kinds = kinds
 
-    def _correct_areas(
-        self, delta: ConstraintDelta, current_areas: list[str], ward_names: list[str],
-        district_names: Sequence[str],
-    ) -> None:
-        """"Phường/xã <tên>" là phường mới, tên còn lại là quận cũ; tên LLM chỉ giữ khi có nhắc."""
-        wards, rest = self._wards_in_message(ward_names)
-        is_ward = {name: fold(name).startswith(("phuong ", "xa ")) for name in current_areas}
-        echo_wards = {area_key(n) for n, ward in is_ward.items() if ward}
-        echo_districts = {area_key(n) for n, ward in is_ward.items() if not ward}
-
-        districts = [
-            name for name in delta.district_names
-            if area_key(name) in echo_districts or _said(area_key(name), rest)
-        ]
-        if not (delta.district_names or delta.new_ward_names):  # LLM bỏ sót khu vực (C35#5)
-            districts = [name for name in district_names if _said(area_key(name), rest)]
-        for name in delta.new_ward_names:
-            key = area_key(name)
-            if re.search(rf"\b(?:phuong|xa)\s{re.escape(key)}\b", self.text):
-                wards.setdefault(key, name)
-            elif _said(key, rest):  # tên trần, không có "phường/xã" đứng trước: quận cũ
-                districts.append(name)
-            elif key in echo_wards:
-                wards.setdefault(key, name)
-        delta.district_names = list({area_key(name): name for name in districts}.values())
-        delta.new_ward_names = list(wards.values())
-
-    def _wards_in_message(self, ward_names: list[str]) -> tuple[dict[str, str], str]:
-        """Phường/xã mới có chữ "phường/xã" đứng trước; trả thêm phần câu sau khi bỏ các cụm đó."""
-        known = {area_key(name): name for name in ward_names}
-        found: dict[str, str] = {}
-        rest = self.text
-        for match in WARD_PATTERN_FOLDED.finditer(self.text):
-            tail = match.group(2).strip()
-            key = max((k for k in known if tail == k or tail.startswith(k + " ")),
-                      key=len, default=None)
-            if key:
-                found[key] = known[key]
-                rest = rest.replace(f"{match.group(1)} {key}", " ")
-        return found, rest
-
-    def _correct_clear_fields(self, plan: TurnPlan, delta: ConstraintDelta) -> None:
+    def _correct_clear_fields(self, plan: TurnPlan, adds_area: bool) -> None:
         """Bỏ khu vực khi câu nói "toàn thành phố"; không bỏ loại BĐS nếu câu không nhắc loại."""
         if ANY_AREA_PATTERN_FOLDED.search(self.text):  # C42#2
-            delta.district_names, delta.new_ward_names = [], []
-            plan.clear_fields = list(
-                dict.fromkeys([*plan.clear_fields, "district_ids", "new_ward_ids"])
-            )
+            plan.clear_fields = list(dict.fromkeys([*plan.clear_fields, "areas"]))
+        elif adds_area:  # "xem thêm cả Quận 10": giữ quận đang lọc
+            plan.clear_fields = [f for f in plan.clear_fields if f != "areas"]
         if not PROPERTY_WORDS_PATTERN_FOLDED.search(self.text):
             plan.clear_fields = [f for f in plan.clear_fields if f != "property_types"]

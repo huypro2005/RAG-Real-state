@@ -27,6 +27,7 @@ def service():
         interpreter=FakeInterpreter([]), embedding_client=FakeEmbeddingClient(),
         rerank_enabled=False,
     )
+    fake.check_expiry = True  # không phụ thuộc LISTING_EXPIRY_ENABLED trong .env của máy
     app.dependency_overrides[get_recommendation_service] = lambda: fake
     yield fake
     app.dependency_overrides.clear()
@@ -65,7 +66,7 @@ def test_three_turn_conversation_returns_new_fields_and_reset_clears_state(clien
         plan("ask_detail"),
         plan("search"),
     ]
-    first = chat(client, "Nhà Quận 7 dưới 5 tỷ").json()
+    first = chat(client, "Nhà Quận 7 dưới 5 tỷ, tìm luôn").json()
     conversation_id, hits = first["conversation_id"], first["listings"]
     assert [h["position"] for h in hits] == list(range(1, len(hits) + 1))
     for hit in hits:
@@ -88,15 +89,15 @@ def test_three_turn_conversation_returns_new_fields_and_reset_clears_state(clien
 
 def test_no_results_relax_options_carry_a_sendable_message(client, service):
     service.interpreter.plans = [
-        plan(price_max=1000, district_names=["Quận 1"], property_kinds=["nha_mat_pho"])]
-    body = chat(client, "Nhà mặt phố Quận 1 dưới 1 tỷ").json()
+        plan(price_max=3000, district_names=["Quận 12"], property_kinds=["nha_mat_pho"])]
+    body = chat(client, "Nhà mặt phố Quận 12 dưới 3 tỷ").json()
     assert body["status"] == "no_results" and body["relax_options"]
     assert all(o["message"] for o in body["relax_options"])
 
 
 def test_map_returns_geojson_with_numbered_listings_pois_and_missing_ids(client, service):
     service.interpreter.plans = [plan(price_max=5000, district_names=["Quận 7"])]
-    hits = chat(client, "Nhà Quận 7 dưới 5 tỷ").json()["listings"]
+    hits = chat(client, "Nhà Quận 7 dưới 5 tỷ, tìm luôn").json()["listings"]
     ids = [h["listing_id"] for h in hits] + ["00000000"]
     body = client.get("/api/v1/recommend/map", params={"ids": ",".join(ids)}).json()
     assert body["type"] == "FeatureCollection"

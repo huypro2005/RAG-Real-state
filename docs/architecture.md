@@ -1,42 +1,36 @@
 # Kiến trúc hệ thống
 
-## Mục tiêu
-
-Hệ thống sử dụng cùng một nguồn tin đăng bất động sản cho hai nhu cầu khác nhau: dự đoán giá rao bán và gợi ý bằng RAG. Vì vậy dữ liệu thu thập không được tối ưu riêng cho một model hoặc một kiểu truy vấn.
+Một nguồn tin đăng phục vụ hai nhu cầu: gợi ý nhà (RAG) và dự đoán giá rao bán.
 
 ```text
-Batdongsan.com.vn
-        │
-        ▼
-Crawler ──► Raw snapshots / crawl logs
-        │
-        ▼
-Chuẩn hóa, deduplicate, theo dõi trạng thái tin
-        │
-        ├──► Dataset cho Price Prediction
-        └──► Corpus và chỉ mục cho RAG Recommendation
+batdongsan ─crawler─► data.json ─pipeline─► PostgreSQL (PostGIS + pgvector) ◄── Prediction Server (8100)
+                                  │ embedding        ▲                                ▲ train, /predict
+                                  ▼                  │ SQL, vector                    │
+                              Kaggle bge-m3 ◄── Backend FastAPI (8000) ───────────────┘
+                                                     ▲        │ OpenAI (hiểu câu), Goong (tọa độ)
+                                                     └── Frontend React (chat, định giá, dashboard)
 ```
 
-## Các thành phần dự kiến
+| Thành phần | Vai trò | Code |
+|---|---|---|
+| Crawler | Lấy link và chi tiết tin, ghi JSON Lines | `src/crawl/crawlProperties/` |
+| Pipeline | Làm sạch, bỏ trùng, nạp `listings`, nối địa chỉ, đếm tiện ích quanh nhà, tạo embedding | `src/pipeline/` |
+| PostgreSQL | Lọc điều kiện cứng, truy vấn khoảng cách, lưu vector | [database.md](database.md) |
+| Backend | Hai chatbot, API tra cứu, bản đồ, định giá bằng form | [chatbot.md](chatbot.md), [api.md](api.md) |
+| Prediction Server | Dự đoán giá; tự retrain khi đủ tin mới, thử nhiều mô hình, chỉ kích hoạt model tốt hơn, có rollback | [prediction-server.md](tasks/prediction-server.md) |
+| Kaggle | Chạy bge-m3 trên GPU, mở API qua Cloudflare Tunnel | `src/notebook/kaggle/` |
 
-- **Crawler**: phát hiện URL, tải trang chi tiết, ghi dữ liệu trích xuất và lỗi theo từng link.
-- **Raw snapshot store**: lưu payload/HTML hoặc dữ liệu raw theo lần quan sát để có thể kiểm tra lại parser.
-- **Dữ liệu chuẩn hóa**: quản lý listing hiện tại, lịch sử giá, trạng thái active/inactive và tọa độ.
-- **PostgreSQL + PostGIS**: lọc điều kiện cứng, lưu địa lý và truy vấn khoảng cách tới POI.
-- **pgvector/RAG**: tìm kiếm ngữ nghĩa trên tiêu đề và mô tả, sau khi đã lọc theo điều kiện cứng.
-- **Price Prediction**: huấn luyện trên tập đã đạt tiêu chí chất lượng; giá là target, không được dùng làm feature đầu vào.
-- **Prediction Server** (`src/web/prediction_server/`, cổng 8100): dịch vụ FastAPI riêng, chung PostgreSQL với backend. Nhận tin crawl thô (`POST /ingest`: làm sạch → `listings` → FK địa chỉ → POI), tự retrain khi đủ tin mới, thi nhiều mô hình (CV 5-fold) rồi kích hoạt model tốt nhất (lịch sử ở bảng `price_model_runs`, có rollback). Backend chatbot gọi `POST /predict`, lỗi thì dùng mô hình cục bộ. Hướng dẫn chạy: README mục 7.
-- **Chatbot multi-agent**: có hai mode rõ ràng là `prediction` và `recommendation`.
+## Khi một phần bị lỗi
 
-## Nguyên tắc tách pipeline
+| Mất | Hệ thống vẫn làm được |
+|---|---|
+| Kaggle | Gợi ý đúng điều kiện cứng, xếp theo ngày đăng (`degraded`) |
+| Prediction Server | Backend dùng mô hình cục bộ `models/price_rf.joblib`, kèm cảnh báo |
+| Goong | Dùng tâm các tin trong quận, câu trả lời ghi rõ |
+| OpenAI | Chat trả 503; trang Định giá và Dashboard vẫn chạy |
 
-- Giá và diện tích hợp lệ là bắt buộc cho tập train; với RAG, chúng dùng để lọc và xếp hạng khi có.
-- Pháp lý là feature tùy giai đoạn cho prediction, nhưng là nội dung tư vấn quan trọng cho RAG.
-- Tiêu đề và mô tả có thể tạo feature có kiểm soát cho model, đồng thời là nguồn ngữ nghĩa chính cho RAG.
-- Tin hết hạn không dùng để gợi ý mặc định, nhưng vẫn cần giữ lịch sử để truy vết.
+## Nguyên tắc
 
-## Địa chỉ và vị trí
-
-Crawler lưu địa chỉ cũ và địa chỉ mới như nguồn thể hiện. Không tự suy luận địa chỉ mới từ địa chỉ cũ. Tọa độ chỉ dùng cho feature không gian khi có độ tin cậy phù hợp.
-
-Xem [quy ước dữ liệu](data-contract.md) để biết cách biểu diễn field thiếu và [hướng dẫn crawler](crawler.md) để biết cơ chế thu thập hiện tại.
+- Mỗi nhu cầu tự quyết điều kiện dữ liệu: train cần giá và diện tích; gợi ý mặc định chỉ lấy tin còn hạn. Không xóa tin cũ.
+- Giá là đích dự đoán, không dùng giá hay giá/m² làm đặc trưng.
+- Không suy ra địa chỉ mới từ địa chỉ cũ.

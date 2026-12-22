@@ -1,0 +1,234 @@
+[
+{"id": "F01", "name": "Nêu khu vực thì hỏi ngân sách, chỉ 'ok' mới ra tin", "covers": ["S1", "S2", "S3", "S5", "S11"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"], "answer": ["Mình ghi nhận: khu vực Quận Gò Vấp", "tin khớp", "Ngân sách", "nhắn **ok**"], "chips": ["Dưới 3 tỷ", "Từ 3 đến 5 tỷ", "Từ 5 đến 10 tỷ", "Bỏ qua", "Tìm ngay"]},
+  {"user": "ok", "plan": null, "status": "ok", "areas": ["Quận Gò Vấp"]}
+]},
+{"id": "F02", "name": "Đi đủ sáu bước tới ready rồi tìm", "covers": ["S3", "S11"], "address_mode": "old", "turns": [
+  {"user": "mình muốn mua nhà", "plan": {"intent": "search"}, "status": "collecting", "answer": ["quận/huyện nào"], "chips": ["Quận 7", "Bỏ qua"], "no_chips": ["Tìm ngay"]},
+  {"user": "Quận Bình Thạnh", "plan": {"intent": "answer_clarification", "district_names": ["Bình Thạnh"]}, "status": "collecting", "answer": ["Ngân sách"]},
+  {"user": "Dưới 8 tỷ", "plan": {"intent": "answer_clarification", "price_max": 8000}, "status": "collecting", "answer": ["loại nào"]},
+  {"user": "Căn hộ", "plan": {"intent": "answer_clarification", "property_kinds": ["can_ho"]}, "status": "collecting", "answer": ["phòng ngủ"]},
+  {"user": "Từ 2 phòng ngủ", "plan": {"intent": "answer_clarification", "bedrooms_min": 2}, "status": "collecting", "answer": ["diện tích"]},
+  {"user": "Trên 50 m2", "plan": {"intent": "answer_clarification", "area_min": 50}, "status": "collecting", "answer": ["trường học, bệnh viện hay chợ"]},
+  {"user": "Gần trường học", "plan": {"intent": "answer_clarification", "near_pois": [{"poi_type": "truong_hoc", "max_distance_m": null}]}, "status": "ready", "answer": ["nhắn **ok**"], "chips": ["Tìm ngay"], "no_chips": ["Bỏ qua"]},
+  {"user": "ok tìm đi", "plan": null, "status": "ok"}
+]},
+{"id": "F03", "name": "Bỏ qua mọi câu gợi ý", "covers": ["S3"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "Bỏ qua", "plan": null, "status": "collecting", "answer": ["loại nào"]},
+  {"user": "không biết", "plan": null, "status": "collecting", "answer": ["phòng ngủ"]},
+  {"user": "sao cũng được", "plan": null, "status": "collecting", "answer": ["diện tích"]},
+  {"user": "bỏ qua nhé", "plan": null, "status": "collecting", "answer": ["trường học"]},
+  {"user": "không cần", "plan": null, "status": "ready", "no_answer": ["bao nhiêu?"]},
+  {"user": "chốt", "plan": null, "status": "ok"}
+]},
+{"id": "F04", "name": "Đất không hỏi phòng ngủ", "covers": ["S3"], "address_mode": "old", "turns": [
+  {"user": "đất Củ Chi dưới 3 tỷ", "plan": {"intent": "search", "property_kinds": ["dat"], "district_names": ["Củ Chi"], "price_max": 3000}, "status": "collecting", "answer": ["diện tích"], "no_answer": ["phòng ngủ"]},
+  {"user": "bỏ qua", "plan": null, "status": "collecting", "answer": ["trường học"]},
+  {"user": "đủ rồi", "plan": null, "status": "ok"}
+]},
+{"id": "F05", "name": "Trả lời cộc lốc theo câu vừa hỏi", "covers": ["S4"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "5", "plan": {"intent": "answer_clarification", "price_max": 5000}, "status": "collecting", "llm": "5 tỷ", "constraints": {"price_max": 5000}},
+  {"user": "nhà riêng", "plan": {"intent": "answer_clarification", "property_kinds": ["nha_rieng"]}, "status": "collecting", "constraints": {"property_types": ["Nhà riêng"]}},
+  {"user": "3", "plan": {"intent": "answer_clarification", "bedrooms_min": 3}, "status": "collecting", "llm": "3 phòng ngủ", "constraints": {"bedrooms_min": 3}},
+  {"user": "60", "plan": {"intent": "answer_clarification", "area_min": 60}, "status": "collecting", "llm": "diện tích trên 60 m2", "constraints": {"area_min": 60}},
+  {"user": "trường", "plan": {"intent": "answer_clarification", "near_pois": [{"poi_type": "truong_hoc", "max_distance_m": null}]}, "status": "ready", "llm": "gần trường"},
+  {"user": "ok", "plan": null, "status": "ok"}
+]},
+{"id": "F06", "name": "Ngân sách cộc lốc tính bằng triệu", "covers": ["S4"], "address_mode": "old", "turns": [
+  {"user": "đất Hóc Môn", "plan": {"intent": "search", "property_kinds": ["dat"], "district_names": ["Hóc Môn"]}, "status": "collecting"},
+  {"user": "dưới 900", "plan": {"intent": "answer_clarification", "price_max": 900}, "status": "no_results", "llm": "dưới 900 triệu", "constraints": {"price_max": 900}}
+]},
+{"id": "F07", "name": "Điều kiện kèm 'tìm luôn' thì tìm ngay", "covers": ["S2"], "address_mode": "old", "turns": [
+  {"user": "căn hộ Quận 7 dưới 4 tỷ, tìm luôn", "plan": {"intent": "search", "property_kinds": ["can_ho"], "district_names": ["Quận 7"], "price_max": 4000}, "status": "ok", "areas": ["Quận 7"]}
+]},
+{"id": "F08", "name": "'Tìm căn hộ Quận 7' không phải xác nhận", "covers": ["S2"], "address_mode": "old", "turns": [
+  {"user": "Tìm căn hộ Quận 7", "plan": {"intent": "search", "property_kinds": ["can_ho"], "district_names": ["Quận 7"]}, "status": "collecting", "answer": ["Ngân sách"]},
+  {"user": "tìm nhà", "plan": {"intent": "search"}, "status": "collecting", "answer": ["phòng ngủ"]},
+  {"user": "tim ngay", "plan": null, "status": "ok"}
+]},
+{"id": "F09", "name": "'Khoan, chưa tìm đi' không tìm", "covers": ["S2"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "khoan tìm đi, thêm 2 phòng ngủ", "plan": {"intent": "refine", "bedrooms_min": 2}, "status": "collecting", "constraints": {"bedrooms_min": 2}}
+]},
+{"id": "F10", "name": "Sửa điều kiện sau khi có tin vẫn phải 'ok'", "covers": ["S1"], "address_mode": "old", "turns": [
+  {"user": "Nhà Quận 7 dưới 5 tỷ, tìm luôn", "plan": {"intent": "search", "district_names": ["Quận 7"], "price_max": 5000}, "status": "ok", "areas": ["Quận 7"]},
+  {"user": "chỉ lấy căn hộ", "plan": {"intent": "refine", "property_kinds": ["can_ho"]}, "status": "collecting", "answer": ["Căn hộ chung cư"]},
+  {"user": "oke", "plan": null, "status": "ok", "constraints": {"property_types": ["Căn hộ chung cư"]}}
+]},
+{"id": "F11", "name": "'ok' khi chưa có gì thì hỏi lại", "covers": ["S7"], "address_mode": "old", "turns": [
+  {"user": "ok", "plan": null, "status": "need_clarification", "answer": ["ngân sách", "khu vực"]},
+  {"user": "ok", "plan": null, "status": "need_clarification", "answer": ["một trong hai thông tin"]},
+  {"user": "Quận 3", "plan": {"intent": "answer_clarification", "district_names": ["Quận 3"]}, "status": "collecting", "areas": ["Quận 3"]}
+]},
+{"id": "F12", "name": "'ok' khi mới có loại nhà", "covers": ["S7"], "address_mode": "old", "turns": [
+  {"user": "mình muốn mua căn hộ", "plan": {"intent": "search", "property_kinds": ["can_ho"]}, "status": "collecting", "answer": ["quận/huyện nào"], "no_chips": ["Tìm ngay"]},
+  {"user": "tìm ngay", "plan": null, "status": "need_clarification", "answer": ["ngân sách"]}
+]},
+{"id": "F13", "name": "'tìm luôn' khi mới có loại nhà", "covers": ["S7"], "address_mode": "old", "turns": [
+  {"user": "căn hộ, tìm luôn", "plan": {"intent": "search", "property_kinds": ["can_ho"]}, "status": "need_clarification", "answer": ["ngân sách"]}
+]},
+{"id": "F14", "name": "'ok' lặp lại thì nhắc, đổi điều kiện mới tìm tiếp", "covers": ["S8"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "ok", "plan": null, "status": "ok"},
+  {"user": "ok", "plan": null, "status": "answered", "answer": ["Kết quả đang hiển thị", "ngân sách"], "chips": ["Dưới 3 tỷ"]},
+  {"user": "dưới 6 tỷ", "plan": {"intent": "refine", "price_max": 6000}, "status": "collecting"},
+  {"user": "ok", "plan": null, "status": "ok", "constraints": {"price_max": 6000}}
+]},
+{"id": "F15", "name": "'ok' trả lời xác nhận ngân sách trước", "covers": ["S6"], "address_mode": "old", "turns": [
+  {"user": "Nhà Quận 7 dưới 5 tỷ, tìm luôn", "plan": {"intent": "search", "district_names": ["Quận 7"], "price_max": 5000}, "status": "ok", "areas": ["Quận 7"]},
+  {"user": "Nâng ngân sách lên 4 tỷ", "plan": {"intent": "relax", "price_max": 4000}, "status": "need_clarification", "constraints": {"price_max": 5000}},
+  {"user": "ok", "plan": null, "status": "collecting", "constraints": {"price_max": 4000}},
+  {"user": "ok", "plan": null, "status": "ok"}
+]},
+{"id": "F16", "name": "Không đồng ý giá lạ thì giữ ngân sách cũ", "covers": ["S6", "S10"], "address_mode": "old", "turns": [
+  {"user": "Nhà Quận 7 dưới 5 tỷ, tìm luôn", "plan": {"intent": "search", "district_names": ["Quận 7"], "price_max": 5000}, "status": "ok", "areas": ["Quận 7"]},
+  {"user": "Nâng ngân sách lên 4 tỷ", "plan": {"intent": "relax", "price_max": 4000}, "status": "need_clarification"},
+  {"user": "thôi giữ nguyên", "plan": null, "status": "answered", "constraints": {"price_max": 5000}}
+]},
+{"id": "F17", "name": "'ok' khi chờ quận của phường thì hỏi lại quận", "covers": ["S6", "G4"], "address_mode": "old", "turns": [
+  {"user": "nhà phường 14 dưới 10 tỷ", "plan": {"intent": "search", "ward_names": ["Phường 14"], "price_max": 10000}, "status": "need_clarification", "areas": [], "constraints": {"price_max": 10000}, "answer": ["Phường 14 có ở nhiều quận"], "chips": ["Quận 10"]},
+  {"user": "ok", "plan": null, "status": "need_clarification", "answer": ["Phường 14 có ở nhiều quận"], "chips": ["Quận 10"]},
+  {"user": "Quận 10", "plan": {"intent": "answer_clarification", "district_names": ["Quận 10"]}, "status": "collecting", "areas": ["Phường 14, Quận 10"]},
+  {"user": "ok", "plan": null, "status": "ok", "areas": ["Phường 14, Quận 10"]}
+]},
+{"id": "F18", "name": "Đáp quận không có phường đó thì coi là khu vực mới", "covers": ["G4"], "address_mode": "old", "turns": [
+  {"user": "nhà phường 14 dưới 10 tỷ", "plan": {"intent": "search", "ward_names": ["Phường 14"], "price_max": 10000}, "status": "need_clarification"},
+  {"user": "thôi Quận 7 đi", "plan": {"intent": "refine", "district_names": ["Quận 7"]}, "status": "collecting", "areas": ["Quận 7"]}
+]},
+{"id": "F19", "name": "Không biết phường ở quận nào thì bỏ phường", "covers": ["S6", "G4"], "address_mode": "old", "turns": [
+  {"user": "nhà phường 14 dưới 10 tỷ", "plan": {"intent": "search", "ward_names": ["Phường 14"], "price_max": 10000}, "status": "need_clarification"},
+  {"user": "không biết", "plan": null, "status": "collecting", "areas": [], "answer": ["Mình chưa lọc theo Phường 14"]}
+]},
+{"id": "F20", "name": "Câu chen ngang giữ phường đang chờ", "covers": ["S10", "G4"], "address_mode": "old", "turns": [
+  {"user": "nhà phường 14 dưới 10 tỷ", "plan": {"intent": "search", "ward_names": ["Phường 14"], "price_max": 10000}, "status": "need_clarification"},
+  {"user": "cảm ơn bạn", "plan": {"intent": "chitchat"}, "status": "answered"},
+  {"user": "Quận 10 nhé", "plan": {"intent": "answer_clarification", "district_names": ["Quận 10"]}, "status": "collecting", "areas": ["Phường 14, Quận 10"]}
+]},
+{"id": "F21", "name": "Quận đang lọc xác định phường", "covers": ["G4"], "address_mode": "old", "turns": [
+  {"user": "nhà Quận 10 dưới 10 tỷ", "plan": {"intent": "search", "district_names": ["Quận 10"], "price_max": 10000}, "status": "collecting", "areas": ["Quận 10"]},
+  {"user": "phường 14 thôi", "plan": {"intent": "refine", "ward_names": ["Phường 14"]}, "status": "collecting", "areas": ["Phường 14, Quận 10"]}
+]},
+{"id": "F22", "name": "0 tin thì nói ngay kèm phương án nới, bấm là tìm", "covers": ["S5", "S9"], "address_mode": "old", "turns": [
+  {"user": "đất Hóc Môn dưới 900 triệu", "plan": {"intent": "search", "property_kinds": ["dat"], "district_names": ["Hóc Môn"], "price_max": 900}, "status": "no_results", "answer": ["Chưa có tin nào", "Bạn có thể nới một điều kiện"], "relax": true},
+  {"user": "mở rộng ra toàn TP.HCM, tìm luôn", "plan": {"intent": "relax", "clear": ["areas"]}, "status": "ok", "areas": [], "constraints": {"price_max": 900}, "from_relax": true}
+]},
+{"id": "F23", "name": "Hỏi chi tiết giữa chừng không cần ok, giữ điều kiện chờ", "covers": ["S10"], "address_mode": "old", "turns": [
+  {"user": "Nhà Quận 7 dưới 5 tỷ, tìm luôn", "plan": {"intent": "search", "district_names": ["Quận 7"], "price_max": 5000}, "status": "ok", "areas": ["Quận 7"]},
+  {"user": "thêm 2 phòng ngủ", "plan": {"intent": "refine", "bedrooms_min": 2}, "status": "collecting"},
+  {"user": "căn 1 thế nào?", "plan": {"intent": "ask_detail"}, "status": "answered", "refs": 1, "constraints": {"bedrooms_min": 2}},
+  {"user": "ok", "plan": null, "status": "ok", "constraints": {"bedrooms_min": 2}}
+]},
+{"id": "F24", "name": "Chào hỏi và ngoài phạm vi giữ điều kiện chờ", "covers": ["S10"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "cảm ơn", "plan": {"intent": "chitchat"}, "status": "answered", "areas": ["Quận Gò Vấp"]},
+  {"user": "nhà Hà Nội thì sao", "plan": {"intent": "out_of_scope"}, "status": "out_of_scope", "areas": ["Quận Gò Vấp"]},
+  {"user": "3", "plan": {"intent": "answer_clarification", "price_max": 3000}, "status": "collecting", "llm": "3 tỷ", "constraints": {"price_max": 3000}}
+]},
+{"id": "F25", "name": "So sánh tin của lần tìm trước", "covers": ["S10"], "address_mode": "old", "turns": [
+  {"user": "Nhà Quận 7 dưới 5 tỷ, tìm luôn", "plan": {"intent": "search", "district_names": ["Quận 7"], "price_max": 5000}, "status": "ok", "areas": ["Quận 7"]},
+  {"user": "so sánh căn 1 và căn 2", "plan": {"intent": "compare"}, "status": "answered", "refs": 2}
+]},
+{"id": "F26", "name": "Làm lại từ đầu hỏi lại từ khu vực", "covers": ["S1", "S3"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "ok", "plan": null, "status": "ok"},
+  {"user": "tìm lại từ đầu", "plan": {"intent": "reset"}, "status": "collecting", "areas": [], "answer": ["Mình đã xoá điều kiện cũ", "quận/huyện nào"]}
+]},
+{"id": "F27", "name": "Chế độ mới: tên trần là phường mới", "covers": ["S1", "R4"], "address_mode": "new", "turns": [
+  {"user": "nhà ở Tân Bình", "plan": {"intent": "search", "district_names": ["Tân Bình"]}, "status": "collecting", "areas": ["Phường Tân Bình"]},
+  {"user": "ok", "plan": null, "status": "ok", "areas": ["Phường Tân Bình"], "first_address": "mới"}
+]},
+{"id": "F28", "name": "Chế độ cũ: tên trần là quận cũ", "covers": ["S1", "R4"], "address_mode": "old", "turns": [
+  {"user": "nhà ở Tân Bình", "plan": {"intent": "search", "district_names": ["Tân Bình"]}, "status": "collecting", "areas": ["Quận Tân Bình"]},
+  {"user": "ok", "plan": null, "status": "ok", "first_address": "cũ"}
+]},
+{"id": "F29", "name": "Chế độ mới gợi ý phường", "covers": ["S3"], "address_mode": "new", "turns": [
+  {"user": "mình muốn mua nhà", "plan": {"intent": "search"}, "status": "collecting", "answer": ["phường/xã nào"], "chips": ["Phường Tân Hưng"]},
+  {"user": "Phường Tân Hưng", "plan": {"intent": "answer_clarification", "ward_names": ["Phường Tân Hưng"]}, "status": "collecting", "areas": ["Phường Tân Hưng"]},
+  {"user": "chốt luôn", "plan": null, "status": "ok"}
+]},
+{"id": "F30", "name": "Đổi công tắc giữa chừng không đổi điều kiện đang có", "covers": ["S1", "R7"], "address_mode": "old", "turns": [
+  {"user": "nhà ở Tân Bình", "plan": {"intent": "search", "district_names": ["Tân Bình"]}, "status": "collecting", "areas": ["Quận Tân Bình"]},
+  {"user": "5 tỷ", "plan": {"intent": "answer_clarification", "price_max": 5000}, "status": "collecting", "mode": "new", "areas": ["Quận Tân Bình"]},
+  {"user": "ok", "plan": null, "status": "ok", "mode": "new", "areas": ["Quận Tân Bình"], "first_address": "mới"}
+]},
+{"id": "F31", "name": "Chữ trong câu thắng công tắc", "covers": ["R1"], "address_mode": "new", "turns": [
+  {"user": "nhà Tân Bình (cũ)", "plan": {"intent": "search", "district_names": ["Tân Bình"]}, "status": "collecting", "areas": ["Quận Tân Bình"]},
+  {"user": "đổi sang Gò Vấp", "plan": {"intent": "refine", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Phường Gò Vấp"]}
+]},
+{"id": "F32", "name": "Phường cũ và quận khác là hoặc", "covers": ["G3", "R3"], "address_mode": "old", "turns": [
+  {"user": "phường 14 quận 10 hoặc quận 3, dưới 8 tỷ", "plan": {"intent": "search", "ward_names": ["Phường 14"], "district_names": ["Quận 10", "Quận 3"], "price_max": 8000}, "status": "collecting", "areas": ["Quận 3", "Phường 14, Quận 10"]},
+  {"user": "ok", "plan": null, "status": "ok"}
+]},
+{"id": "F33", "name": "Cộng thêm khu vực rồi bỏ hết khu vực", "covers": ["G5"], "address_mode": "old", "turns": [
+  {"user": "nhà Quận 3 dưới 8 tỷ", "plan": {"intent": "search", "district_names": ["Quận 3"], "price_max": 8000}, "status": "collecting"},
+  {"user": "xem thêm cả Quận 10", "plan": {"intent": "refine", "district_names": ["Quận 10"]}, "status": "collecting", "areas": ["Quận 10", "Quận 3"]},
+  {"user": "quận nào cũng được", "plan": {"intent": "relax", "clear": ["areas"]}, "status": "collecting", "areas": []},
+  {"user": "ok", "plan": null, "status": "ok"}
+]},
+{"id": "F34", "name": "Khu vực không có thật", "covers": ["S1"], "address_mode": "old", "turns": [
+  {"user": "nhà Quận 13", "plan": {"intent": "search", "district_names": ["Quận 13"]}, "status": "need_clarification", "answer": ["Quận 13"], "areas": []}
+]},
+{"id": "F35", "name": "Gõ không dấu", "covers": ["S2", "S3", "S4"], "address_mode": "old", "turns": [
+  {"user": "mua can ho quan 7", "plan": {"intent": "search", "property_kinds": ["can_ho"], "district_names": ["Quận 7"]}, "status": "collecting", "areas": ["Quận 7"]},
+  {"user": "duoi 4 ty", "plan": {"intent": "answer_clarification", "price_max": 4000}, "status": "collecting"},
+  {"user": "khong biet", "plan": null, "status": "collecting", "answer": ["diện tích"]},
+  {"user": "tim luon di", "plan": null, "status": "ok"}
+]},
+{"id": "F36", "name": "Sở thích mềm được ghi nhận", "covers": ["S5"], "address_mode": "old", "turns": [
+  {"user": "nhà Gò Vấp yên tĩnh", "plan": {"intent": "search", "district_names": ["Gò Vấp"], "soft_query": "yên tĩnh"}, "status": "collecting", "answer": ["ưu tiên yên tĩnh"]},
+  {"user": "đồng ý", "plan": null, "status": "ok"}
+]},
+{"id": "F37", "name": "0 tin lúc tóm tắt vẫn hỏi được tin đang hiện", "covers": ["S10", "S5"], "address_mode": "old", "turns": [
+  {"user": "Nhà Quận 7 dưới 5 tỷ, tìm luôn", "plan": {"intent": "search", "district_names": ["Quận 7"], "price_max": 5000}, "status": "ok", "areas": ["Quận 7"]},
+  {"user": "đất dưới 200 triệu", "plan": {"intent": "refine", "property_kinds": ["dat"], "price_max": 200}, "status": "no_results"},
+  {"user": "căn 2 mấy phòng ngủ", "plan": {"intent": "ask_detail"}, "status": "answered", "refs": 1},
+  {"user": "ok", "plan": null, "status": "no_results"},
+  {"user": "căn 2 mấy phòng ngủ", "plan": {"intent": "ask_detail"}, "status": "answered", "refs": 0, "answer": ["chưa có tin nào khớp"]}
+]},
+{"id": "F38", "name": "'bỏ qua' sau khi đã hỏi hết hoặc sau khi tìm", "covers": ["S3", "S8"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "bỏ qua", "plan": null, "status": "collecting"},
+  {"user": "bỏ qua", "plan": null, "status": "collecting"},
+  {"user": "bỏ qua", "plan": null, "status": "collecting"},
+  {"user": "bỏ qua", "plan": null, "status": "collecting"},
+  {"user": "bỏ qua", "plan": null, "status": "ready"},
+  {"user": "bỏ qua", "plan": null, "status": "ready", "answer": ["nhắn **ok**"]},
+  {"user": "ok", "plan": null, "status": "ok"},
+  {"user": "ok", "plan": null, "status": "answered"},
+  {"user": "bỏ qua", "plan": null, "status": "answered", "answer": ["Kết quả đang hiển thị"]}
+]},
+{"id": "F39", "name": "'bỏ qua' khi chưa có điều kiện nào", "covers": ["S3", "S7"], "address_mode": "old", "turns": [
+  {"user": "ok", "plan": null, "status": "need_clarification"},
+  {"user": "bỏ qua", "plan": null, "status": "collecting", "answer": ["quận/huyện nào"]},
+  {"user": "ok", "plan": null, "status": "need_clarification"},
+  {"user": "ok", "plan": null, "status": "need_clarification", "no_answer": ["Cảm ơn"]}
+]},
+{"id": "F40", "name": "Số trần trả lời câu hỏi quận", "covers": ["S4", "G4"], "address_mode": "old", "turns": [
+  {"user": "nhà phường 14", "plan": {"intent": "search", "ward_names": ["Phường 14"]}, "status": "need_clarification"},
+  {"user": "10", "plan": {"intent": "answer_clarification", "district_names": ["Quận 10"]}, "status": "collecting", "llm": "Quận 10", "areas": ["Phường 14, Quận 10"]}
+]},
+{"id": "F41", "name": "Khoảng ngân sách và diện tích cộc lốc", "covers": ["S4"], "address_mode": "old", "turns": [
+  {"user": "tôi muốn mua nhà ở Gò Vấp", "plan": {"intent": "search", "district_names": ["Gò Vấp"]}, "status": "collecting", "areas": ["Quận Gò Vấp"]},
+  {"user": "3-5", "plan": {"intent": "answer_clarification", "price_min": 3000, "price_max": 5000}, "status": "collecting", "llm": "từ 3 đến 5 tỷ", "constraints": {"price_min": 3000, "price_max": 5000}},
+  {"user": "bỏ qua", "plan": null, "status": "collecting"},
+  {"user": "bỏ qua", "plan": null, "status": "collecting"},
+  {"user": "dưới 80", "plan": {"intent": "answer_clarification", "area_max": 80}, "status": "collecting", "llm": "diện tích dưới 80 m2", "constraints": {"area_max": 80, "area_min": null}}
+]},
+{"id": "F42", "name": "Đổi sang quận khác 'cho cả nhà' không phải cộng thêm", "covers": ["S1"], "address_mode": "old", "turns": [
+  {"user": "nhà Quận 3 dưới 8 tỷ", "plan": {"intent": "search", "district_names": ["Quận 3"], "price_max": 8000}, "status": "collecting"},
+  {"user": "đổi sang tìm cho cả nhà Quận 10", "plan": {"intent": "refine", "district_names": ["Quận 10"]}, "status": "collecting", "areas": ["Quận 10"]}
+]},
+{"id": "F43", "name": "Nói 'quận nào cũng được' trước khi bị hỏi", "covers": ["S3"], "address_mode": "old", "turns": [
+  {"user": "quận nào cũng được, căn hộ dưới 3 tỷ", "plan": {"intent": "search", "property_kinds": ["can_ho"], "price_max": 3000}, "status": "collecting", "areas": [], "answer": ["phòng ngủ"], "no_answer": ["quận/huyện nào"]}
+]},
+{"id": "F44", "name": "Số phòng ngủ tối đa chưa hỗ trợ: báo, không đảo nghĩa", "covers": ["S4"], "address_mode": "old", "turns": [
+  {"user": "căn hộ Quận 7 dưới 4 tỷ", "plan": {"intent": "search", "property_kinds": ["can_ho"], "district_names": ["Quận 7"], "price_max": 4000}, "status": "collecting", "answer": ["phòng ngủ"]},
+  {"user": "dưới 3", "plan": {"intent": "answer_clarification", "bedrooms_min": 3}, "status": "collecting", "llm": "dưới 3 phòng ngủ", "constraints": {"bedrooms_min": null}, "answer": ["số phòng ngủ tối đa"]}
+]},
+{"id": "F45", "name": "'đã bán' không phải xác nhận tìm", "covers": ["S2"], "address_mode": "old", "turns": [
+  {"user": "nhà Gò Vấp dưới 5 tỷ", "plan": {"intent": "search", "district_names": ["Gò Vấp"], "price_max": 5000}, "status": "collecting"},
+  {"user": "đã bán", "plan": {"intent": "chitchat"}, "status": "answered"}
+]}
+]

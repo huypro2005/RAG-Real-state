@@ -3,6 +3,7 @@
 import asyncio
 
 import pytest
+from address_fixture import FakeAddressBooks
 from prediction_fakes import FakeExtractor, FakeGeocoder, ext, make_predictor
 
 from app.services.prediction.chat import PredictionChat
@@ -12,7 +13,8 @@ FULL = {"property_type": "nhà riêng", "district_name": "Quận 1", "area_m2": 
 
 def make_chat(*extractions, geocoder=None):
     extractor = FakeExtractor(list(extractions))
-    chat = PredictionChat(extractor, make_predictor(), geocoder or FakeGeocoder())
+    chat = PredictionChat(extractor, make_predictor(), geocoder or FakeGeocoder(),
+                          FakeAddressBooks())
     return chat, extractor
 
 

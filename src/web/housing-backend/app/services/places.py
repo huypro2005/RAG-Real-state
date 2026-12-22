@@ -4,6 +4,7 @@ không dấu + bí danh), rồi Goong. Tên chỉ vào SQL qua placeholder; code
 import logging
 import math
 import re
+from collections.abc import Mapping, Sequence
 from typing import NamedTuple
 
 import httpx
@@ -11,14 +12,14 @@ from pydantic import SecretStr
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.services.formatting import format_distance
+from app.services.address import bare_name
+from app.services.formatting import format_distance, round_distance
 from app.services.prediction.constants import HCM_LAT, HCM_LON
 from app.services.recommendation.schemas import PlaceConstraint, PlaceRequest, SearchConstraints
 from app.services.recommendation.text_rules import (
     ALIASES,
     GOONG_ONLY,
     NUMBER_WORDS,
-    area_key,
     fold,
 )
 
@@ -77,7 +78,10 @@ class PlaceResolver:
         self._goong_cache: dict[str, PlaceConstraint | None] = {}
 
     async def resolve_all(self, session: AsyncSession, requests: list[PlaceRequest], text: str,
-                          areas: list[str], current: list[PlaceConstraint]) -> PlaceOutcome:
+                          areas: list[str], current: list[PlaceConstraint],
+                          own_areas: Mapping[str, Sequence[str]]) -> PlaceOutcome:
+        """`areas`: nơi muốn mua; `own_areas`: quận trong địa chỉ của từng địa điểm, được ưu tiên
+        ("mua ở Bình Tân, gần Etown 2 Tân Bình")."""
         out = PlaceOutcome([], [], None, [], [], [])
         for request in requests:
             known = [p for p in current if fold(p.name) == fold(request.name)]  # "mở rộng ra 8 km"
@@ -85,7 +89,8 @@ class PlaceResolver:
             if not (known or fold(request.name) in text or any(
                     core == v and re.search(rf"\b{k}\b", text) for k, v in ALIASES.items())):
                 continue
-            status, found = ("one", known) if known else await self.resolve(session, request, areas)
+            status, found = ("one", known) if known else await self.resolve(
+                session, request, list(own_areas.get(request.name) or areas))
             same = [p.max_distance_m for p in current for c in found[:1]
                     if (p.poi_id, p.name) == (c.poi_id, c.name)]  # đổi tên gọi: giữ bán kính cũ
             radius = request.max_distance_m or (same or [DEFAULT_RADIUS_M])[0]
@@ -112,9 +117,9 @@ class PlaceResolver:
                         "uni": bool(UNIVERSITY_NAME.match(fold(request.name)))})).mappings().all()
         if request.kind == "khac":  # "sân bay Tân Sơn Nhất" không được khớp "TH Tân Sơn Nhất"
             rows = [r for r in rows if set(core.split()) <= set(fold(r["name"]).split())]
-        keys = {area_key(a) for a in areas}
+        keys = {bare_name(a) for a in areas}
         keys |= {"2", "9"} if "thu duc" in keys else set()  # TP Thủ Đức = Q2 + Q9 + Thủ Đức cũ
-        rows = [r for r in rows if area_key(r["district"] or "") in keys or any(re.search(
+        rows = [r for r in rows if bare_name(r["district"] or "") in keys or any(re.search(
             rf"\b(?:quan|huyen) {k}\b" if k.isdigit() else rf"\b{k}\b",
             fold(r["address_old"] or "")) for k in keys)] or rows
         close = []  # điểm sát điểm cao nhất; bỏ điểm cùng chỗ hoặc cùng tên + địa chỉ ở sát nhau
@@ -130,7 +135,9 @@ class PlaceResolver:
                     poi_id=r["id"], address=r["address_old"], district=r["district"]))
         if close:
             return ("one" if len(close) == 1 else "many"), close[:MAX_CHOICES]
-        point = await self._goong(request.name, areas)
+        # Quận giúp chọn chi nhánh ("Aeon"); địa điểm ở quận khác thì Goong trả sai: tra lại tên
+        point = await self._goong(request.name, areas) or (
+            await self._goong(request.name, []) if areas else None)
         if point and not (await session.execute(NEAR_LISTING_SQL, {
                 "lon": point.longitude, "lat": point.latitude})).scalar():
             point = None  # Goong trả điểm xa mọi tin đăng (tỉnh giáp ranh): coi như không thấy
@@ -200,7 +207,7 @@ class PlaceResolver:
     def areas(place: PlaceConstraint) -> set[str]:
         """Khoá quận/huyện của ứng viên: trong địa chỉ POI và quận của tin đăng gần nhất."""
         found = re.findall(r"\b((?:quan|huyen) [a-z0-9 ]+?)(?= ,|$)", fold(place.address or ""))
-        return {area_key(a) for a in [*found, place.district or ""] if a}
+        return {bare_name(a) for a in [*found, place.district or ""] if a}
 
     @classmethod
     def ask(cls, name: str, found: list[PlaceConstraint], many: bool,
@@ -229,8 +236,8 @@ class PlaceResolver:
         """Phương án nới cho từng địa điểm: (mô tả, near_places sau khi nới)."""
         variants = []
         for place in places:
-            wider = place.model_copy(update={
-                "max_distance_m": round(place.max_distance_m * RELAX_RADIUS_FACTOR)})
+            radius = round_distance(place.max_distance_m * RELAX_RADIUS_FACTOR)  # đúng số hiện ra
+            wider = place.model_copy(update={"max_distance_m": round(radius)})
             variants += [((f"mở rộng bán kính quanh {place.name} lên "
                            f"{format_distance(wider.max_distance_m)}"),
                           [wider if p == place else p for p in places]),
@@ -278,10 +285,11 @@ class PlaceResolver:
         except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as error:
             logger.warning("Goong lỗi khi tra địa điểm (%s)", type(error).__name__)  # không log URL
             return None
-        found = set(fold(f"{result.get('name')} {result.get('formatted_address')}").split())
+        found = fold(f"{result.get('name')} {result.get('formatted_address')}").split()
         words = self.core(full).split()
         inside = HCM_LAT[0] <= lat <= HCM_LAT[1] and HCM_LON[0] <= lon <= HCM_LON[1]
-        named = 2 * sum(word in found for word in words) >= len(words)  # đủ nửa số từ của tên
+        named = (2 * sum(word in found for word in words) >= len(words)  # đủ nửa số từ của tên
+                 or "".join(words) in "".join(found))  # "etown2" là "E.Town 2"
         same_province = not any(re.search(rf"\b{p}\b", fold(
             f"{result.get('name')} {result.get('formatted_address')}")) for p in OTHER_PROVINCES)
         self._goong_cache[query] = PlaceConstraint(

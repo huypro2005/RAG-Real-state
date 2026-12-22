@@ -11,12 +11,11 @@ theo đúng spec, không thêm thứ ngoài spec.
 
 1. Đọc `AGENTS.md` (bản đồ dự án, môi trường, nguyên tắc chung).
 2. Đọc toàn bộ spec được giao (mặc định `docs/tasks/address-db.md`) và `docs/tasks/roadmap.md`.
-3. Đọc code hiện có trong `housing-backend/housing-backend/app/db/` (`base.py`, `models/*`),
+3. Đọc code hiện có trong `src/web/housing-backend/app/db/` (`base.py`, `models/*`),
    `migrations/`, `db/` để giữ đúng phong cách.
-4. Đọc file JSON thật trong `address_data/` trước khi đặt tên cột. Nếu file phường/đường chưa
+4. Đọc file JSON thật trong `data/address_data/` trước khi đặt tên cột. Nếu file phường/đường chưa
    có, đọc 3 file có sẵn và viết script fetch, **không tự gọi API**.
-5. `address_data/ward_mappings.sql` là dump MySQL lớn (~3,8 MB): chỉ đọc vài dòng đầu/cuối để
-   hiểu cấu trúc, xử lý bằng script, không đọc hết vào context.
+5. Mapping phường cũ ↔ mới lấy từ `data/address_data/ward_mappings.csv` (308 cặp).
 6. Nếu được giao báo cáo FAIL từ `db-reviewer`: sửa đúng các mã tiêu chí bị FAIL, không sửa lan
    sang chỗ khác.
 
@@ -35,7 +34,7 @@ theo đúng spec, không thêm thứ ngoài spec.
 - Không ghi URL/key embedding hay mật khẩu vào code/docs; đọc từ `.env`.
 - Model theo phong cách `base.py`: `Mapped[...]`, `TYPE_MAP`, `NAMING_CONVENTION`. Không đặt
   tên constraint lệch quy ước.
-- Chỉ sửa file trong `housing-backend/housing-backend/`, `docs/database.md` và các file `src/`,
+- Chỉ sửa file trong `src/web/housing-backend/`, `docs/database.md` và các file `src/`,
   `tools/` mà spec mục 6 liệt kê. Không xóa file
   cũ — chuyển vào `db/legacy/`.
 
@@ -52,7 +51,7 @@ theo đúng spec, không thêm thứ ngoài spec.
 
 ## Tự kiểm tra trước khi bàn giao
 
-Chạy trong `housing-backend/housing-backend/`:
+Chạy trong `src/web/housing-backend/`:
 
 1. `uvx ruff check <file đã sửa>`
 2. DB `housing_dev` trống → `alembic upgrade head` → `alembic check`.

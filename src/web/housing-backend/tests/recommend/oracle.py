@@ -3,8 +3,8 @@
 Không import bất kỳ thứ gì từ ``app``: mọi điều kiện cứng được viết lại bằng SQL thuần để
 đối chiếu với hệ thống (``[S1]``, ``[S4]``, ``[S6]``, ``[S14]``, ``[S15]``).
 
-Điều kiện kỳ vọng dùng tên (``district_names``, ``new_ward_names``) như trong
-``scenarios.json``; oracle tự tra ID trong ``districts_old``/``wards_new``.
+Điều kiện kỳ vọng dùng tên (``district_names``, ``old_ward_names`` dạng "An Khánh, Quận 2",
+``new_ward_names``) như trong ``scenarios.json``; oracle tự tra ID.
 """
 
 from __future__ import annotations
@@ -36,20 +36,30 @@ class SqlOracle:
             options="-c default_transaction_read_only=on",
             autocommit=True,
         )
-        self.district_ids = self._name_map("districts_old")
-        self.ward_ids = self._name_map("wards_new")
+        self.ids = {
+            "district_names": self._id_map("SELECT name, id FROM districts_old"),
+            "new_ward_names": self._id_map("SELECT name, id FROM wards_new"),
+            # phường của Quận 2/9 còn một bản ghi trùng tên dưới "Thủ Đức", tính là một phường
+            "old_ward_names": self._id_map(
+                "SELECT w.name || ', ' || d.name, c.id FROM wards_old w"
+                " JOIN districts_old d ON d.id = w.district_id"
+                " JOIN districts_old td ON td.name = 'Thủ Đức'"
+                " JOIN wards_old c ON c.name = w.name AND (c.id = w.id"
+                " OR (d.name IN ('Quận 2', 'Quận 9') AND c.district_id = td.id))"),
+        }
 
     def close(self) -> None:
         self._conn.close()
 
-    def _name_map(self, table: str) -> dict[str, int]:
-        rows = self._conn.execute(f"SELECT name, id FROM {table}").fetchall()
-        return {name: id_ for name, id_ in rows}
+    def _id_map(self, sql: str) -> dict[str, list[int]]:
+        found: dict[str, list[int]] = {}
+        for name, id_ in self._conn.execute(sql).fetchall():
+            found.setdefault(name, []).append(id_)
+        return found
 
     def ids_for(self, expected: dict, key: str) -> list[int]:
-        """Đổi ``district_names``/``new_ward_names`` sang ID; tên sai ⇒ KeyError."""
-        table = self.district_ids if key == "district_names" else self.ward_ids
-        return sorted(table[name] for name in expected.get(key) or [])
+        """Đổi tên khu vực của trường ``key`` sang ID; tên sai ⇒ KeyError."""
+        return sorted(i for name in expected.get(key) or [] for i in self.ids[key][name])
 
     def _filter(self, expected: dict, as_of: date) -> tuple[str, list]:
         """WHERE cho bảng ``listings l`` từ điều kiện kỳ vọng (mọi giá trị qua placeholder)."""
@@ -68,8 +78,6 @@ class SqlOracle:
                 params.append(expected[key])
         lists = [
             ("property_types", "l.property_type = ANY(%s)", expected.get("property_types")),
-            ("district_names", "l.old_district_id = ANY(%s)",
-             self.ids_for(expected, "district_names")),
             ("new_ward_names", "l.new_ward_id = ANY(%s)",
              self.ids_for(expected, "new_ward_names")),
         ]
@@ -77,6 +85,10 @@ class SqlOracle:
             if values:
                 clauses.append(sql)
                 params.append(list(values))
+        old_areas = [self.ids_for(expected, key) for key in ("district_names", "old_ward_names")]
+        if any(old_areas):  # quận cũ hoặc phường cũ
+            clauses.append("(l.old_district_id = ANY(%s) OR l.old_ward_id = ANY(%s))")
+            params += old_areas
         for poi in expected.get("near_pois") or []:
             clauses.append(
                 "EXISTS (SELECT 1 FROM pois p WHERE p.poi_type = %s"
@@ -133,7 +145,7 @@ class SqlOracle:
         """Tách từng điều kiện để biết tin vi phạm điều kiện nào."""
         reasons = []
         for key in ("price_min", "price_max", "area_min", "area_max", "bedrooms_min",
-                    "property_types", "district_names", "new_ward_names"):
+                    "property_types", "district_names", "old_ward_names", "new_ward_names"):
             if expected.get(key) not in (None, []) and not self._matches(
                 listing_id, {key: expected[key]}, as_of
             ):
@@ -166,8 +178,8 @@ class SqlOracle:
             ]
         if expected.get("property_types"):
             variants["property_types"] = [{**expected, "property_types": []}]
-        if expected.get("district_names") or expected.get("new_ward_names"):
-            variants["location"] = [{**expected, "district_names": [], "new_ward_names": []}]
+        if any(expected.get(key) for key in self.ids):
+            variants["location"] = [{**expected, **{key: [] for key in self.ids}}]
         return {
             field: [self.count(v, as_of) for v in options] for field, options in variants.items()
         }

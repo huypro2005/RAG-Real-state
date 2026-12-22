@@ -1,10 +1,6 @@
 # Kế hoạch hoàn thiện đồ án (09/10/2026 → 03/01/2027)
 
-> **PHẠM VI HIỆN TẠI (người dùng quyết 09/10/2026): chỉ làm RAG và gợi ý (mode recommendation).**
-> **Tạm bỏ:** model dự đoán giá (GĐ6: Random Forest A/B, mode prediction, `predict_price`, Price Agent) và
-> **khoảng cách tới Quận 1** (`dist_to_q1_m`). Mọi chỗ nhắc tới hai việc này bên dưới đều **không cần làm**
-> cho tới khi người dùng yêu cầu lại. 6 biến đếm POI (1 km/3 km) vẫn dùng, vì tìm kiếm cần "gần bệnh viện/chợ/trường".
-
+> Kế hoạch lập ngày 09/10/2026, giữ để đối chiếu với đề cương. Tình trạng thật: [STATUS.md](STATUS.md).
 
 Bám đề cương `ĐỀ_CƯƠNG_ĐỒ_ÁN_2 (1).pdf` (bản text: [DoAn2.md](../../DoAn2.md)). Mỗi giai đoạn dưới
 đây sẽ thành một spec riêng `docs/tasks/<gđ>.md` và chạy vòng **coder → reviewer/test → sửa**
@@ -46,8 +42,7 @@ bán lịch sử) nhưng không dùng để gợi ý.
 | 8 | 30/11–20/12 | FastAPI tools + chat 2 mode + React | §7.4 |
 | 9 | 21/12–03/01 | Map View Leaflet + Goong, e2e test, báo cáo, slide, video | Demo hoàn chỉnh |
 
-GĐ 6 và 7 chạy song song (hai người, chung dữ liệu sạch) — giống đề xuất trong
-[jira-backlog.md](../jira-backlog.md).
+GĐ 6 và 7 chạy song song (hai người, chung dữ liệu sạch).
 
 ## 2. Chi tiết từng giai đoạn
 

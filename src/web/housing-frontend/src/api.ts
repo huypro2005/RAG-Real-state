@@ -1,8 +1,10 @@
-// Kiểu và lời gọi API theo hợp đồng docs/tasks/chatbot-recommendation.md mục 1.
+// Kiểu và lời gọi API theo hợp đồng docs/api.md.
 // Đơn vị như backend: giá triệu VND, diện tích m², khoảng cách mét.
 
 export type PoiType = "truong_hoc" | "benh_vien" | "cho";
-export type TurnStatus = "ok" | "need_clarification" | "out_of_scope" | "no_results" | "answered";
+// collecting: đang hỏi thêm điều kiện; ready: đã hỏi hết, chờ "ok". Hai trạng thái này chưa tìm nên `listings` rỗng.
+export type TurnStatus =
+  | "collecting" | "ready" | "ok" | "need_clarification" | "out_of_scope" | "no_results" | "answered";
 
 export interface ListingHit {
   listing_id: string;
@@ -33,6 +35,9 @@ export interface RelaxOption {
 }
 
 export type Mode = "recommendation" | "prediction";
+
+/** Cách hiểu tên khu vực: trước (old) hay sau (new) sáp nhập 2025. */
+export type AddressMode = "old" | "new";
 
 export interface PredictionEstimate {
   price_per_m2: number; // triệu VND/m²
@@ -68,7 +73,7 @@ export interface ChatTurnResult {
   degraded: boolean;
   answer: string;
   summary: string;
-  suggestions?: string[]; // vd. ứng viên địa điểm trùng tên, hiện thành chip
+  suggestions?: string[]; // vd. "Dưới 3 tỷ", "Tìm ngay", ứng viên địa điểm trùng tên; hiện thành chip
 }
 
 export interface MapProperties {
@@ -142,10 +147,13 @@ function postJson<T>(url: string, body: unknown): Promise<T> {
   });
 }
 
-export function sendChat(message: string, conversationId: string | null): Promise<ChatTurnResult> {
+export function sendChat(
+  message: string, conversationId: string | null, addressMode: AddressMode,
+): Promise<ChatTurnResult> {
   return postJson<ChatTurnResult>(`${PREFIX}/chat`, {
     mode: "recommendation",
     message,
+    address_mode: addressMode,
     ...(conversationId ? { conversation_id: conversationId } : {}),
   });
 }
@@ -164,10 +172,13 @@ export function fetchMap(ids: string[], conversationId: string | null = null): P
   return request<MapData>(`${PREFIX}/map?${query.toString()}`);
 }
 
-export function sendPrediction(message: string, conversationId: string | null): Promise<PredictionTurn> {
+export function sendPrediction(
+  message: string, conversationId: string | null, addressMode: AddressMode,
+): Promise<PredictionTurn> {
   return postJson<PredictionTurn>(`${API_URL}/api/v1/chat`, {
     mode: "prediction",
     message,
+    address_mode: addressMode,
     ...(conversationId ? { conversation_id: conversationId } : {}),
   });
 }
@@ -275,7 +286,7 @@ export interface PriceOptions {
 export interface PriceLocation {
   latitude: number;
   longitude: number;
-  source: "goong" | "district_centroid" | "user";
+  source: "goong" | "ward_centroid" | "district_centroid" | "user";
 }
 
 export interface PriceFormInput {

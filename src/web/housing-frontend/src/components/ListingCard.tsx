@@ -1,14 +1,16 @@
 import { useEffect, useRef } from "react";
 import type { KeyboardEvent } from "react";
-import type { ListingHit } from "../api";
+import type { AddressMode, ListingHit } from "../api";
 import {
-  POI_LABELS, formatArea, formatDate, formatDistance, formatPrice, formatPricePerM2, listingWarnings, propertyKind,
+  POI_LABELS, addressLines, formatArea, formatDate, formatDistance, formatPrice, formatPricePerM2, listingWarnings,
+  propertyKind,
 } from "../format";
 import type { PoiType } from "../api";
 import { PropertyThumb } from "./PropertyThumb";
 
 interface Props {
   hit: ListingHit;
+  addressMode: AddressMode;
   selected: boolean;
   onSelect: () => void;
 }
@@ -16,7 +18,7 @@ interface Props {
 const POI_ORDER: PoiType[] = ["truong_hoc", "benh_vien", "cho"];
 
 /** Thẻ tin rao: giá là tiêu điểm, rồi giá/m² + diện tích, loại nhà + quận, địa chỉ, hàng khoảng cách tiện ích. */
-export function ListingCard({ hit, selected, onSelect }: Props) {
+export function ListingCard({ hit, addressMode, selected, onSelect }: Props) {
   const ref = useRef<HTMLElement>(null);
   const warnings = listingWarnings(hit);
   const facts = [
@@ -58,8 +60,9 @@ export function ListingCard({ hit, selected, onSelect }: Props) {
         <p className="card__price">{formatPrice(hit.price)}</p>
         <p className="card__facts">{facts.join(" · ")}</p>
         <h3 className="card__title">{hit.title}</h3>
-        {hit.old_address && <p className="card__addr">{hit.old_address}</p>}
-        {hit.new_address && <p className="card__addr card__addr--new">Địa chỉ mới: {hit.new_address}</p>}
+        {addressLines(hit, addressMode).map(({ text, secondary }) => (
+          <p key={text} className={`card__addr${secondary ? " card__addr--alt" : ""}`}>{text}</p>
+        ))}
         {amenities.length > 0 && (
           <dl className="specs" aria-label="Khoảng cách tới tiện ích gần nhất">
             {amenities.map((type) => (

@@ -6,6 +6,7 @@ Quy tắc kiểm chứng và ListingValuer chạy không cần DB; luồng Recom
 import asyncio
 
 import pytest
+from address_fixture import address_book
 from fakes import AS_OF, FakeEmbeddingClient, FakeInterpreter, plan
 
 from app.services.formatting import format_price
@@ -54,9 +55,9 @@ def appraise(valuer, *rows):
     return asyncio.run(valuer.appraise([{**BASE_ROW, **row} for row in rows]))
 
 
-def correct(message, proposed, current=None, areas=()):
+def correct(message, proposed, current=None):
     current = current or SearchConstraints()
-    return MessageRules(message).correct(proposed, current, list(areas), [], ["Quận 7"]).plan
+    return MessageRules(message).correct(proposed, current, address_book()).plan
 
 
 # ---- quy tắc kiểm chứng intent -------------------------------------------------------------
@@ -67,7 +68,7 @@ def test_chitchat_without_conditions_stays_chitchat_even_if_llm_echoes_old_condi
                   area_min=60, bedrooms_min=2)  # LLM chép lại điều kiện đang có
     current = SearchConstraints(price_max=4000, property_types=["Căn hộ chung cư"],
                                 district_ids=[59], area_min=60, bedrooms_min=2)
-    assert correct(message, echoed, current, areas=["Quận 7"]).intent == "chitchat"
+    assert correct(message, echoed, current).intent == "chitchat"
 
 
 @pytest.mark.parametrize("current, intent", [
@@ -198,7 +199,7 @@ def test_chitchat_and_other_mode_keep_conditions_and_results(run_db):
     found, hello, other, again = run_chat(run_db, [
         plan(price_max=5000, district_names=["Quận 7"]), plan("chitchat"), plan("other_mode"),
         plan("ask_detail"),
-    ], ["Nhà Quận 7 dưới 5 tỷ", "hi", "định giá nhà tôi 60m2 quận 7", "căn 1 thế nào"])
+    ], ["Nhà Quận 7 dưới 5 tỷ, tìm luôn", "hi", "định giá nhà tôi 60m2 quận 7", "căn 1 thế nào"])
     assert hello.status == "answered" and hello.listings == []
     assert hello.answer.startswith("Rất vui")  # đã có tin gợi ý: chỉ một câu ngắn
     assert other.status == "answered" and "tab *Dự đoán giá*" in other.answer
@@ -211,7 +212,7 @@ def test_appraise_numbers_match_the_valuer_and_the_database_price(run_db):
     found, answer = run_chat(run_db, [
         plan(price_max=6000, district_names=["Quận 7"], property_kinds=["can_ho"]),
         plan("appraise"),
-    ], ["Căn hộ Quận 7 dưới 6 tỷ", "căn 2 giá có hợp lý không?"], valuer)
+    ], ["Căn hộ Quận 7 dưới 6 tỷ, tìm luôn", "căn 2 giá có hợp lý không?"], valuer)
     hit = found.listings[1]
     estimate = valuer.predictor.inputs[0]
     assert len(valuer.predictor.inputs) == 1 and estimate.area == hit.area  # chỉ căn 2
@@ -227,7 +228,7 @@ def test_appraise_without_reference_compares_every_listing_of_the_last_search(ru
     found, answer = run_chat(run_db, [
         plan(price_max=6000, district_names=["Quận 7"], property_kinds=["can_ho"]),
         plan("appraise"),
-    ], ["Căn hộ Quận 7 dưới 6 tỷ", "căn nào rẻ so với thị trường?"], valuer)
+    ], ["Căn hộ Quận 7 dưới 6 tỷ, tìm luôn", "căn nào rẻ so với thị trường?"], valuer)
     assert answer.referenced_ids == [hit.listing_id for hit in found.listings]
     assert len(valuer.predictor.inputs) == len(found.listings)
 
@@ -238,11 +239,11 @@ def test_appraise_reports_unsupported_type_before_any_search_and_missing_model(r
     assert first.answer == "Chưa có tin để so giá, bạn tìm trước nhé."
     found, no_model = run_chat(run_db, [
         plan(price_max=6000, district_names=["Quận 7"]), plan("appraise"),
-    ], ["Nhà Quận 7 dưới 6 tỷ", "căn 1 giá có cao không"], valuer=None)
+    ], ["Nhà Quận 7 dưới 6 tỷ, tìm luôn", "căn 1 giá có cao không"], valuer=None)
     assert "chưa bật mô hình định giá" in no_model.answer and found.listings
     found, wrong = run_chat(run_db, [
         plan(price_max=6000, district_names=["Quận 7"]), plan("appraise"),
-    ], ["Nhà Quận 7 dưới 6 tỷ", "căn 9 giá có cao không"], make_valuer())
+    ], ["Nhà Quận 7 dưới 6 tỷ, tìm luôn", "căn 9 giá có cao không"], make_valuer())
     assert "Không tìm thấy căn thứ 9" in wrong.answer and wrong.referenced_ids == []
 
 
@@ -250,7 +251,7 @@ def test_appraise_says_so_for_a_property_type_the_model_does_not_support(run_db)
     valuer = make_valuer()
     found, answer = run_chat(run_db, [
         plan(property_kinds=["shophouse"], price_max=500_000), plan("appraise"),
-    ], ["Shophouse dưới 500 tỷ", "căn 1 giá có cao không"], valuer)
+    ], ["Shophouse dưới 500 tỷ, tìm luôn", "căn 1 giá có cao không"], valuer)
     if not found.listings:
         pytest.skip("housing_dev không có shophouse")
     assert "chưa hỗ trợ" in answer.answer and "chưa ước tính được" in answer.answer

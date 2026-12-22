@@ -6,8 +6,9 @@ vì mô hình chỉ là tham khảo. Mọi số trong câu trả lời lấy t�
 
 from pydantic import BaseModel
 
+from app.services.address import DISTRICT_NAMES
 from app.services.formatting import format_price
-from app.services.prediction.constants import BOUNDS, DISTRICT_NAMES, PROPERTY_TYPES
+from app.services.prediction.constants import BOUNDS, PROPERTY_TYPES
 from app.services.prediction.geocoder import Geocoder
 from app.services.prediction.predictor import PriceEstimate, PriceInput, PricePredictor
 

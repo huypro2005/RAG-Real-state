@@ -3,6 +3,7 @@
 from types import SimpleNamespace
 
 import pytest
+from address_fixture import FakeAddressBooks
 from fastapi.testclient import TestClient
 from prediction_fakes import FakeExtractor, FakeGeocoder, ext, make_predictor
 
@@ -18,7 +19,7 @@ ORIGIN = "http://localhost:5173"
 
 @pytest.fixture
 def prediction():
-    chat = PredictionChat(FakeExtractor(), make_predictor(), FakeGeocoder())
+    chat = PredictionChat(FakeExtractor(), make_predictor(), FakeGeocoder(), FakeAddressBooks())
     app.dependency_overrides[get_prediction_chat] = lambda: chat
     yield chat
     app.dependency_overrides.clear()
@@ -27,7 +28,7 @@ def prediction():
 @pytest.fixture
 def recommendation():
     """Service giả: không cần DB/OpenAI, đủ để kiểm tra điều phối mode và reset."""
-    async def fake_chat(conversation_id, message, as_of):
+    async def fake_chat(conversation_id, message, as_of, address_mode):
         return ChatTurnResult(
             conversation_id=conversation_id or "r1", status="ok",
             constraints=SearchConstraints(), answer=f"gợi ý cho: {message}")

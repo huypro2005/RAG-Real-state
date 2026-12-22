@@ -96,7 +96,7 @@ class PriceModelTrainer:
         # model train bằng cách chia ngẫu nhiên cũ không có split_rule nên baseline = None
         fair = active is not None and getattr(active, "split_rule", None) == SPLIT_RULE
         baseline = self.measure(active.pipeline, test) if fair else None
-        charts = ChartBuilder().build(table, test, pipeline, features, metrics,
+        charts = ChartBuilder().build(table, test, pipeline, features,
                                       bundle["residual_q90"], results)
         gc.collect()
         return TrainingOutcome(bundle, results, metrics, len(train), len(test), baseline, charts)

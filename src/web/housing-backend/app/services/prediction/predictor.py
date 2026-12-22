@@ -13,10 +13,10 @@ import numpy as np
 import pandas as pd
 from pydantic import BaseModel
 
+from app.services.address import DISTRICT_NAMES
 from app.services.prediction.constants import (
     APARTMENT,
     CENTER,
-    DISTRICT_NAMES,
     HCM_LAT,
     HCM_LON,
     LAND,

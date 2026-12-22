@@ -1,6 +1,7 @@
 """Client gọi API embedding/rerank trên Kaggle (dùng cho hội thoại gợi ý)."""
 
 import httpx
+from dotenv import dotenv_values
 
 from app.core.config import Settings
 
@@ -16,6 +17,7 @@ class EmbeddingClient:
         key = settings.embedding_api_key
         self.base_url = (settings.embedding_api_url or "").rstrip("/")
         self.headers = {"X-API-Key": key.get_secret_value() if key else ""}
+        self.runtime_file = settings.embedding_runtime_file
         self.model_name = settings.embedding_model_name
         self.dim = settings.embedding_dim
 
@@ -37,13 +39,19 @@ class EmbeddingClient:
 
     async def _post(self, path: str, payload: dict) -> dict:
         """POST JSON; thử lại khi lỗi mạng/5xx."""
-        if not self.base_url:
+        base_url, headers = self.base_url, self.headers
+        if self.runtime_file:
+            config = dotenv_values(self.runtime_file, interpolate=False)
+            url, key = config.get("EMBEDDING_API_URL"), config.get("EMBEDDING_API_KEY")
+            if url and key:
+                base_url, headers = url.rstrip("/"), {"X-API-Key": key}
+        if not base_url:
             raise RuntimeError("chưa cấu hình EMBEDDING_API_URL")
         async with httpx.AsyncClient(timeout=self.TIMEOUT_SECONDS) as client:
             for attempt in range(self.ATTEMPTS):
                 try:
                     response = await client.post(
-                        self.base_url + path, json=payload, headers=self.headers
+                        base_url + path, json=payload, headers=headers
                     )
                     response.raise_for_status()
                     return response.json()

@@ -90,7 +90,7 @@ SCENARIOS |= {
     "âm": [("nhà riêng quận 10 -50 m2", "collecting", None)],
     "địa chỉ mơ hồ": [("nhà riêng 80m2 cách trung tâm 10km", "collecting", None),
                       ("gần chợ Bến Thành", "collecting", None), ("quận 1", "ready", None)],
-    "không suy quận từ địa danh": [("nhà riêng 80m2 khu Thảo Điền", "collecting", None)],
+    "phường suy ra quận cũ": [("nhà riêng 80m2 khu Thảo Điền", "ready", district("Quận 2"))],
     # Vòng 3: tên tỉnh làm mốc/tên đường, số chữ, tiếng Anh, thuê nhà
     "giáp Long An": [("nhà riêng 80m2 ở Bình Chánh giáp Long An", "ready", district("Bình Chánh"))],
     "gần Dĩ An": [("nhà riêng 80m2 Thủ Đức gần Dĩ An", "ready", district("Thủ Đức"))],

@@ -22,7 +22,7 @@ CURRENT = [PlaceConstraint(name=UIT, latitude=10.87, longitude=106.8034, poi_id=
 
 def corrected(message, proposed=None, current=None):
     result = MessageRules(message).correct(
-        proposed or plan("search", near_pois=GENERIC), current or SearchConstraints(), [], [], [])
+        proposed or plan("search", near_pois=GENERIC), current or SearchConstraints())
     return result.plan.set_fields, result.ignored
 
 

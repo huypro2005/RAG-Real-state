@@ -1,36 +1,26 @@
-# Quy ước dữ liệu và chất lượng
+# Quy ước dữ liệu tin đăng
 
-## Mục đích
+Áp dụng từ crawler tới database. Tên field: `OUTPUT_FIELDS` trong
+[listing_extractor.py](../src/crawl/crawlProperties/listing_extractor.py). Ý nghĩa từng cột: [database.md](database.md#listings).
 
-Dữ liệu tin đăng được dùng cho cả prediction và RAG. Các pipeline sau crawl tự quyết điều kiện sử dụng; crawler không loại tin chỉ vì một thuộc tính tùy chọn không tồn tại.
+## Đơn vị
 
-## Field chính
-
-Nhóm vị trí gồm địa chỉ cũ/mới, phường/xã, quận/huyện, tỉnh/thành và `latitude`/`longitude`. Nhóm bất động sản gồm loại nhà đất, diện tích, mặt tiền, số phòng ngủ, số phòng vệ sinh, đường vào, pháp lý, nội thất và số tầng. Nhóm tin đăng gồm giá, giá/m², mã tin, URL, tiêu đề, mô tả, ngày đăng và ngày hết hạn.
-
-Tên field hiện có trong crawler được khai báo tại `CrawlData/listing_extractor.py`.
+Giá: triệu VND (24900 = 24,9 tỷ). Giá/m²: triệu VND/m². Diện tích: m². Khoảng cách: mét. Tọa độ: WGS84.
 
 ## Giá trị thiếu
 
-- Dùng `null` khi một field không xuất hiện hoặc không trích xuất được từ HTML.
-- `legal: null` là hợp lệ và không làm bản ghi bị loại.
-- Giá trị pháp lý có cụm “Hợp đồng mua bán” là dữ liệu hợp lệ, phải giữ nguyên.
-- Không tự điền địa chỉ mới, tọa độ hoặc bất kỳ field nào từ suy đoán.
+- Field không có trên trang hoặc không trích được: `null`. Không tự điền bất kỳ field nào.
+- `legal: null` là hợp lệ. "Hợp đồng mua bán" là giá trị pháp lý hợp lệ, giữ nguyên.
+- Giá trị bất khả thi (vd. 900 tầng): pipeline đặt `null` và ghi vào `quality_flags`.
 
-## Quy tắc chấp nhận hiện tại của crawler
+## Tin nào bị loại, ở bước nào
 
-Một record được lưu khi có cả `price` và `area` ở dạng số sau bước trích xuất. Record bị ghi vào file lỗi khi một trong hai field là `null`.
+| Bước | Loại khi |
+|---|---|
+| Crawler | Không đọc được `price` hoặc `area` dạng số (gồm "Thỏa thuận"); ghi vào file lỗi |
+| Pipeline | Thiếu mã tin, URL, tiêu đề, giá, diện tích, tọa độ; không phải tin bán; ngoài 24 quận/huyện TP.HCM cũ; diện tích quá nhỏ; giá/m² vô lý. Lý do nằm trong `listings_rejected.jsonl` |
+| Gợi ý | Tin hết hạn (lọc lúc truy vấn, vẫn giữ trong DB) |
 
-Do đó các giá như “Thỏa thuận” hiện không tạo được `price` số và bị xếp vào nhóm thiếu giá. Các pipeline tương lai nên lưu kèm raw snapshot để có thể phân biệt rõ “không hiển thị giá”, “thỏa thuận” và lỗi render.
+Luật và ngưỡng đầy đủ: `_reject_reasons` trong [listing_cleaner.py](../src/pipeline/listing_cleaner.py).
 
-## Tách dữ liệu raw và dữ liệu dùng cho pipeline
-
-```text
-Raw snapshot
-    ├── kiểm tra selector / truy vết lỗi
-    ├── chuẩn hóa và kiểm tra chất lượng
-    ├── prediction dataset (cần giá + diện tích)
-    └── RAG corpus (giữ nhiều field mô tả nhất có thể)
-```
-
-Các file dữ liệu crawl lớn và biến động (`data.json`, `data_errors.json`, `linkNhaDat.txt`) không được commit vào Git. Báo cáo selector và mẫu phân tích có chủ đích được giữ trong `analysis/`.
+File crawl, dump và mô hình không commit vào Git.

@@ -1,4 +1,4 @@
-// Server giả theo hợp đồng docs/tasks/chatbot-recommendation.md mục 1 (Node thuần, không thư viện).
+// Server giả theo hợp đồng docs/api.md (Node thuần, không thư viện).
 // Chạy: npm run mock  (cổng 8000, đổi bằng PORT). Dữ liệu là 5 tin mẫu ở TP.HCM.
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
@@ -28,7 +28,7 @@ const LISTINGS = [
     listing_id: "mock-2", title: "Nhà riêng hẻm xe hơi Phan Văn Trị, 4x15m, 3 tầng",
     price: 5200, area: 60, property_type: "Nhà riêng", bedrooms: 4, district_old: "Gò Vấp",
     old_address: "Đường Phan Văn Trị, Phường 5, Quận Gò Vấp",
-    new_address: "Phường Gò Vấp, TP. Hồ Chí Minh", listing_url: "https://batdongsan.com.vn/mock-2",
+    new_address: "Phường An Nhơn, TP. Hồ Chí Minh", listing_url: "https://batdongsan.com.vn/mock-2",
     posted_at: day(-3), expired_at: day(2), poi_distances: { benh_vien: 900, cho: 1600 },
     latitude: 10.8236, longitude: 106.6879, coords_reliable: true, days_left: 2,
   },
@@ -65,6 +65,27 @@ const POI_OFFSETS = [
   ["benh_vien", "Bệnh viện mẫu", 0.006, -0.004, 900],
 ];
 
+// Phường mới có trong câu mẫu của giao diện -> quận cũ.
+const NEW_WARDS = { "Tân Hưng": "Quận 7", "Bình Trưng": "Quận 2", "Hiệp Bình": "Thủ Đức", "Gò Vấp": "Gò Vấp" };
+
+/** Phường mới nhắc trong câu, chỉ khi công tắc ở "Địa chỉ mới"; không có thì null. */
+function findNewWard(body) {
+  if (body.address_mode !== "new") return null;
+  const message = String(body.message ?? "").toLowerCase();
+  const name = Object.keys(NEW_WARDS).find((ward) => message.includes(`phường ${ward.toLowerCase()}`));
+  return name ? { name: `Phường ${name}`, district: NEW_WARDS[name] } : null;
+}
+
+const validAddressMode = (body) => [undefined, "old", "new"].includes(body.address_mode);
+
+// Luồng hỏi thêm trước khi tìm: mỗi câu thường sang một câu hỏi kế, hết câu hỏi thì "ready".
+const QUESTIONS = [
+  { text: "Ngân sách của bạn khoảng bao nhiêu?", chips: ["Dưới 3 tỷ", "Từ 3 đến 5 tỷ", "Từ 5 đến 10 tỷ"] },
+  { text: "Bạn muốn loại nhà nào?", chips: ["Căn hộ chung cư", "Nhà riêng", "Đất"] },
+];
+const SEARCH_REQUEST = /^(ok|oke|okay)[\s.!]*$|tìm (ngay|luôn|đi)/;
+const searches = new Map(); // conversation_id -> { asked: số câu đã hỏi, ward: phường mới đã nêu }
+
 function chatResult(body) {
   const message = String(body.message ?? "").toLowerCase();
   const base = {
@@ -84,15 +105,34 @@ function chatResult(body) {
       ...base, status: "no_results",
       summary: "Không có tin nào khớp mọi điều kiện.",
       relax_options: [
-        { field: "price_max", description: "Nếu tăng ngân sách lên 3,6 tỷ: có 1 tin", result_count: 1, message: "tăng ngân sách lên 3,6 tỷ" },
-        { field: "near_pois", description: "Nếu bỏ điều kiện gần bệnh viện: có 3 tin", result_count: 3, message: "bỏ điều kiện gần bệnh viện" },
+        { field: "price_max", description: "Nếu tăng ngân sách lên 3,6 tỷ: có 1 tin", result_count: 1, message: "tăng ngân sách lên 3,6 tỷ, tìm luôn" },
+        { field: "near_pois", description: "Nếu bỏ điều kiện gần bệnh viện: có 3 tin", result_count: 3, message: "bỏ điều kiện gần bệnh viện, tìm luôn" },
       ],
     };
   }
   if (message.includes("muốn mua nhà") && !/\d|quận|q\./.test(message)) {
     return { ...base, status: "need_clarification", summary: "Bạn muốn mua ở khu vực nào và ngân sách khoảng bao nhiêu?" };
   }
-  const summary = "Mình tìm được 5 tin phù hợp với điều kiện của bạn, xếp theo độ gần ý bạn nhất.";
+  const known = searches.get(base.conversation_id) ?? { asked: 0, ward: null };
+  const ward = findNewWard(body) ?? known.ward;
+  const wantsSearch = SEARCH_REQUEST.test(message);
+  if (wantsSearch && message.startsWith("ok") && !searches.has(base.conversation_id)) {
+    return { ...base, status: "need_clarification", summary: "Bạn muốn mua ở khu vực nào và ngân sách khoảng bao nhiêu?" };
+  }
+  searches.set(base.conversation_id, { asked: known.asked + (wantsSearch ? 0 : 1), ward });
+  if (!wantsSearch) {
+    const question = QUESTIONS[known.asked];
+    const noted = ward ? `Mình ghi nhận: ${ward.name} (mới), thuộc ${ward.district} cũ.` : "Mình đã ghi nhận.";
+    const text = question
+      ? `${noted} Hiện có 5 tin khớp. ${question.text} Bạn có thể trả lời, hoặc nhắn ok để mình tìm luôn.`
+      : `${noted} Hiện có 5 tin khớp. Nhắn ok để mình tìm.`;
+    return {
+      ...base, status: question ? "collecting" : "ready", summary: text, answer: text,
+      suggestions: question ? [...question.chips, "Bỏ qua", "Tìm ngay"] : ["Tìm ngay"],
+    };
+  }
+  const where = ward ? ` ở ${ward.name} (mới), thuộc ${ward.district} cũ` : "";
+  const summary = `Mình tìm được 5 tin phù hợp với điều kiện của bạn${where}, xếp theo độ gần ý bạn nhất.`;
   return {
     ...base, status: "ok", listings: LISTINGS, referenced_ids: LISTINGS.map((h) => h.listing_id),
     degraded: message.includes("degraded"), summary, answer: `${summary}\n(khối từng tin…)`,
@@ -105,20 +145,25 @@ function predictionResult(body) {
     conversation_id: body.conversation_id ?? randomUUID(), mode: "prediction",
     answer: "", fields: {}, missing: [],
   };
+  const ward = findNewWard(body);
   const area = /(\d+(?:[.,]\d+)?)\s*(?:m2|m²)/i.exec(String(body.message ?? ""));
   if (!area) {
-    const summary = "Nhà rộng bao nhiêu m² và ở quận nào?";
+    const summary = ward ? "Nhà rộng bao nhiêu m²?" : "Nhà rộng bao nhiêu m² và ở quận nào?";
     return {
-      ...base, status: "collecting", summary, answer: summary, missing: ["area", "district"],
-      fields: { property_type: "nhà riêng", district: null, address: null, area: null },
+      ...base, status: "collecting", summary, answer: summary, missing: ward ? ["area"] : ["area", "district"],
+      fields: { property_type: "nhà riêng", ward: ward?.name ?? null, district: ward?.district ?? null, address: null, area: null },
     };
   }
   const size = Number(area[1].replace(",", "."));
   const perM2 = 62.5;
-  const summary = `Giá ước tính khoảng ${(perM2 * size / 1000).toFixed(2)} tỷ.`;
+  const note = ward ? `${ward.name} (mới) thuộc ${ward.district} cũ nên mình dự đoán theo ${ward.district}. ` : "";
+  const summary = `${note}Giá ước tính khoảng ${(perM2 * size / 1000).toFixed(2)} tỷ.`;
   return {
     ...base, status: "predicted", summary, answer: summary,
-    fields: { property_type: "nhà riêng", district: "Gò Vấp", address: null, area: size, bedrooms: 3 },
+    fields: {
+      property_type: "nhà riêng", ward: ward?.name ?? null, district: ward?.district ?? "Gò Vấp",
+      address: null, area: size, bedrooms: 3,
+    },
     prediction: {
       price_per_m2: perM2, total_price: perM2 * size, price_per_m2_low: 55, price_per_m2_high: 70,
       distance_to_center_km: 7.4, district_median_per_m2: 58.1, median_by_type: true,
@@ -194,15 +239,20 @@ const server = createServer(async (request, response) => {
     if (body === null) return send(422, { detail: "JSON không hợp lệ" });
     if (url.pathname.endsWith("/chat")) {
       if (body.mode !== "recommendation") return send(422, { detail: "mode phải là recommendation" });
+      if (!validAddressMode(body)) return send(422, { detail: "address_mode phải là old hoặc new" });
       return send(200, chatResult(body));
     }
-    if (url.pathname.endsWith("/reset")) return send(200, { conversation_id: body.conversation_id });
+    if (url.pathname.endsWith("/reset")) {
+      searches.delete(body.conversation_id);
+      return send(200, { conversation_id: body.conversation_id });
+    }
   }
   if (request.method === "POST" && ["/api/v1/chat", "/api/v1/reset"].includes(url.pathname)) {
     const body = await readBody(request);
     if (body === null) return send(422, { detail: "JSON không hợp lệ" });
     if (url.pathname.endsWith("/reset")) return send(200, { conversation_id: body.conversation_id });
     if (body.mode !== "prediction") return send(422, { detail: "mock chỉ hỗ trợ mode prediction" });
+    if (!validAddressMode(body)) return send(422, { detail: "address_mode phải là old hoặc new" });
     return send(200, predictionResult(body));
   }
   return send(404, { detail: "Not found" });

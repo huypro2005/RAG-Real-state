@@ -10,6 +10,7 @@ import re
 import sys
 
 import psycopg
+from dotenv import dotenv_values
 
 from .listing_cleaner import ListingCleaner
 from .listing_embedder import ListingEmbedder
@@ -54,13 +55,22 @@ class ListingPipeline:
         return clean, {key: report[key] for key in self.CLEAN_NUMBERS}, report['reject_reasons']
 
     @staticmethod
+    def embedding_credentials():
+        """Đọc cặp URL/key theo phiên Kaggle hiện tại, sau đó tới cấu hình cục bộ."""
+        if path := os.environ.get('EMBEDDING_RUNTIME_FILE'):
+            config = dotenv_values(path, interpolate=False)
+            if (url := config.get('EMBEDDING_API_URL')) and (key := config.get('EMBEDDING_API_KEY')):
+                return url, key
+        return os.environ.get('EMBEDDING_API_URL'), os.environ.get('EMBEDDING_API_KEY')
+
+    @staticmethod
     def embed(conn):
         """Bước 5: embed tin mới hoặc đổi nội dung; model chạy trên Kaggle, không chạy cục bộ.
 
         Thiếu cấu hình hoặc server Kaggle tắt thì dừng bằng SystemExit kèm lý do (CLI in ra rồi thoát,
         server ghi lý do vào bánh răng).
         """
-        api_url, api_key = os.environ.get('EMBEDDING_API_URL'), os.environ.get('EMBEDDING_API_KEY')
+        api_url, api_key = ListingPipeline.embedding_credentials()
         if not (api_url and api_key):
             sys.exit('Thiếu EMBEDDING_API_URL hoặc EMBEDDING_API_KEY trong src/pipeline/.env. Chạy notebook '
                      'src/notebook/kaggle/embedding_server.ipynb để lấy hai giá trị này.')

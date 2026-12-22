@@ -135,14 +135,14 @@ class StreetNew(Base):
 
 # --------------------------------------------------------------------- mapping
 class WardMapping(Base):
-    """Phường cũ -> phường mới, chỉ lấy từ address_data/ward_mappings.sql (TP.HCM cũ).
+    """Phường cũ -> phường mới của TP.HCM cũ, từ data/address_data/ward_mappings.csv.
 
-    File gốc dùng mã hành chính; seed_address.py nối sang ID batdongsan bằng so khớp tên
-    chính xác. Dòng không khớp nằm ở address_data/ward_mappings_unmatched.json.
+    Nhiều-nhiều: phường mới gộp nhiều phường cũ, và 31 phường cũ bị tách cho nhiều phường mới.
     """
 
     __tablename__ = "ward_mappings"
+    __table_args__ = (UniqueConstraint("old_ward_id", "new_ward_id"),)
 
     id: Mapped[Pk]
-    old_ward_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("wards_old.id"), unique=True)
+    old_ward_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("wards_old.id"))
     new_ward_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("wards_new.id"), index=True)

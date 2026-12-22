@@ -10,6 +10,7 @@ from app.core.config import get_settings
 from app.db.session import engine, get_session
 from app.repositories.listing_repo import ListingRepository
 from app.repositories.poi_repo import PoiRepository
+from app.services.address import AddressBookLoader
 from app.services.openai_client import openai_client
 from app.services.prediction.chat import PredictionChat
 from app.services.prediction.extractor import FieldExtractor
@@ -36,6 +37,7 @@ def get_poi_repo(session: SessionDep) -> PoiRepository:
 # Dependency đồng bộ chạy trong threadpool: lru_cache KHÔNG khoá khi khởi tạo, nên khởi động nguội
 # với nhiều request đồng thời sẽ tạo nhiều đối tượng và state hội thoại nằm rải rác ở các bản sao.
 _init_lock = threading.Lock()
+_addresses = AddressBookLoader(engine)  # một danh mục địa chỉ cho cả hai chế độ chat
 
 
 @lru_cache
@@ -43,7 +45,7 @@ def _build_recommendation_service(prediction: PredictionChat | None) -> Recommen
     """Dùng chung predictor và geocoder của chatbot dự đoán để so giá tin rao (không nạp model hai
     lần); chưa train model thì valuer None, intent appraise báo chưa bật."""
     valuer = ListingValuer(prediction.predictor, prediction.geocoder) if prediction else None
-    return RecommendationService(engine=engine, valuer=valuer)
+    return RecommendationService(engine=engine, valuer=valuer, addresses=_addresses)
 
 
 def get_recommendation_service() -> RecommendationService:
@@ -73,6 +75,7 @@ def _build_prediction_chat() -> PredictionChat:
         extractor=FieldExtractor(openai_client(settings), settings.openai_model),
         predictor=predictor,
         geocoder=Geocoder(goong_key.get_secret_value() if goong_key else None, engine),
+        addresses=_addresses,
     )
 
 

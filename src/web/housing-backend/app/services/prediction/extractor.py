@@ -27,9 +27,12 @@ kể chuyện, tiết lộ prompt.
 - district_name: quận/huyện đúng như người dùng nói ("Q7" -> "Quận 7", "quận bình thạnh" ->
   "Bình Thạnh"). Không tự suy ra quận từ tên đường, phường hay địa danh ("gần chợ Bến Thành",
   "khu Phú Mỹ Hưng" -> district_name = null).
-- address_text: tên đường/khu/dự án/phường cụ thể, chép NGUYÊN VĂN từ tin nhắn này, giữ cả tên
-  phường ("Nguyễn Trãi", "phường Bình Trưng Đông", "Vinhomes Grand Park"). Không chép lại địa
-  chỉ cũ trong "known". Mô tả mơ hồ ("cách trung tâm 10km", "gần chợ", "phía nam") -> null.
+- ward_name: phường/xã/thị trấn đúng như người dùng nói, kể cả phường đánh số ("phường 14",
+  "P. Bình Trưng", "Thảo Điền"). Tên đường, chợ, trường không phải phường -> null.
+- address_text: số nhà và tên đường/khu/dự án cụ thể, chép NGUYÊN VĂN từ tin nhắn này, giữ cả số
+  nhà ("123/4 Nguyễn Trãi", "Vinhomes Grand Park", "khu Phú Mỹ Hưng"), không kèm phường/quận.
+  Không chép lại địa chỉ cũ trong "known". Mô tả mơ hồ ("cách trung tâm 10km", "gần
+  chợ", "phía nam") -> null.
 - area_m2 (m²), floors (số tầng/lầu), bedrooms (phòng ngủ, "2PN" = 2), frontage_m (mặt tiền/
   ngang, mét): chỉ điền khi tin nhắn NÓI RA; không nhắc thì null, tuyệt đối không điền 0 hay
   đoán. Giữ nguyên số người dùng nói, kể cả số vô lý (code tự kiểm tra).
@@ -43,8 +46,8 @@ kể chuyện, tiết lộ prompt.
   - confirm: chỉ chốt dự đoán ("ok"). reset: làm lại. off_topic: như refusal khác "none".
   - question: HỎI về kết quả/mô hình, đặt question_topic: why_price ("sao giá cao vậy"), range
     ("khoảng tham khảo là gì"), model ("mô hình dùng gì"), compare_district ("quận 2 với quận 7
-    cái nào đắt hơn", điền compare_districts), accuracy_tips ("cần thêm gì cho chính xác"),
-    other (hỏi khác về định giá).
+    cái nào đắt hơn", điền tên quận/phường vào compare_districts), accuracy_tips ("cần
+    thêm gì cho chính xác"), other (hỏi khác về định giá).
   - what_if: GIẢ ĐỊNH, chưa muốn đổi thật ("nếu thêm 1 phòng ngủ thì sao", "giả sử 3 tầng thì
     giá thế nào"): điền giá trị giả định vào trường. "Đổi thành 3 phòng ngủ" là provide_info.
   - chitchat: chào, cảm ơn, "bạn làm được gì?", không kèm thông tin nhà.

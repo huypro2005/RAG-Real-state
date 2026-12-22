@@ -1,7 +1,7 @@
 # housing-frontend
 
 Giao diện DEMO cho chatbot gợi ý bất động sản TP.HCM: khung chat (trái), thẻ Top 5, bản đồ Leaflet (phải).
-React 18 + TypeScript + Vite, CSS thuần. Hợp đồng API: `docs/tasks/chatbot-recommendation.md` mục 1.
+React 18 + TypeScript + Vite, CSS thuần. Hợp đồng API: [docs/api.md](../../../docs/api.md).
 
 ## Chọn mock hay backend thật: biến VITE_API_URL
 
@@ -21,9 +21,11 @@ npm run dev                          # cửa sổ 2
 
 Nút "Gợi ý | Dự đoán giá" đổi mode. Gợi ý: `POST /api/v1/recommend/chat`, `/recommend/map`, `/recommend/reset`.
 Dự đoán giá: `POST /api/v1/chat` (mode `prediction`) và `POST /api/v1/reset`.
+Mode gợi ý hỏi thêm điều kiện (trạng thái `collecting`/`ready`, kèm chip) và chỉ trả tin khi người dùng nhắn "ok" hoặc bấm "Tìm ngay".
+Công tắc "Địa chỉ cũ | Địa chỉ mới" dùng chung cho hai mode, nhớ trong `localStorage`, gửi kèm mỗi lượt qua `address_mode` (`old`/`new`).
 Thẻ định giá hiện các trường đã biết/còn thiếu, giá ước tính, khoảng tham khảo (từ `price_per_m2_low/high`), trung vị quận và cảnh báo; trạng thái `ready` có nút "Dự đoán giá ngay" (gửi "ok").
 Bản đồ: bấm thẻ ⇒ bay tới marker; bấm marker ⇒ chọn và cuộn tới thẻ; bấm thẻ của lượt cũ ⇒ bản đồ đổi về bộ tin của lượt đó.
-Câu thử với mock: "Căn hộ Quận 7 dưới 3 tỷ", "Mình muốn mua nhà", "so sánh căn 1 và 3", "tin hiếm", "degraded", "thuê"; mode giá: "Nhà 60m2 Gò Vấp".
+Câu thử với mock: "Căn hộ Quận 7 dưới 3 tỷ" rồi "ok", "Căn hộ Quận 7, tìm luôn", "Mình muốn mua nhà", "so sánh căn 1 và 3", "tin hiếm", "degraded, tìm luôn", "thuê"; mode giá: "Nhà 60m2 Gò Vấp"; địa chỉ mới: "Nhà riêng 60m2 phường Bình Trưng".
 
 ## Biến môi trường (xem `.env.example`)
 

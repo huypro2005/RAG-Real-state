@@ -1,13 +1,14 @@
 """Chuyển dữ liệu thô trong database (bảng listings) thành CSV huấn luyện mô hình giá.
 
 Cột đầu ra giống data/price_training.csv: loại nhà đất, địa chỉ, giá, diện tích, giá/m2,
-mặt tiền, phòng ngủ, pháp lý, tọa độ x, tọa độ y, số tầng.
+mặt tiền, phòng ngủ, pháp lý, tọa độ x, tọa độ y, số tầng. Thêm `--with-posted-at` để có cột
+`ngày đăng` (notebook dùng để chia train/test theo thời gian cho A/B Testing).
 
 Chạy trong src/notebook/predictionEDA/ (dùng .venv gốc):
 
     python db_to_training/build_training_csv.py
     python db_to_training/build_training_csv.py --db-url postgresql://postgres:<mk>@localhost:5433/housing_dev \
-        --output data/price_training_db.csv
+        --output data/price_training_db.csv --with-posted-at
 
 Không ghi đè data/price_training.csv. Không đoán dữ liệu: ô thiếu giữ nguyên rỗng, tin có loại
 nhà/quận không có mã bị bỏ và được đếm trong báo cáo.
@@ -59,20 +60,21 @@ class TrainingCsvBuilder:
 
     QUERY = """
         SELECT listing_id, property_type, district_old, price, area, price_per_m2, frontage,
-               bedrooms, legal_group, latitude, longitude, floors
+               bedrooms, legal_group, latitude, longitude, floors, posted_at
         FROM listings
         WHERE transaction_type = 'Bán'
         ORDER BY listing_id
     """
 
-    def __init__(self, db_url: str, output: Path, scale_coordinates: bool = True):
+    def __init__(self, db_url: str, output: Path, scale_coordinates: bool = True, with_posted_at: bool = False):
         self.db_url = db_url
         self.output = output
         self.scale_coordinates = scale_coordinates
+        self.with_posted_at = with_posted_at
 
     def run(self) -> pd.DataFrame:
         raw = self.read_listings()
-        training, report = self.convert(raw)
+        training, report = self.convert(raw, keep_posted_at=self.with_posted_at)
         self.output.parent.mkdir(parents=True, exist_ok=True)
         training.to_csv(self.output, index=False)
         print(f"Đã ghi {len(training)} dòng -> {self.output}")
@@ -86,12 +88,13 @@ class TrainingCsvBuilder:
             return pd.DataFrame(cur.fetchall(), columns=[c.name for c in cur.description])
 
     def convert(
-        self, raw: pd.DataFrame, keep_listing_id: bool = False
+        self, raw: pd.DataFrame, keep_listing_id: bool = False, keep_posted_at: bool = False
     ) -> tuple[pd.DataFrame, dict[str, int]]:
         """Trả (bảng huấn luyện, số dòng bị bỏ theo lý do). Không sửa `raw`.
 
         `keep_listing_id`: giữ thêm cột listing_id (Prediction Server dùng để chia train/test cố
         định theo tin); CSV của CLI không bao giờ có cột này.
+        `keep_posted_at`: giữ thêm cột `ngày đăng` (từ listings.posted_at) để chia theo thời gian.
         """
         df = raw.copy()
         df["loại nhà đất"] = df["property_type"].map(PROPERTY_CODES)
@@ -100,7 +103,7 @@ class TrainingCsvBuilder:
         df = df.rename(columns={
             "price": "giá", "area": "diện tích", "price_per_m2": "giá/m2", "frontage": "mặt tiền",
             "bedrooms": "phòng ngủ", "floors": "số tầng",
-            "latitude": "tọa độ x", "longitude": "tọa độ y",
+            "latitude": "tọa độ x", "longitude": "tọa độ y", "posted_at": "ngày đăng",
         })
 
         report = {"dòng đọc từ database": len(df)}
@@ -116,7 +119,8 @@ class TrainingCsvBuilder:
         for column in ("loại nhà đất", "địa chỉ", "phòng ngủ", "pháp lý", "số tầng"):
             df[column] = df[column].astype("Int64")  # số nguyên, cho phép trống
         report["dòng ghi ra"] = len(df)
-        return df[[*COLUMNS, "listing_id"] if keep_listing_id else COLUMNS], report
+        columns = [*COLUMNS, *(["ngày đăng"] if keep_posted_at else []), *(["listing_id"] if keep_listing_id else [])]
+        return df[columns], report
 
 
 if __name__ == "__main__":
@@ -125,6 +129,9 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--no-scale", action="store_true",
                         help="ghi tọa độ là độ thực (không nhân 10⁹ như file crawl cũ)")
+    parser.add_argument("--with-posted-at", action="store_true",
+                        help="thêm cột 'ngày đăng' (listings.posted_at) để chia train/test theo thời gian")
     args = parser.parse_args()
     url = args.db_url or DEFAULT_DB_URL.format(password=os.environ.get("PGPASSWORD", ""))
-    TrainingCsvBuilder(url, args.output, scale_coordinates=not args.no_scale).run()
+    TrainingCsvBuilder(url, args.output, scale_coordinates=not args.no_scale,
+                       with_posted_at=args.with_posted_at).run()

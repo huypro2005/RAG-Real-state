@@ -30,19 +30,12 @@ BOUNDS = {
     "bedrooms": (0, 20, "Số phòng ngủ", "phòng"),
     "frontage": (1, 50, "Mặt tiền", "m"),
 }
-FIELD_LABELS = {"property_type": "loại nhà", "district": "quận", "address": "địa chỉ",
-                "area": "diện tích", "frontage": "mặt tiền", "bedrooms": "phòng ngủ",
-                "floors": "số tầng"}
+FIELD_LABELS = {"property_type": "loại nhà", "district": "quận", "ward": "khu vực",
+                "address": "địa chỉ", "area": "diện tích", "frontage": "mặt tiền",
+                "bedrooms": "phòng ngủ", "floors": "số tầng"}
 SOURCE_NOTES = {
     "goong": "tọa độ lấy từ địa chỉ qua Goong",
     "district_centroid": "không xác định được địa chỉ cụ thể, dùng tâm quận",
+    "ward_centroid": "không xác định được địa chỉ cụ thể, dùng tâm phường",
     "user": "tọa độ do người dùng chọn",
 }
-
-# Mã quận/huyện 0-23 theo bảng trong retrain.py; tên khớp cột listings.district_old
-DISTRICT_NAMES = [
-    "Bình Chánh", "Bình Tân", "Bình Thạnh", "Cần Giờ", "Củ Chi", "Gò Vấp", "Hóc Môn",
-    "Nhà Bè", "Phú Nhuận", "Quận 1", "Quận 10", "Quận 11", "Quận 12", "Quận 2", "Quận 3",
-    "Quận 4", "Quận 5", "Quận 6", "Quận 7", "Quận 8", "Quận 9", "Thủ Đức", "Tân Bình",
-    "Tân Phú",
-]

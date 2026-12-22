@@ -65,17 +65,16 @@ Trường câu không nhắc PHẢI là null (số), [] (danh sách), false; TUY
   Loại được nhắc tới LUÔN là điều kiện cứng, kể cả "ưu tiên căn hộ" -> ["can_ho"];
   "nhà trong hẻm" / "nha trong hem thoi, khong can mat tien" -> ["nha_rieng"].
   "nhà" chung chung, "mua nhà cho gia đình" -> để [] (chưa rõ loại).
-- district_names: tên quận/huyện CŨ viết chuẩn: "Quận 7", "Bình Thạnh", "Gò Vấp", "Thủ Đức",
+- district_names: tên quận/huyện viết chuẩn: "Quận 7", "Bình Thạnh", "Gò Vấp", "Thủ Đức",
   "Nhà Bè"... ("Q7" -> "Quận 7", "quận Bình Thạnh" -> "Bình Thạnh", "TP Thủ Đức" -> "Thủ Đức").
-- Chỉ ghi khu vực người dùng NÓI RA; không tự suy ra quận từ phường hay ngược lại
-  ("phường Bình Trưng" -> chỉ new_ward_names, district_names = []).
-- new_ward_names: CHỈ khi tên có chữ "phường"/"xã" đứng trước (phường/xã mới sau sáp nhập 2025):
-  "phường Sài Gòn" -> "Phường Sài Gòn", "xã Nhà Bè" -> "Xã Nhà Bè". Tên trần hoặc có "quận"
-  ("Bình Thạnh", "quận Gò Vấp", "Thủ Đức") luôn là district_names. "Phường 12" (phường cũ đánh
-  số) không dùng ở đây.
+- ward_names: tên phường/xã/thị trấn, kể cả phường đánh số: "phường Sài Gòn" -> "Phường Sài Gòn",
+  "P14 Q10" -> ward_names = ["Phường 14"], district_names = ["Quận 10"]; "nhà Thảo Điền" ->
+  ["Thảo Điền"]. Tên trần trùng tên quận ("Bình Thạnh", "Thủ Đức") ghi ở district_names.
+- Chỉ ghi khu vực người dùng NÓI RA, chép đúng tên; không tự suy ra quận từ phường hay ngược lại
+  ("phường Bình Trưng" -> district_names = []). Tên đường, chợ, trường không phải khu vực.
 - Đổi khu vực ("còn ở Quận 7 thì sao") -> intent refine, district_names = ["Quận 7"] (code tự thay
   khu vực cũ, giữ điều kiện khác).
-  "quận nào cũng được" -> clear_fields ["district_ids", "new_ward_ids"].
+  "quận nào cũng được" -> clear_fields ["areas"].
 - near_places (xét TRƯỚC near_pois): địa điểm có TÊN RIÊNG sau "gần/cạnh/sát", tên chép NGUYÊN VĂN,
   giữ viết tắt/không dấu; max_distance_m = null trừ khi câu có số + km/m. KHÔNG đặt near_pois cho
   địa điểm đó. Ví dụ: "gần đại học công nghệ thông tin" -> {name: "đại học công nghệ thông tin",
@@ -84,6 +83,9 @@ Trường câu không nhắc PHẢI là null (số), [] (danh sách), false; TUY
   Rẫy", kind: "benh_vien"}; "gần bv nhi đồng 1" -> {name: "nhi đồng 1", kind: "benh_vien"}; "gần
   chợ Bến Thành" -> {name: "Bến Thành", kind: "cho"}; "gần Landmark 81" -> kind "khac". "mở rộng
   ra 8 km" khi ngữ cảnh đã có near_places -> chép tên địa điểm đó, max_distance_m = 8000.
+  Nơi làm việc, nơi học, điểm mục tiêu có tên cũng là near_places dù không có chữ "gần": "mình làm ở
+  Etown 2 đường Cộng Hòa, tìm nhà Gò Vấp" -> {name: "Etown 2", kind:
+  "khac"}; "làm ở Quận 1" thì không phải địa điểm.
 - near_pois: CHỈ "trường"/"bệnh viện"/"chợ" KHÔNG tên; "dưới 2km" -> 2000, không nêu -> null.
   Công viên, siêu thị, metro, TTTM không tên KHÔNG phải near_pois mà là soft_query ("gần siêu thị").
 - soft_query: sở thích mềm KHÔNG phải điều kiện cứng, mỗi sở thích một cụm NGẮN 2-4 từ, ngăn cách

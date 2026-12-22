@@ -1,6 +1,6 @@
-"""Làm sạch tin đăng crawl (CrawlData/data.json, JSON Lines) trước khi nạp vào database.
+"""Làm sạch tin đăng crawl (JSON Lines) trước khi nạp vào database.
 
-Đầu ra (mặc định data/listings/):
+Đầu ra (mặc định output/listings/):
   listings_clean.jsonl     mỗi listing_id một dòng, kèm quality_flags
   listings_rejected.jsonl  tin không được nạp: listing_id, listing_url, title, reason
   cleaning_report.json     số liệu từng bước, lý do loại, cờ chất lượng, số ô trống
@@ -150,6 +150,7 @@ class ListingCleaner:
             text = (listings[column].astype('string').str.normalize('NFC')
                     .str.split().str.join(' ').str.replace(r'\s+,', ',', regex=True))
             listings[column] = text.mask(text == '')
+        listings = self._restore_swapped_addresses(listings)
         for column in ('legal', 'interior'):
             listings[column] = listings[column].str.rstrip('.').str.strip()
 
@@ -175,6 +176,17 @@ class ListingCleaner:
             [legal.str.contains(pattern, regex=True) for pattern in self.LEGAL_GROUPS.values()],
             list(self.LEGAL_GROUPS), default='khac'), index=listings.index
         ).where(listings['legal'].notna())
+        return listings
+
+    @staticmethod
+    def _restore_swapped_addresses(listings):
+        """Tin đăng bằng địa chỉ mới hiện dòng "Quận ..., Hồ Chí Minh cũ" ở vị trí địa chỉ mới nên
+        crawler ghi ngược hai dòng: trả về đúng cột (cùng quy tắc với migration 0008)."""
+        swapped = listings['new_address'].str.endswith(' cũ').fillna(False)
+        listings.loc[swapped, ['old_address', 'new_address', 'old_ward', 'new_ward']] = (
+            listings.loc[swapped, ['new_address', 'old_address', 'new_ward', 'old_ward']].to_numpy())
+        listings.loc[swapped, 'old_ward'] = pd.NA
+        listings.loc[swapped, 'new_city'] = 'Hồ Chí Minh'
         return listings
 
     def _fix_and_flag(self, listings):
@@ -233,9 +245,7 @@ class ListingCleaner:
             'missing_coordinates': listings['latitude'].isna() | listings['longitude'].isna(),
             'price_equals_price_per_m2': price == listings['price_per_m2'],
             'price_per_m2_out_of_range': ~(price / area).between(*self.PRICE_PER_M2_RANGE),
-            # Lọc tin hết hạn: tạm tắt, chưa dùng ở giai đoạn này. Khi cần bật, đặt as_of là
-            # ngày chạy pipeline dạng 'yyyy-mm-dd' rồi bỏ comment dòng dưới:
-            # 'expired': listings['expired_at'] < as_of,
+            # Không loại tin hết hạn: vẫn cần để train giá; chat gợi ý tự lọc khi truy vấn.
         }
         return pd.Series(np.select(list(rules.values()), list(rules), default=''),
                          index=listings.index)

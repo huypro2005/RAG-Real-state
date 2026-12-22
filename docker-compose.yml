@@ -20,6 +20,26 @@ x-app: &app
   restart: unless-stopped
 
 services:
+  embedding:
+    build:
+      context: .
+      dockerfile: docker/embedding.Dockerfile
+    restart: "no"
+    environment:
+      KAGGLE_API_TOKEN: ${KAGGLE_API_TOKEN:-}
+    command:
+      - timeout
+      - 15m
+      - python
+      - src/notebook/kaggle/start_embedding_server.py
+      - --runtime-file
+      - /run/housing-embedding/credentials
+      - --sync-env-file
+      - /config/pipeline/.env
+    volumes:
+      - embedding-config:/run/housing-embedding
+      - ./src/pipeline:/config/pipeline
+
   # Chạy một lần: đưa schema DB lên bản mới nhất rồi thoát (chạy lại khi đã ở head thì không đổi gì)
   migrate:
     <<: *app
@@ -54,15 +74,19 @@ services:
     env_file: src/web/housing-backend/.env
     environment:
       PREDICTION_SERVER_URL: http://prediction:8100
+      EMBEDDING_RUNTIME_FILE: /run/housing-embedding/credentials
     working_dir: /app/src/web/housing-backend
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     volumes:
       - ./src/web/housing-backend/models:/app/src/web/housing-backend/models:ro   # mô hình dự phòng
+      - embedding-config:/run/housing-embedding:ro
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       prediction:
         condition: service_healthy
+      embedding:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -76,14 +100,23 @@ services:
     env_file: src/pipeline/.env
     environment:
       PREDICTION_SERVER_URL: http://prediction:8100
+      EMBEDDING_RUNTIME_FILE: /run/housing-embedding/credentials
     command: uvicorn --factory src.pipeline.server:create_app --host 0.0.0.0 --port 8200
     volumes:
       - ./output:/app/output   # lịch sử các lần chạy (output/pipeline_runs)
+      - embedding-config:/run/housing-embedding:ro
     ports:
       - "127.0.0.1:8200:8200"
     depends_on:
       migrate:
         condition: service_completed_successfully
+      embedding:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8200/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
   frontend:
     build: src/web/housing-frontend
@@ -94,3 +127,12 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  embedding-config:
