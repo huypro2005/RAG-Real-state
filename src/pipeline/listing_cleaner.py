@@ -181,12 +181,19 @@ class ListingCleaner:
     @staticmethod
     def _restore_swapped_addresses(listings):
         """Tin đăng bằng địa chỉ mới hiện dòng "Quận ..., Hồ Chí Minh cũ" ở vị trí địa chỉ mới nên
-        crawler ghi ngược hai dòng: trả về đúng cột (cùng quy tắc với migration 0008)."""
+        crawler ghi ngược hai dòng: trả về đúng cột (cùng quy tắc với migration 0008).
+
+        Breadcrumb của các tin này ghi tên phường mới ở cấp quận, nên district_old lấy lại từ địa
+        chỉ cũ. Chỉ ghi "Thành phố Thủ Đức" thì giữ nguyên: không biết là Quận 2, 9 hay Thủ Đức cũ."""
         swapped = listings['new_address'].str.endswith(' cũ').fillna(False)
         listings.loc[swapped, ['old_address', 'new_address', 'old_ward', 'new_ward']] = (
             listings.loc[swapped, ['new_address', 'old_address', 'new_ward', 'old_ward']].to_numpy())
         listings.loc[swapped, 'old_ward'] = pd.NA
         listings.loc[swapped, 'new_city'] = 'Hồ Chí Minh'
+        district = (listings.loc[swapped, 'old_address']
+                    .str.extract(r'(?:^|, )((?:Quận|Huyện) [^,]+), [^,]+ cũ$', expand=False)
+                    .str.replace(r'^(?:Quận|Huyện) (?=\D)', '', regex=True))
+        listings.loc[district.index, 'district_old'] = district.fillna(listings['district_old'])
         return listings
 
     def _fix_and_flag(self, listings):
