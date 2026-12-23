@@ -56,6 +56,24 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual(row['new_address'],
                          'Đường Trương Quốc Dung, Phường Phú Nhuận, Hồ Chí Minh')
 
+    def test_swapped_listing_takes_district_from_old_address(self):
+        cases = {
+            'Đường Trần Não, Quận 2, Hồ Chí Minh cũ': 'Quận 2',
+            'Quận Tân Phú, Hồ Chí Minh cũ': 'Tân Phú',
+            'Huyện Nhà Bè, Hồ Chí Minh cũ': 'Nhà Bè',
+        }
+        for old_line, district in cases.items():
+            with self.subTest(old_line=old_line):
+                row, _ = clean_one(district_old='An Khánh', new_address=old_line,
+                                   old_address='Phường An Khánh, Hồ Chí Minh')
+                self.assertEqual(row['district_old'], district)
+
+    def test_swapped_listing_in_thu_duc_city_is_not_guessed(self):
+        row, reason = clean_one(district_old='An Khánh', old_address='Phường An Khánh, Hồ Chí Minh',
+                                new_address='Thành Phố Thủ Đức, Hồ Chí Minh cũ')
+        self.assertIsNone(row)
+        self.assertEqual(reason, 'district_outside_old_hcm')
+
     def test_legal_group(self):
         cases = {'Sổ đỏ/ Sổ hồng': 'so_do_so_hong', 'SHR': 'so_do_so_hong',
                  'Đang chờ sổ': 'dang_cho_so', 'HĐMB': 'hop_dong_mua_ban',
