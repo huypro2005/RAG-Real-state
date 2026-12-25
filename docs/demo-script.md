@@ -95,7 +95,8 @@ Không bật retrain, embedding lúc demo: chạy lâu và phụ thuộc dịch 
 |---|---|
 | Sao không để GPT trả lời luôn? | Đồ án 1 làm vậy và đã bịa lý do giá. Bản này đổi một phần tự nhiên lấy độ tin cậy |
 | R² có thấp không? | R² trên giá/m² bị vài tin rất đắt kéo xuống; trên log cao hơn nhiều (đọc ở Dashboard). Dữ liệu là giá rao, thiếu chất lượng nhà, hẻm, hướng |
-| Tiện ích quanh nhà có giúp mô hình không? | A/B trong notebook: thêm 6 biến chỉ giảm MAE 0,06%, RMSE 0,3%, không đạt ngưỡng 2%, vì trùng thông tin với vị trí. Nói thẳng: mô hình đang chạy có thể vẫn dùng 2 biến trường học |
+| Tiện ích quanh nhà có giúp mô hình không? | A/B trong notebook (dự đoán giá/m²): thêm 6 biến chỉ giảm MAE 0,30%, RMSE 0,87%, chưa đạt ngưỡng 2%, có thể vì trùng thông tin với vị trí. Nói thẳng: mô hình đang chạy có thể vẫn dùng 2 biến trường học |
+| Sao A/B không dự đoán giá như đề cương? | Lần đầu (21/11) làm đúng đề cương và giữ Model A. Sau khi có kết quả, nhóm đổi sang giá/m² để thống nhất với sản phẩm, làm lại cách tinh chỉnh rồi chạy lại; vẫn giữ Model A. Báo cáo ghi rõ việc đổi này |
 | Embedding chạy ở đâu? | Kaggle GPU. Tắt thì vẫn lọc đúng, chỉ xếp theo ngày |
 | Tọa độ lấy thế nào? | Goong trong phạm vi quận; không được thì tâm quận, câu trả lời ghi rõ |
 | Sao dùng địa giới cũ? | Tin đăng và mô hình theo 24 quận cũ; có bảng nối phường cũ → mới theo dữ liệu chính thức |

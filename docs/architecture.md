@@ -32,5 +32,5 @@ batdongsan ─crawler─► data.json ─pipeline─► PostgreSQL (PostGIS + pg
 ## Nguyên tắc
 
 - Mỗi nhu cầu tự quyết điều kiện dữ liệu: train cần giá và diện tích; gợi ý mặc định chỉ lấy tin còn hạn. Không xóa tin cũ.
-- Giá là đích dự đoán, không dùng giá hay giá/m² làm đặc trưng.
+- Giá/m² là đích dự đoán; không dùng giá hay giá/m² làm đặc trưng.
 - Không suy ra địa chỉ mới từ địa chỉ cũ.

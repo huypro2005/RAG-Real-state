@@ -62,7 +62,7 @@ Hai lần chạy trên Kaggle CPU (dataset riêng tư, không internet). Script 
   - mô hình bớt học thuộc dữ liệu train;
   - file nhỏ hơn 24%;
   - khoảng tham khảo hẹp hơn (cao/thấp 1,58 lần thay vì 1,66) mà vẫn phủ nhiều giá thật hơn.
-- **Tốt hơn baseline rõ ràng**: Median APE từ 21,6% xuống 14,2%.
+- **Tốt hơn baseline rõ ràng**: Median APE từ 21,6% xuống 13,9%.
 - **Chia theo thời gian cho kết quả tương đương** (R² log 0,845, MAPE 23,6%), nên số đo không bị lạc quan nhiều.
 - **Biến tiện ích giúp rất ít.** Trường học chỉ tăng CV R² thêm khoảng 0,001; bệnh viện và chợ không giúp thêm,
   vì chúng trùng thông tin với vị trí. Kết quả này khớp với A/B Testing ở bước 12 của notebook.
@@ -94,4 +94,5 @@ phá: EDA, đặc trưng tiện ích, A/B Testing theo đề cương. Notebook n
 shophouse, đất nền dự án, pháp lý HĐMB hoặc không rõ). Vì vậy số liệu của notebook không so trực tiếp được với bảng
 trên.
 
-"Model A" ở bước 12 (Random Forest, target `giá`) là mô hình của thí nghiệm A/B, không phải mô hình sản phẩm.
+"Model A" ở bước 12 (Random Forest, target `giá/m²`) là mô hình của thí nghiệm A/B, không phải mô hình sản phẩm.
+Đề cương ghi target là `giá`; lần chạy đầu làm đúng như vậy, sau đó đổi sang `giá/m²` (bước 12.3 của notebook).

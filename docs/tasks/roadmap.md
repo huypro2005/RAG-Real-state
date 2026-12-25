@@ -83,6 +83,7 @@ GĐ 6 và 7 chạy song song (hai người, chung dữ liệu sạch).
   MAE **hoặc** RMSE trên test giảm ≥ 2%.
 - Dataset: tin sạch, `geo_confidence = 'high'`, target `price` (triệu VND); không dùng
   `price_per_m2`. Split theo `posted_at`: 80% cũ nhất train, 20% mới nhất test.
+  (Thực tế: A/B chạy lại ngày 25/12/2026 với target `giá/m²`.)
 - Model A: `property_type`, nhãn quận (`district_label`), `area`, `frontage`, `bedrooms`,
   `floors`, `latitude`, `longitude`, `dist_to_q1_m`. Model B = A + đúng 6 biến đếm POI.
 - Cùng `Pipeline` sklearn (impute + one-hot + RandomForest), cùng `RandomizedSearchCV` với
